@@ -29,3 +29,13 @@ for (const [kind, req] of Object.entries(REQ)) {
     }
   });
 }
+
+test('props with a measured fit reproduce their source static Ct/Cp', async () => {
+  const { propCoefficients } = await import('../js/physics.js');
+  const props = JSON.parse(readFileSync(new URL("../data/props.json", import.meta.url), "utf8"));
+  // UIUC apcsf_10x4.7_static_kt0835: mean of the 4 highest-rpm rows
+  const p = props.find(x => x.id === 'apc-10x4.7sf');
+  const s = propCoefficients({ diameter: 10, pitch: 4.7, blades: 2, pConst: p.pConst, tConst: p.tConst }).stat;
+  assert.ok(Math.abs(s.ct - 0.1281) < 0.001 && Math.abs(s.cp - 0.0522) < 0.001, JSON.stringify(s));
+  for (const x of props.filter(x => x.pConst != null)) assert.ok(/^https:\/\//.test(x.fitSource), x.id);
+});

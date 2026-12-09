@@ -1035,7 +1035,11 @@
     "blades": 2,
     "weight_g": 9.1,
     "family": "multirotor",
-    "source": "https://www.apcprop.com/product/9x4-7sf/"
+    "source": "https://www.apcprop.com/product/9x4-7sf/",
+    "pConst": 1.38,
+    "tConst": 1.41,
+    "fitSource": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsf_9x4.7_static_kt1032.txt",
+    "fitNote": "UIUC PDB static test, mean of the 4 highest-rpm points; tConst = Ct/0.80, pConst from FM with Cp/0.708 (js/physics.js)"
   },
   {
     "id": "apc-10x4.7sf",
@@ -1046,7 +1050,11 @@
     "blades": 2,
     "weight_g": 11.9,
     "family": "multirotor",
-    "source": "https://www.apcprop.com/product/10x4-7sf/"
+    "source": "https://www.apcprop.com/product/10x4-7sf/",
+    "pConst": 1.657,
+    "tConst": 1.623,
+    "fitSource": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsf_10x4.7_static_kt0835.txt",
+    "fitNote": "UIUC PDB static test, mean of the 4 highest-rpm points; tConst = Ct/0.80, pConst from FM with Cp/0.708 (js/physics.js)"
   },
   {
     "id": "apc-11x4.7sf",
@@ -1057,7 +1065,11 @@
     "blades": 2,
     "weight_g": 15,
     "family": "multirotor",
-    "source": "https://www.apcprop.com/product/11x4-7sf/"
+    "source": "https://www.apcprop.com/product/11x4-7sf/",
+    "pConst": 1.679,
+    "tConst": 1.669,
+    "fitSource": "https://m-selig.ae.illinois.edu/props/volume-1/data/apcsf_11x4.7_static_pg0526.txt",
+    "fitNote": "UIUC PDB static test, mean of the 4 highest-rpm points; tConst = Ct/0.80, pConst from FM with Cp/0.708 (js/physics.js)"
   },
   {
     "id": "apc-12x3.8sf",
@@ -5615,7 +5627,11 @@
     "weight_g": 20.1,
     "family": "multirotor",
     "note": "Thin Electric; page lists 0.71 oz",
-    "source": "https://www.apcprop.com/product/10x5e/"
+    "source": "https://www.apcprop.com/product/10x5e/",
+    "pConst": 1.121,
+    "tConst": 1.197,
+    "fitSource": "https://m-selig.ae.illinois.edu/props/volume-1/data/apce_10x5_static_pg0819.txt",
+    "fitNote": "UIUC PDB static test, mean of the 4 highest-rpm points; tConst = Ct/0.80, pConst from FM with Cp/0.708 (js/physics.js)"
   },
   {
     "id": "hqprop-t3.5x3.5x3",
