@@ -5,9 +5,9 @@ import { DEFAULTS, estimateCellRi, estimateEscRi, estimateMotorRm, estimateMotor
 
 export const KINDS = {
   frames: { label: 'Rahmen', name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
-  motors: { label: 'Motoren', name: p => `${p.brand} ${p.model} ${p.kv}Kv`, cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
-  props: { label: 'Propeller', name: p => `${p.brand} ${p.model}`, cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
-  batteries: { label: 'Akkus', name: p => `${p.brand} ${p.model}`, cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
+  motors: { label: 'Motoren', name: p => `${p.brand} ${p.model} ${p.kv}Kv`, range: ['kv', 'Kv'], cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
+  props: { label: 'Propeller', name: p => `${p.brand} ${p.model}`, range: ['diameter_in', 'Zoll'], cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
+  batteries: { label: 'Akkus', name: p => `${p.brand} ${p.model}`, range: ['capacity_mAh', 'mAh'], cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
   escs: { label: 'Regler', name: p => `${p.brand} ${p.model}`, cols: ['type', 'motorsPerUnit', 'contCurrent_A', 'burstCurrent_A', 'cells', 'weight_g'] },
   electronics: { label: 'Elektronik', name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
 };
@@ -127,7 +127,30 @@ export function throttleLimit(s, v) {
     const d = a ? a.throttle + (lim - a[f]) / (b[f] - a[f]) * (b.throttle - a.throttle) : b.throttle;
     if (!best || d < best.d) best = { d, who };
   }
-  return best && { pct: Math.floor(+(best.d * 100).toFixed(1)), who: best.who };
+  return best && { pct: Math.floor(+(best.d * 100).toFixed(1)), who: best.who, d: best.d };
+}
+
+// Matcher: the current build with one part of `kind` swapped for p. ok = hovers at <= 65 % throttle, keeps
+// thrust/weight >= 2 within the recommended throttle limit, props fit the frame, battery within motor/ESC cell rating.
+const V_KEY = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };
+const W_GROUP = { frames: 'frame', motors: 'motors', props: 'props', batteries: 'battery', escs: 'escs' };
+export function matchPart(v, opt, kind, p) {
+  const k = V_KEY[kind], v2 = { ...v, [k]: partDefaults(kind, p) };
+  let o = opt;
+  if (opt.measured?.incl.includes(W_GROUP[kind])) { // weighed build: the scale reading changes by the swapped part's weight
+    const w = x => weightItems(x, {}).find(i => i.group === W_GROUP[kind]).total;
+    o = { ...opt, measured: { ...opt.measured, g: opt.measured.g + w(v2) - w(v) } };
+  }
+  const r = evaluate(v2, o), s = r.sim;
+  if (!s) return null;
+  const tl = throttleLimit(s, v2), c = s.curve, i = tl ? c.findIndex(x => x.throttle >= tl.d) : -1;
+  const thrustAt = i > 0 ? c[i - 1].thrust_g + (tl.d - c[i - 1].throttle) / (c[i].throttle - c[i - 1].throttle) * (c[i].thrust_g - c[i - 1].thrust_g) : c.at(-1).thrust_g;
+  const tw = s.total.thrustWeight * thrustAt / c.at(-1).thrust_g;
+  // Frame size unknown: props larger than the chosen one count as not fitting.
+  const maxD = v.frame.maxProp_in || (!v.frame.wheelbase_mm && v.prop.diameter_in) || Infinity;
+  const ok = s.hover.feasible && s.hover.throttle <= 0.65 && tw >= 2 && v2.prop.diameter_in <= maxD
+    && !r.warn.some(([l, t]) => l === 'bad' && /Prop|Freigabe/.test(t));
+  return { min: s.battery.flightHoverMin, tw, ok };
 }
 
 function warnings(s, v, w) {
@@ -140,6 +163,10 @@ function warnings(s, v, w) {
   if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
   if (v.esc.contCurrent_A && s.max.I > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.I)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
   if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', `Akkulast ${fmt(s.battery.loadC)} C > Dauer-C-Rate ${v.batt.c_cont} C.`]);
+  for (const [who, cells] of [['Motors', m.cells], ['Reglers', v.esc.cells]]) {
+    const max = cells && Math.max(...String(cells).match(/\d+/g) || []);
+    if (max && v.batt.cells_s > max) w.push(['bad', `Akku ${v.batt.cells_s}S liegt über der Freigabe des ${who} (${cells}).`]);
+  }
   const tl = throttleLimit(s, v);
   if (tl) w.push(['warn', `Gasbegrenzung empfohlen: max. ${tl.pct} % (Grenze: ${tl.who}). Betaflight/INAV: throttle_limit_type = SCALE, throttle_limit_percent = ${tl.pct}.`]);
   if (s.max.temp > 80) w.push(['warn', `Motortemperatur bei Dauer-Vollgas ca. ${fmt(s.max.temp, 0)} °C: nur kurz möglich.`]);

@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, toLink, fromLink, scalePack } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack } from './config.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
@@ -28,21 +28,34 @@ const state = { parts: {}, extras: [] };
 // Own list instead of a native <select>: some browsers close the native popup right away, and this way search and list are one field.
 // onPick(null) = "eigene Werte".
 function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (frei eingeben)') {
-  container.innerHTML = '<div class="combo"><input type="search" placeholder="suchen oder auswählen…" autocomplete="off"><div class="combo-list" hidden></div></div>';
+  const [rf, unit] = KINDS[kind].range || [];
+  container.innerHTML = `<div class="combo"><input type="search" placeholder="suchen oder auswählen…${rf ? ` (Bereich z. B. ${{ kv: '1200-1600', diameter_in: '7-9', capacity_mAh: '4000-6000' }[rf]} ${unit}${kind === 'batteries' ? ', 4-6s' : ''})` : ''}" autocomplete="off"><div class="combo-list" hidden></div></div>`;
   const [inp, list] = [$('input', container), $('.combo-list', container)];
-  let shown = '', hi = 0, items = [];
+  let shown = '', hi = 0, items = [], fit = null, onlyFit = false;
   const label = p => KINDS[kind].name(p) + (p.custom ? ' (eigen)' : '');
+  // "a-b" with a <= b filters the kind's range field (Kv, prop diameter, capacity); "8040-3" stays a text search.
+  const test = (p, w) => {
+    const m = rf && w.replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
+    if (m && +m[1] <= +m[2]) return p[rf] >= +m[1] && p[rf] <= +m[2];
+    const c = kind === 'batteries' && w.match(/^(\d+)(?:-(\d+))?s$/); // "6s" or "4-6s": cell count
+    if (c) return p.cells_s >= +c[1] && p.cells_s <= +(c[2] ?? c[1]);
+    return label(p).toLowerCase().includes(w) || String(p.stator || '').includes(w);
+  };
   const render = () => {
     const q = inp.value === shown ? [] : inp.value.toLowerCase().split(/\s+/).filter(Boolean);
-    items = [null, ...db[kind].filter(p => q.every(w => label(p).toLowerCase().includes(w) || String(p.stator || '').includes(w)))];
+    let found = db[kind].filter(p => q.every(w => test(p, w)));
+    if (fit && onlyFit) found = found.filter(p => fit.get(p)?.ok).sort((a, b) => fit.get(b).min - fit.get(a).min);
+    items = [null, ...found];
     hi = Math.min(hi, items.length - 1);
-    list.innerHTML = items.map((p, i) => `<div class="${i === hi ? 'hi' : ''}${p ? '' : ' custom'}" data-i="${i}">${p ? label(p) : customLabel}</div>`).join('')
+    const tag = p => { const r = fit?.get(p); return r ? ` <span class="fit ${r.ok ? 'ok' : 'bad'}">${fmt(r.min, 0)} min · ${fmt(r.tw, 1)}:1</span>` : ''; };
+    list.innerHTML = (fit ? `<div class="fit-toggle" data-t>${onlyFit ? '☑' : '☐'} nur passende zu den anderen Teilen, nach Flugzeit sortiert</div>` : '')
+      + items.map((p, i) => `<div class="${i === hi ? 'hi' : ''}${p ? '' : ' custom'}" data-i="${i}">${p ? label(p) + tag(p) : customLabel}</div>`).join('')
       + (items.length === 1 ? '<div class="none">kein Treffer</div>' : '');
     list.hidden = false;
     list.children[hi]?.scrollIntoView({ block: 'nearest' });
   };
   const pick = i => { const p = items[i]; inp.value = shown = p ? label(p) : customLabel; list.hidden = true; inp.blur(); onPick(p ?? null); };
-  inp.addEventListener('focus', () => { hi = 0; render(); inp.select(); });
+  inp.addEventListener('focus', () => { hi = 0; fit = matchAll(kind); render(); inp.select(); });
   inp.addEventListener('input', () => { hi = 0; render(); });
   inp.addEventListener('blur', () => { list.hidden = true; inp.value = shown; });
   inp.addEventListener('keydown', e => {
@@ -50,7 +63,11 @@ function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (fr
     else if (e.key === 'Enter') { pick(hi); e.preventDefault(); }
     else if (e.key === 'Escape') inp.blur();
   });
-  list.addEventListener('mousedown', e => { const d = e.target.closest('[data-i]'); e.preventDefault(); if (d) pick(+d.dataset.i); });
+  list.addEventListener('mousedown', e => {
+    e.preventDefault();
+    if (e.target.closest('[data-t]')) { onlyFit = !onlyFit; hi = 0; render(); return; }
+    const d = e.target.closest('[data-i]'); if (d) pick(+d.dataset.i);
+  });
   return { set: (id, custom) => { const p = findPart(kind, id); inp.value = shown = p ? label(p) : custom ? customLabel : ''; } };
 }
 
@@ -111,8 +128,9 @@ function markEdited(card, inp) {
   const base = state.parts[card.dataset.kind]?.base || {};
   inp.classList.toggle('edited', base[inp.dataset.f] != null && String(base[inp.dataset.f]) !== inp.value);
 }
+// Form fields win; database values without a field (e.g. the cell rating "5-6S") come along for the checks.
 function readCard(kind) {
-  const card = $(`.card.part[data-kind="${kind}"]`), v = {};
+  const card = $(`.card.part[data-kind="${kind}"]`), v = { ...state.parts[kind]?.base };
   for (const inp of $$('[data-f]', card)) v[inp.dataset.f] = inp.tagName === 'SELECT' ? selVal(inp) : num(inp.value);
   return v;
 }
@@ -173,11 +191,19 @@ function collect() {
   };
 }
 
+const evalOpts = () => ({ names: Object.fromEntries(Object.keys(KINDS).map(k => [k, partName(k)])), extras: state.extras,
+  miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value), measured: measured() });
+// Matcher for prop, motor and battery lists: each candidate simulated with the other parts as currently chosen.
+function matchAll(kind) {
+  if (!['motors', 'props', 'batteries'].includes(kind) || !last?.sim) return null;
+  const v = collect(), opt = evalOpts();
+  return new Map(db[kind].map(p => { try { return [p, matchPart(v, opt, kind, p)]; } catch { return [p, null]; } }));
+}
+
 function recompute() {
   if (!db.motors) return;
   const v = collect();
-  const names = Object.fromEntries(Object.keys(KINDS).map(k => [k, partName(k)]));
-  const { items, auw, warn, sim, fields } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value), measured: measured() });
+  const { items, auw, warn, sim, fields } = evaluate(v, evalOpts());
   last = { v, items, auw, sim };
   // red = needed but empty, dashed = left empty and estimated (value shown as placeholder)
   const vKey = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };

@@ -66,6 +66,10 @@ input.custom-val { margin-top:4px; }
 .combo-list div.hi { background:var(--accent-soft); color:#1e40af; }
 .combo-list div.custom { color:var(--accent); font-weight:500; margin-bottom:4px; border-bottom:1px solid var(--line); border-radius:6px 6px 0 0; }
 .combo-list div.none { color:var(--muted); cursor:default; }
+.combo-list .fit { float:right; font-size:11px; font-variant-numeric:tabular-nums; padding:1px 6px; border-radius:6px; margin-left:8px; }
+.combo-list .fit.ok { background:#dcfce7; color:#166534; }
+.combo-list .fit.bad { background:#f3f4f6; color:#9ca3af; }
+.combo-list div.fit-toggle { color:var(--accent); font-weight:500; border-bottom:1px solid var(--line); border-radius:6px 6px 0 0; margin-bottom:4px; }
 .src { font-size:11.5px; color:var(--muted); margin:0 0 10px; } .src a { color:var(--accent); text-decoration:none; } .src a:hover { text-decoration:underline; }
 
 /* buttons */
