@@ -2136,5 +2136,19 @@
     "cells_s": 1,
     "cells_p": 1,
     "format": "18650"
+  },
+  {
+    "id": "racepow-ultra-powercore-10000mah-6s2p-21700",
+    "brand": "Racepow",
+    "model": "Ultra PowerCore 21700 10000mAh 6S2P 10C",
+    "chemistry": "Li-Ion",
+    "cells_s": 6,
+    "cells_p": 2,
+    "capacity_mAh": 10000,
+    "c_cont": 10,
+    "cellVoltage_nom": 3.7,
+    "source": "https://rotorama.com/product/liion-10000mah-6s2p-samsung-50s",
+    "note": "Gewicht 846 g vom Nutzer gewogen. Werte laut Akku-Etikett (22,2 V, 222 Wh, 10C). Den Namen \"Ultra PowerCore\" führt kein gefundener Shop. Rotorama verkauft Racepow 10000mAh 6S2P in zwei Varianten: Samsung INR21700-50S (899 g, XT60, 43x77x130 mm, 50-90 A) und Reliance INR21700-RS50 (830 g, XT60, 43x77x130 mm, bis 140 A; https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p).",
+    "weight_g": 846
   }
 ]
