@@ -1,0 +1,288 @@
+[
+  {
+    "id": "speedybee-f405-v4-30x30-fc",
+    "brand": "SpeedyBee",
+    "model": "F405 V4 30x30 Flight Controller",
+    "category": "fc",
+    "weight_g": 10.5,
+    "voltage": "3-6S",
+    "source": "https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/"
+  },
+  {
+    "id": "speedybee-f405-v3-30x30-fc",
+    "brand": "SpeedyBee",
+    "model": "F405 V3 30x30 Flight Controller",
+    "category": "fc",
+    "weight_g": 9.6,
+    "voltage": "3-6S",
+    "source": "https://www.speedybee.com/speedybee-f405-v3-30x30-flight-controller/"
+  },
+  {
+    "id": "speedybee-f405-mini-20x20-fc",
+    "brand": "SpeedyBee",
+    "model": "F405 Mini Flight Controller (20x20)",
+    "category": "fc",
+    "weight_g": 9.6,
+    "voltage": "3-6S",
+    "source": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/"
+  },
+  {
+    "id": "speedybee-f7-v3-fc",
+    "brand": "SpeedyBee",
+    "model": "F7 V3 Flight Controller",
+    "category": "fc",
+    "weight_g": 10.7,
+    "voltage": "3-6S",
+    "source": "https://www.speedybee.com/speedybee-f7-v3-flight-controller/"
+  },
+  {
+    "id": "iflight-blitz-mini-f7-fc",
+    "brand": "iFlight",
+    "model": "BLITZ Mini F7 Flight Controller (from E55R stack page)",
+    "category": "fc",
+    "weight_g": 5,
+    "source": "https://shop.iflight.com/BLITZ-Mini-F7-Stack-E55R-4-IN-1-ESC-Pro2149"
+  },
+  {
+    "id": "iflight-blitz-f745-fc",
+    "brand": "iFlight",
+    "model": "BLITZ F745 Flight Controller",
+    "category": "fc",
+    "weight_g": 7.8,
+    "source": "https://shop.iflight.com/BLITZ-F745-Flight-Controller-Pro2141"
+  },
+  {
+    "id": "iflight-blitz-mini-f745-fc",
+    "brand": "iFlight",
+    "model": "BLITZ Mini F745 Flight Controller",
+    "category": "fc",
+    "weight_g": 4.8,
+    "source": "https://shop.iflight.com/BLITZ-Mini-F745-Flight-Controller-Pro2142"
+  },
+  {
+    "id": "iflight-blitz-wing-h743-fc",
+    "brand": "iFlight",
+    "model": "BLITZ Wing H743 Flight Controller",
+    "category": "fc",
+    "weight_g": 35,
+    "voltage": "2-8S (7-36V)",
+    "source": "https://shop.iflight.com/BLITZ-Wing-H743-Flight-Controller-Pro2174"
+  },
+  {
+    "id": "foxeer-f405-v2-fc",
+    "brand": "Foxeer",
+    "model": "F405 V2 Flight Controller (Reaper 55A 8S stack)",
+    "category": "fc",
+    "weight_g": 8.4,
+    "voltage": "4-8S",
+    "source": "https://www.foxeer.com/foxeer-f405-v2-fc-reaper-55a-esc-8s-stack-video-switcher-servo-barometer-g-578"
+  },
+  {
+    "id": "holybro-kakute-h7-mini-fc",
+    "brand": "Holybro",
+    "model": "Kakute H7 Mini",
+    "category": "fc",
+    "weight_g": 5.5,
+    "voltage": "2-6S",
+    "source": "https://docs.px4.io/main/en/flight_controller/kakuteh7mini"
+  },
+  {
+    "id": "holybro-kakute-h7-v2-fc",
+    "brand": "Holybro",
+    "model": "Kakute H7 V2",
+    "category": "fc",
+    "weight_g": 8,
+    "voltage": "2-8S",
+    "source": "https://docs.px4.io/main/en/flight_controller/kakuteh7v2.html"
+  },
+  {
+    "id": "holybro-pixhawk-6c",
+    "brand": "Holybro",
+    "model": "Pixhawk 6C",
+    "category": "fc",
+    "weight_g": 59.3,
+    "voltage": "4.9-5.5V (POWER1/POWER2)",
+    "source": "https://docs.px4.io/main/en/flight_controller/pixhawk6c"
+  },
+  {
+    "id": "holybro-pixhawk-6c-mini",
+    "brand": "Holybro",
+    "model": "Pixhawk 6C Mini",
+    "category": "fc",
+    "weight_g": 39.2,
+    "voltage": "4.9-5.5V (POWER1)",
+    "source": "https://docs.px4.io/main/en/flight_controller/pixhawk6c_mini"
+  },
+  {
+    "id": "holybro-pixhawk-6x-module",
+    "brand": "Holybro",
+    "model": "Pixhawk 6X (flight controller module only, without baseboard)",
+    "category": "fc",
+    "weight_g": 23,
+    "voltage": "4.9-5.5V (POWER1/POWER2)",
+    "source": "https://docs.px4.io/main/en/flight_controller/pixhawk6x"
+  },
+  {
+    "id": "holybro-durandal",
+    "brand": "Holybro",
+    "model": "Durandal",
+    "category": "fc",
+    "weight_g": 68.8,
+    "voltage": "4.9-5.5V (power module output)",
+    "source": "https://docs.px4.io/main/en/flight_controller/durandal"
+  },
+  {
+    "id": "ark-fpv-fc",
+    "brand": "ARK Electronics",
+    "model": "ARK FPV Flight Controller",
+    "category": "fc",
+    "weight_g": 7.5,
+    "current_A": 0.5,
+    "voltage": "3-12S (5.5-54V)",
+    "note": "weight incl. microSD; current is ~500 mA total incl. 200 mA heater",
+    "source": "https://docs.px4.io/main/en/flight_controller/ark_fpv"
+  },
+  {
+    "id": "ark-pi6x-flow",
+    "brand": "ARK Electronics",
+    "model": "ARK Pi6X Flow (without Pi CM4, SD card, ESC)",
+    "category": "fc",
+    "weight_g": 41,
+    "voltage": "up to 6S (25.2V)",
+    "source": "https://docs.px4.io/main/en/flight_controller/ark_pi6x"
+  },
+  {
+    "id": "tbs-crossfire-nano-rx",
+    "brand": "TBS",
+    "model": "Crossfire Nano Rx",
+    "category": "rx",
+    "weight_g": 0.5,
+    "voltage": "3.3-8.4V",
+    "source": "https://www.team-blacksheep.com/products/prod:crossfire_nano_rx"
+  },
+  {
+    "id": "dji-o4-air-unit-pro",
+    "brand": "DJI",
+    "model": "O4 Air Unit Pro (with camera module)",
+    "category": "vtx",
+    "weight_g": 32,
+    "power_W": 10.5,
+    "voltage": "2-6S (7.4-26.4V)",
+    "note": "DJI: ~15.6 g without camera module; antennas ~2.1 g each. power_W is from Oscar Liang review (about 10.5 W at 1200 mW output), not on DJI page: https://oscarliang.com/dji-o4-air-unit-pro/",
+    "source": "https://www.dji.com/global/o4-air-unit/specs"
+  },
+  {
+    "id": "dji-o4-air-unit",
+    "brand": "DJI",
+    "model": "O4 Air Unit (with camera module)",
+    "category": "vtx",
+    "weight_g": 8.2,
+    "voltage": "3.7-13.2V",
+    "note": "DJI: ~5.1 g without camera module; 9.2 g with lens mount; antenna ~0.75 g",
+    "source": "https://www.dji.com/global/o4-air-unit/specs"
+  },
+  {
+    "id": "dji-o4-wide-air-unit",
+    "brand": "DJI",
+    "model": "O4 Wide Air Unit (with camera module)",
+    "category": "vtx",
+    "weight_g": 13.3,
+    "voltage": "3.7-13.2V",
+    "note": "DJI: ~5.1 g without camera module; antenna ~0.75 g",
+    "source": "https://www.dji.com/global/o4-air-unit/specs"
+  },
+  {
+    "id": "walksnail-avatar-hd-vtx",
+    "brand": "Walksnail",
+    "model": "Avatar HD VTX (Pro / V2 kit)",
+    "category": "vtx",
+    "weight_g": 19,
+    "voltage": "2-6S (6-25.2V)",
+    "source": "https://oscarliang.com/walksnail-avatar-hd-pro-v2-kit"
+  },
+  {
+    "id": "walksnail-avatar-hd-vtx-v2-se",
+    "brand": "Walksnail",
+    "model": "Avatar HD VTX V2 SE",
+    "category": "vtx",
+    "weight_g": 15.4,
+    "voltage": "2-6S (6-25.2V)",
+    "source": "https://oscarliang.com/walksnail-avatar-hd-pro-v2-kit"
+  },
+  {
+    "id": "hdzero-freestyle-v2-vtx",
+    "brand": "HDZero",
+    "model": "Freestyle V2 VTX",
+    "category": "vtx",
+    "weight_g": 22.3,
+    "power_W": 15,
+    "voltage": "7-25V",
+    "note": "power is a 6-15 W range depending on RF output (max shown)",
+    "source": "https://oscarliang.com/hdzero-freestyle-v2/"
+  },
+  {
+    "id": "caddx-vista-vtx",
+    "brand": "Caddx",
+    "model": "Vista VTX (DJI FPV system)",
+    "category": "vtx",
+    "weight_g": 19,
+    "voltage": "2-6S (7.4-26.4V)",
+    "source": "https://oscarliang.com/caddx-vista-vtx/"
+  },
+  {
+    "id": "speedybee-tx-ultra",
+    "brand": "SpeedyBee",
+    "model": "TX ULTRA (analog VTX, without antenna)",
+    "category": "vtx",
+    "weight_g": 7,
+    "current_A": 0.56,
+    "voltage": "7-28V",
+    "note": "current is max of 90-560 mA at 12V",
+    "source": "https://www.speedybee.com/speedybee-tx-ultra/"
+  },
+  {
+    "id": "caddx-polar-camera",
+    "brand": "Caddx",
+    "model": "Polar",
+    "category": "camera",
+    "weight_g": 9,
+    "source": "https://oscarliang.com/caddx-polar/"
+  },
+  {
+    "id": "caddx-nebula-pro-camera",
+    "brand": "Caddx",
+    "model": "Nebula Pro",
+    "category": "camera",
+    "weight_g": 6,
+    "source": "https://oscarliang.com/caddx-nebula-pro/"
+  },
+  {
+    "id": "cuav-neo-3-gps",
+    "brand": "CUAV",
+    "model": "NEO 3 GPS",
+    "category": "gps",
+    "weight_g": 33,
+    "voltage": "5V",
+    "source": "https://docs.px4.io/main/en/gps_compass/gps_cuav_neo_3.html"
+  },
+  {
+    "id": "holybro-m8n-m9n-gps",
+    "brand": "Holybro",
+    "model": "M8N / M9N GPS (with case)",
+    "category": "gps",
+    "weight_g": 32,
+    "current_A": 0.15,
+    "voltage": "5V",
+    "note": "weight 'about 32 g with case'; current is 'under 150 mA at 5 V' (upper bound)",
+    "source": "https://docs.px4.io/main/en/gps_compass/gps_holybro_m8n_m9n.html"
+  },
+  {
+    "id": "gopro-hero13-black",
+    "brand": "GoPro",
+    "model": "HERO13 Black",
+    "category": "actioncam",
+    "weight_g": 154,
+    "note": "with battery and mounting fingers per Adorama review",
+    "source": "https://www.adorama.com/alc/?p=105336"
+  }
+]

@@ -1,0 +1,46 @@
+# OpenCopterCalc
+
+Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibliothek wählen und Schwebeflug, Vollgas, Flugzeit, Temperaturen, Schubkurve und Flugleistungen berechnen. Dazu eine **nachvollziehbare Gewichtsaufschlüsselung**: Jedes Gramm ist einem Teil zugeordnet, Schätzungen sind als solche markiert.
+
+**Live:** https://totallynotahackertrustmeiamadolphin.github.io/opencoptercalc/
+
+## Funktionen
+
+- Konfigurator für Rahmen, Motor, Propeller, Akku, Regler und Elektronik, mit Suche in der Bibliothek. Jeder Wert ist überschreibbar.
+- Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung und Reichweite.
+- Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
+- Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
+- Eigene Teile (lokal im Browser), Export und Import als JSON, Vorschlag ans Repo per Issue.
+- Konfigurationen speichern und per Link teilen.
+- Tab „Rechenmodell“: alle Formeln und Konstanten offen erklärt.
+
+Läuft komplett statisch, ohne Build-Schritt und ohne Server. Lokal starten mit z. B. `npx serve .` oder `python -m http.server`. Ein Server ist nötig, weil die Teile per `fetch` geladen werden.
+
+## Genauigkeit gegenüber Referenzrechner
+
+Das Rechenmodell wurde an Ergebnissen von Referenzrechner kalibriert: gleiche Konfiguration, beide Rechner, Ergebnisse vergleichen. Es enthält keinen Code und keine Daten von Referenzrechner, nur beobachtete Ausgaben als Testfälle (`tests/reference-cases.json`).
+
+Abweichung in % (Temperatur in K), Stand der Testfälle:
+
+| Fall | Schwebe-U/min | Schwebestrom | Vollgas-Strom | Vollgas-U/min | Flugzeit | Schub/Gewicht | Motortemp. (K) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A 450quad Air2216 10x4.5 | +0.0 | -0.2 | -0.1 | +0.0 | +0.1 | -1.2 | +0.4 |
+| B 5inch F40ProII2600 5x4.3x3 | +0.0 | +4.1 | -0.2 | +0.1 | +2.7 | -5.8 | -3.8 |
+| C 550quad MN3510-700 12x4 | -0.0 | +0.0 | -0.3 | +0.0 | -1.0 | +1.7 | -4.0 |
+| D hexa MN4010-580 13x4.4 6S | -0.0 | -0.0 | -1.9 | +0.4 | +0.7 | +2.3 | -20.1 |
+| E hexa Air2216 9x4.5 4S | +0.0 | -0.1 | -0.4 | +0.1 | +0.2 | +1.7 | -0.4 |
+| F heavy U5-400 15x5 6S | -0.0 | -0.1 | -0.1 | +0.0 | +0.1 | +4.8 | -8.7 |
+
+Bewusste Unterschiede:
+- **Gewicht:** Referenzrechner rechnet pro Rotor ein verstecktes Zusatzgewicht ein (in unseren Fällen 11–92 g). Hier steht stattdessen jedes Teil einzeln da, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
+- **„Gemischte“ Flugzeit:** eigene, offen dokumentierte Definition, siehe Tab „Rechenmodell“.
+
+Tests: `npm test`. Er prüft die Referenzfälle mit Toleranzen sowie Schema und Plausibilität der Teile-Daten.
+
+## Teile beitragen
+
+Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Kurz: Jeder Wert braucht eine Quelle, nichts wird geraten.
+
+## Lizenz
+
+MIT. Teile-Daten stammen aus den verlinkten Hersteller- und Händlerangaben.

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCopterCalc – Multikopter-Konfigurator &amp; Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>OpenCopterCalc</h1>
+  <p class="sub">Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Genauigkeit ca. ±15 % gegenüber echten Messungen.</p>
+  <nav>
+    <button data-tab="config" class="active">Konfigurator</button>
+    <button data-tab="library">Teile-Bibliothek</button>
+    <button data-tab="about">Rechenmodell</button>
+  </nav>
+</header>
+
+<main>
+<section id="tab-config" class="tab active">
+  <div class="layout">
+    <div class="col-config">
+      <div class="card" id="card-general">
+        <h2>Allgemein</h2>
+        <div class="grid3">
+          <label>Rotoren <select id="g-rotors"><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
+          <label>Anordnung <select id="g-coax"><option value="flat">flach</option><option value="coax">koaxial</option></select></label>
+          <label>Getriebe <input id="g-gear" type="number" step="0.1" value="1"></label>
+          <label>Bauform (Luftwiderstand) <select id="g-design"><option value="low drag">windschnittig</option><option value="with fairing">mit Haube</option><option value="Race">Race</option><option value="Freestyle">Freestyle</option><option value="standard" selected>Standard</option><option value="small Gimbal">mit kleinem Gimbal</option><option value="large Gimbal">mit großem Gimbal</option></select></label>
+        </div>
+        <h3>Umgebung</h3>
+        <div class="grid3">
+          <label>Flugplatzhöhe [m] <input id="env-elev" type="number" value="500"></label>
+          <label>Lufttemperatur [°C] <input id="env-temp" type="number" value="25"></label>
+          <label>Luftdruck QNH [hPa] <input id="env-qnh" type="number" value="1013"></label>
+        </div>
+      </div>
+
+      <div class="card part" data-kind="frames">
+        <h2>Rahmen</h2>
+        <div class="picker"></div>
+        <div class="fields grid3">
+          <label>Gewicht [g] <input data-f="weight_g" type="number"></label>
+          <label>Achsabstand [mm] <input data-f="wheelbase_mm" type="number"></label>
+          <label>max. Prop ["] <input data-f="maxProp_in" type="number" step="0.1"></label>
+        </div>
+      </div>
+
+      <div class="card part" data-kind="motors">
+        <h2>Motor</h2>
+        <div class="picker"></div>
+        <div class="fields grid3">
+          <label>Kv [U/min/V] <input data-f="kv" type="number"></label>
+          <label>Leerlaufstrom Io [A] <input data-f="io_A" type="number" step="0.01"></label>
+          <label>@ Spannung [V] <input data-f="io_V" type="number" step="0.1"></label>
+          <label>Widerstand Rm [Ω] <input data-f="rm_ohm" type="number" step="0.001"></label>
+          <label>Gewicht [g] <input data-f="weight_g" type="number" step="0.1"></label>
+          <label>max. Strom [A] <input data-f="maxCurrent_A" type="number" step="0.1"></label>
+          <label>max. Leistung [W] <input data-f="maxPower_W" type="number"></label>
+          <label>Kühlung <select data-f="cooling"><option>sehr gut</option><option selected>gut</option><option>mittel</option><option>gering</option><option>schlecht</option></select></label>
+        </div>
+      </div>
+
+      <div class="card part" data-kind="props">
+        <h2>Propeller</h2>
+        <div class="picker"></div>
+        <div class="fields grid3">
+          <label>Durchmesser ["] <input data-f="diameter_in" type="number" step="0.1"></label>
+          <label>Steigung ["] <input data-f="pitch_in" type="number" step="0.1"></label>
+          <label>Blätter <input data-f="blades" type="number" min="2" max="6"></label>
+          <label>Gewicht/Stück [g] <input data-f="weight_g" type="number" step="0.1"></label>
+          <label title="Leistungsfaktor: größer = Prop braucht mehr Leistung bei gleicher Drehzahl">PConst <input data-f="pConst" type="number" step="0.01"></label>
+          <label title="Schubfaktor: größer = mehr Schub bei gleicher Drehzahl">TConst <input data-f="tConst" type="number" step="0.01"></label>
+        </div>
+      </div>
+
+      <div class="card part" data-kind="batteries">
+        <h2>Akku</h2>
+        <div class="picker"></div>
+        <div class="fields grid3">
+          <label>Zellen S <input data-f="cells_s" type="number" min="1"></label>
+          <label>parallel P <input data-f="cells_p" type="number" min="1"></label>
+          <label>Kapazität [mAh] <input data-f="capacity_mAh" type="number"></label>
+          <label>C Dauer <input data-f="c_cont" type="number"></label>
+          <label>Gewicht Pack [g] <input data-f="weight_g" type="number"></label>
+          <label>Nennspannung/Zelle [V] <input data-f="cellVoltage_nom" type="number" step="0.01"></label>
+          <label title="Geschätzt aus der Kapazität, wenn der Hersteller nichts angibt">Ri/Zelle [Ω] <input data-f="ri_cell_ohm" type="number" step="0.0001"></label>
+          <label>Ladezustand <select data-f="chargeState"><option value="full">voll</option><option value="normal" selected>normal</option><option value="low">tief</option></select></label>
+          <label>max. Entladung [%] <input data-f="maxDischarge" type="number" value="85"></label>
+        </div>
+      </div>
+
+      <div class="card part" data-kind="escs">
+        <h2>Regler (ESC)</h2>
+        <div class="picker"></div>
+        <div class="fields grid3">
+          <label>Dauerstrom [A] <input data-f="contCurrent_A" type="number"></label>
+          <label>Motoren je Einheit <input data-f="motorsPerUnit" type="number" min="1"></label>
+          <label>Gewicht/Einheit [g] <input data-f="weight_g" type="number" step="0.1"></label>
+          <label title="Geschätzt aus dem Dauerstrom, wenn nichts angegeben ist">Widerstand [Ω] <input data-f="ri_ohm" type="number" step="0.0001"></label>
+        </div>
+      </div>
+
+      <div class="card" id="card-extras">
+        <h2>Elektronik, Nutzlast &amp; Kleinteile</h2>
+        <div class="picker" id="extras-picker"></div>
+        <table class="items" id="extras-table"><thead><tr><th>Teil</th><th>Anz.</th><th>g/Stück</th><th>Strom [A]</th><th></th></tr></thead><tbody></tbody></table>
+        <button id="extras-add-custom" class="small">+ freie Zeile (z. B. Nutzlast)</button>
+        <h3>Kabel, Stecker, Schrauben</h3>
+        <div class="grid3">
+          <label>Pauschale [% der Teile] <input id="misc-pct" type="number" value="5" step="0.5"></label>
+          <label>oder fix [g] <input id="misc-fixed" type="number" placeholder="leer = Pauschale"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-results">
+      <div class="card" id="warnings"></div>
+      <div class="card"><h2>Ergebnis</h2><div id="kpis" class="kpis"></div></div>
+      <div class="card"><h2>Gewicht: woher kommt es?</h2><div id="weight"></div></div>
+      <div class="card"><h2>Details</h2><div id="details"></div></div>
+      <div class="card"><h2>Prüfstand: Schub &amp; Strom über Gas</h2><canvas id="chart-throttle" width="640" height="300"></canvas></div>
+      <div class="card"><h2>Flugzeit über Zuladung</h2><canvas id="chart-payload" width="640" height="300"></canvas></div>
+      <div class="card actions">
+        <button id="btn-share">Link zu dieser Konfiguration kopieren</button>
+        <button id="btn-save">Konfiguration lokal speichern</button>
+        <select id="saved-configs"><option value="">gespeicherte Konfigurationen…</option></select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-library" class="tab">
+  <div class="card">
+    <h2>Teile-Bibliothek</h2>
+    <p>Alle Teile stammen aus <code>data/*.json</code> im Repository, jedes mit Quell-Link zum Herstellerdatenblatt. Eigene Teile werden in deinem Browser gespeichert. Über „Als GitHub-Issue vorschlagen“ landen sie in der gemeinsamen Datenbank.</p>
+    <div class="grid3">
+      <label>Kategorie <select id="lib-kind"></select></label>
+      <label>Suche <input id="lib-search" placeholder="Marke, Modell, Kv…"></label>
+    </div>
+    <div class="tablewrap"><table id="lib-table" class="lib"></table></div>
+  </div>
+  <div class="card">
+    <h2>Eigenes Teil hinzufügen</h2>
+    <form id="custom-form"><div class="grid3" id="custom-fields"></div>
+      <button type="submit">Im Browser speichern</button>
+      <button type="button" id="custom-issue">Als GitHub-Issue vorschlagen</button>
+    </form>
+    <h3>Meine eigenen Teile</h3>
+    <div id="custom-list"></div>
+    <button id="custom-export" class="small">Als JSON exportieren</button>
+    <label class="small">JSON importieren <input type="file" id="custom-import" accept=".json"></label>
+  </div>
+</section>
+
+<section id="tab-about" class="tab">
+  <div class="card prose" id="about"></div>
+</section>
+</main>
+
+<footer>Alle Angaben ohne Gewähr. Teiledaten aus Herstellerangaben, Quelle je Teil verlinkt. Fehler gefunden? <a id="repo-link" href="#">Issue aufmachen</a>.</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

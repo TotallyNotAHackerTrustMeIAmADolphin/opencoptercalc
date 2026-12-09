@@ -1,0 +1,6 @@
+{
+  "name": "opencoptercalc",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.test.mjs", "compare": "node tests/compare.mjs" }
+}

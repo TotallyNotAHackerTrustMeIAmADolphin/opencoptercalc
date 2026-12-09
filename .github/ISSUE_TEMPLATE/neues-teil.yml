@@ -1,0 +1,20 @@
+name: Neues Teil vorschlagen
+description: Motor, Propeller, Akku, Regler, Rahmen oder Elektronik zur Bibliothek hinzufügen
+title: "[Teil] "
+labels: [neues-teil]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: Art, options: [motors, props, batteries, escs, frames, electronics] }
+    validations: { required: true }
+  - type: textarea
+    id: json
+    attributes:
+      label: JSON-Eintrag
+      description: Am einfachsten im Tab „Teile-Bibliothek“ → „Eigenes Teil“ anlegen und „Als Issue vorschlagen“ klicken.
+      render: json
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Quelle (Hersteller- oder Händlerseite mit den Daten) }
+    validations: { required: true }
