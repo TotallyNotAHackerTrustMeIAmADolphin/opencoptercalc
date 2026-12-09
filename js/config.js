@@ -67,6 +67,13 @@ export function evaluate(v, opt = {}) {
   const items = weightItems(v, opt);
   const auw = items.reduce((s, i) => s + i.total, 0);
   const warn = [];
+  // Own parts (no database entry) get the same estimates as database parts for values left empty.
+  const est = [], fill = (o, k, val, name) => { if (!o[k] && val) { o[k] = val; est.push(name); } };
+  fill(v.esc, 'ri_ohm', estimateEscRi(v.esc.contCurrent_A), 'Regler-Widerstand');
+  fill(v.motor, 'rm_ohm', estimateMotorRm(v.motor.kv, v.motor.weight_g), 'Motor Rm');
+  if (!v.motor.io_A) { fill(v.motor, 'io_A', estimateMotorIo(v.motor.kv, v.motor.weight_g), 'Motor Io'); if (v.motor.io_A) v.motor.io_V = 10; }
+  fill(v.batt, 'ri_cell_ohm', estimateCellRi(v.batt.capacity_mAh / (v.batt.cells_p || 1), v.batt.chemistry), 'Akku Ri');
+  if (est.length) warn.push(['info', `Geschätzt, weil nicht eingetragen: ${est.join(', ')}.`]);
   const need = { 'Motor Kv': v.motor.kv, 'Motor Io': v.motor.io_A, 'Motor Rm': v.motor.rm_ohm, 'Prop-Durchmesser': v.prop.diameter_in,
     'Prop-Steigung': v.prop.pitch_in, 'Akku-Zellen': v.batt.cells_s, 'Akku-Kapazität': v.batt.capacity_mAh, 'Akku Ri': v.batt.ri_cell_ohm, 'Regler-Widerstand': v.esc.ri_ohm };
   const missing = Object.entries(need).filter(([, x]) => !x).map(([k]) => k);
