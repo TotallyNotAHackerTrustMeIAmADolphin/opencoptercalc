@@ -130,8 +130,8 @@ export function throttleLimit(s, v) {
   return best && { pct: Math.floor(+(best.d * 100).toFixed(1)), who: best.who, d: best.d };
 }
 
-// Matcher: the current build with one part of `kind` swapped for p. ok = hovers at <= 65 % throttle, keeps
-// thrust/weight >= 2 within the recommended throttle limit, props fit the frame, battery within motor/ESC cell rating.
+// Matcher: the current build with one part of `kind` swapped for p. ok = hovers at <= 65 % throttle, thrust/weight >= 2,
+// full throttle within burst ratings (datasheet or 2x continuous), props fit the frame, battery within motor/ESC cell rating.
 const V_KEY = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };
 const W_GROUP = { frames: 'frame', motors: 'motors', props: 'props', batteries: 'battery', escs: 'escs' };
 export function matchPart(v, opt, kind, p) {
@@ -143,13 +143,15 @@ export function matchPart(v, opt, kind, p) {
   }
   const r = evaluate(v2, o), s = r.sim;
   if (!s) return null;
-  const tl = throttleLimit(s, v2), c = s.curve, i = tl ? c.findIndex(x => x.throttle >= tl.d) : -1;
-  const thrustAt = i > 0 ? c[i - 1].thrust_g + (tl.d - c[i - 1].throttle) / (c[i].throttle - c[i - 1].throttle) * (c[i].thrust_g - c[i - 1].thrust_g) : c.at(-1).thrust_g;
-  const tw = s.total.thrustWeight * thrustAt / c.at(-1).thrust_g;
+  const tw = s.total.thrustWeight;
   // Frame size unknown: props larger than the chosen one count as not fitting.
   const maxD = v.frame.maxProp_in || (!v.frame.wheelbase_mm && v.prop.diameter_in) || Infinity;
-  const ok = s.hover.feasible && s.hover.throttle <= 0.65 && tw >= 2 && v2.prop.diameter_in <= maxD
-    && !r.warn.some(([l, t]) => l === 'bad' && /Prop|Freigabe/.test(t));
+  // Full throttle is short: allowed up to the datasheet burst value, else twice the continuous rating (rule of thumb).
+  const { motor: m, esc: e, batt: b } = v2, under = (x, lim) => !(lim > 0) || x <= lim;
+  const burstOk = under(s.max.I, 2 * m.maxCurrent_A) && under(s.max.pin, 2 * m.maxPower_W)
+    && under(s.max.I, e.burstCurrent_A || 2 * e.contCurrent_A) && under(s.battery.loadC, b.c_burst || 2 * b.c_cont);
+  const ok = s.hover.feasible && s.hover.throttle <= 0.65 && tw >= 2 && v2.prop.diameter_in <= maxD && burstOk
+    && !r.warn.some(([l, t]) => l === 'bad' && !/Vollgas|Akkulast/.test(t));
   return { min: s.battery.flightHoverMin, tw, ok };
 }
 
