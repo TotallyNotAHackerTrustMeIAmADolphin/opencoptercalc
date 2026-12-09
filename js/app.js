@@ -166,8 +166,16 @@ function recompute() {
   if (!db.motors) return;
   const v = collect();
   const names = Object.fromEntries(Object.keys(KINDS).map(k => [k, partName(k)]));
-  const { items, auw, warn, sim } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value), measured: measured() });
+  const { items, auw, warn, sim, fields } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value), measured: measured() });
   last = { v, items, auw, sim };
+  // red = needed but empty, dashed = left empty and estimated (value shown as placeholder)
+  const vKey = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };
+  for (const card of $$('.card.part')) for (const inp of $$('input[data-f]', card)) {
+    const key = `${card.dataset.kind}.${inp.dataset.f}`, est = fields.estimated.includes(key);
+    inp.classList.toggle('missing', fields.missing.includes(key));
+    inp.classList.toggle('estimated', est);
+    inp.placeholder = est ? `≈ ${v[vKey[card.dataset.kind]][inp.dataset.f]} (geschätzt)` : '';
+  }
   renderWeight(items, auw, sim);
   renderKpis(sim, auw);
   renderDetails(sim);

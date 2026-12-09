@@ -68,15 +68,23 @@ export function evaluate(v, opt = {}) {
   const auw = items.reduce((s, i) => s + i.total, 0);
   const warn = [];
   // Own parts (no database entry) get the same estimates as database parts for values left empty.
-  const est = [], fill = (o, k, val, name) => { if (!o[k] && val) { o[k] = val; est.push(name); } };
-  fill(v.esc, 'ri_ohm', estimateEscRi(v.esc.contCurrent_A), 'Regler-Widerstand');
-  fill(v.motor, 'rm_ohm', estimateMotorRm(v.motor.kv, v.motor.weight_g), 'Motor Rm');
-  if (!v.motor.io_A) { fill(v.motor, 'io_A', estimateMotorIo(v.motor.kv, v.motor.weight_g), 'Motor Io'); if (v.motor.io_A) v.motor.io_V = 10; }
-  fill(v.batt, 'ri_cell_ohm', estimateCellRi(v.batt.capacity_mAh / (v.batt.cells_p || 1), v.batt.chemistry), 'Akku Ri');
+  // [label, key in v, field, part kind]; fields lists 'kind.field' of empty inputs for the UI to highlight.
+  const NEED = [['Motor Kv', 'motor', 'kv', 'motors'], ['Motor Io', 'motor', 'io_A', 'motors'], ['Motor Rm', 'motor', 'rm_ohm', 'motors'],
+    ['Prop-Durchmesser', 'prop', 'diameter_in', 'props'], ['Prop-Steigung', 'prop', 'pitch_in', 'props'], ['Akku-Zellen', 'batt', 'cells_s', 'batteries'],
+    ['Akku-Kapazität', 'batt', 'capacity_mAh', 'batteries'], ['Akku Ri', 'batt', 'ri_cell_ohm', 'batteries'], ['Regler-Widerstand', 'esc', 'ri_ohm', 'escs']];
+  const fields = { missing: [], estimated: [] };
+  // Own parts (no database entry) get the same estimates as database parts for values left empty.
+  const est = [], fill = (key, k, val) => { if (!v[key][k] && val) { v[key][k] = val; const n = NEED.find(x => x[1] === key && x[2] === k); est.push(n[0]); fields.estimated.push(`${n[3]}.${k}`); } };
+  fill('esc', 'ri_ohm', estimateEscRi(v.esc.contCurrent_A));
+  fill('motor', 'rm_ohm', estimateMotorRm(v.motor.kv, v.motor.weight_g));
+  if (!v.motor.io_A) { fill('motor', 'io_A', estimateMotorIo(v.motor.kv, v.motor.weight_g)); if (v.motor.io_A) v.motor.io_V = 10; }
+  fill('batt', 'ri_cell_ohm', estimateCellRi(v.batt.capacity_mAh / (v.batt.cells_p || 1), v.batt.chemistry));
   if (est.length) warn.push(['info', `Geschätzt, weil nicht eingetragen: ${est.join(', ')}.`]);
-  const need = { 'Motor Kv': v.motor.kv, 'Motor Io': v.motor.io_A, 'Motor Rm': v.motor.rm_ohm, 'Prop-Durchmesser': v.prop.diameter_in,
-    'Prop-Steigung': v.prop.pitch_in, 'Akku-Zellen': v.batt.cells_s, 'Akku-Kapazität': v.batt.capacity_mAh, 'Akku Ri': v.batt.ri_cell_ohm, 'Regler-Widerstand': v.esc.ri_ohm };
-  const missing = Object.entries(need).filter(([, x]) => !x).map(([k]) => k);
+  const gaps = NEED.filter(([, key, f]) => !v[key][f]);
+  const missing = gaps.map(x => x[0]);
+  fields.missing.push(...gaps.map(x => `${x[3]}.${x[2]}`));
+  const GROUP_KIND = { frame: 'frames', battery: 'batteries', motors: 'motors', props: 'props', escs: 'escs' };
+  for (const it of items) if (it.missing && GROUP_KIND[it.group]) fields.missing.push(`${GROUP_KIND[it.group]}.weight_g`);
   for (const it of items) if (it.missing) warn.push(['warn', `Gewicht fehlt für „${it.label}“: bitte eintragen, sonst ist das Abfluggewicht zu niedrig.`]);
   let sim = null;
   if (missing.length) warn.unshift(['info', `Für die Simulation fehlen noch: ${missing.join(', ')}.`]);
@@ -95,7 +103,7 @@ export function evaluate(v, opt = {}) {
     sim = simulate(input); sim.input = input;
     warnings(sim, v, warn);
   }
-  return { items, auw, missing, warn, sim };
+  return { items, auw, missing, fields, warn, sim };
 }
 
 function warnings(s, v, w) {

@@ -52,6 +52,7 @@ input:hover, select:hover { border-color:#b5bfcc; }
 input:focus, select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(37,99,235,.15); }
 input.edited { background:#fffbeb; border-color:#f59e0b; }
 input.missing { background:#fef2f2; border-color:#f87171; }
+input.estimated { border-style:dashed; border-color:#f59e0b; }
 input.custom-val { margin-top:4px; }
 
 /* part picker: own list instead of a native select */
