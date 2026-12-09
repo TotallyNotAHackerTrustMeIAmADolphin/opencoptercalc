@@ -103,9 +103,9 @@ function initPartCards() {
 function rescalePack(card) {
   const base = state.parts.batteries?.base, f = n => $(`[data-f="${n}"]`, card);
   const S = num(f('cells_s').value), P = num(f('cells_p').value) || 1;
-  if (!base?.capacity_mAh || !base.weight_g || !S) return;
+  if (!base || !S) return;
   const out = scalePack(base, S, P);
-  for (const n of ['capacity_mAh', 'weight_g']) if (!f(n)._own) { f(n).value = out[n]; markEdited(card, f(n)); }
+  for (const n of ['capacity_mAh', 'weight_g']) if (base[n] && !f(n)._own) { f(n).value = out[n]; markEdited(card, f(n)); }
 }
 function markEdited(card, inp) {
   const base = state.parts[card.dataset.kind]?.base || {};
