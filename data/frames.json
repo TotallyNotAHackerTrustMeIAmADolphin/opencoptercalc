@@ -399,5 +399,101 @@
     "type": "multirotor",
     "source": "https://www.readymaderc.com/products/details/86704-tarot-tl65s01-650-sport-carbon-quad-frame-w-retracting-gear",
     "note": "net 0.75 kg; recommended props 12-15 in (up to 17 in specialized builds)"
+  },
+  {
+    "id": "tarot-x8-tl8x000",
+    "brand": "Tarot",
+    "model": "X8 TL8X000",
+    "wheelbase_mm": 1050,
+    "arms": 8,
+    "weight_g": 2560,
+    "maxProp_in": 15,
+    "type": "octo",
+    "source": "https://www.readymaderc.com/products/details/85447-tarot-tl8x000-x8-octocopter-frame-with-retracting-gear",
+    "note": "diagonal 1050 mm; net 2.56 kg incl. retracting gear; recommended 15 in folding props"
+  },
+  {
+    "id": "tarot-t18-tl18t00",
+    "brand": "Tarot",
+    "model": "T18 TL18T00",
+    "wheelbase_mm": 1270,
+    "arms": 8,
+    "weight_g": 2000,
+    "maxProp_in": 18,
+    "type": "octo",
+    "source": "https://www.skyraccoon.com/aircraft/Tarot-RC_T18_T18",
+    "note": "kit weight 2.0 kg; 17-18 in props; arm count from octocopter designation"
+  },
+  {
+    "id": "eft-e410p",
+    "brand": "EFT",
+    "model": "E410P 10L",
+    "wheelbase_mm": 1416,
+    "arms": 4,
+    "weight_g": 5000,
+    "maxProp_in": 30,
+    "type": "quad",
+    "source": "https://bharatskytech.com/product/eft-e416p-16l-agricultural-drone-frame/",
+    "note": "agricultural frame; reseller variant table; 30 in prop"
+  },
+  {
+    "id": "eft-e416p",
+    "brand": "EFT",
+    "model": "E416P 16L",
+    "wheelbase_mm": 1362,
+    "arms": 4,
+    "weight_g": 5070,
+    "maxProp_in": 34,
+    "type": "quad",
+    "source": "https://bharatskytech.com/product/eft-e416p-16l-agricultural-drone-frame/",
+    "note": "reseller variant table; same page also says ~1610 mm wheelbase and 36-40 in props; MTOW ~37 kg"
+  },
+  {
+    "id": "eft-e420p",
+    "brand": "EFT",
+    "model": "E420P 20L",
+    "wheelbase_mm": 1462,
+    "arms": 4,
+    "weight_g": 5140,
+    "maxProp_in": 36,
+    "type": "quad",
+    "source": "https://bharatskytech.com/product/eft-e416p-16l-agricultural-drone-frame/",
+    "note": "reseller variant table"
+  },
+  {
+    "id": "eft-e610p",
+    "brand": "EFT",
+    "model": "E610P 10L",
+    "wheelbase_mm": 1407,
+    "arms": 6,
+    "weight_g": 5920,
+    "maxProp_in": 24,
+    "type": "hexa",
+    "source": "https://bharatskytech.com/product/eft-e616p-16l-agricultural-drone-frame/",
+    "note": "reseller variant table"
+  },
+  {
+    "id": "eft-e616p",
+    "brand": "EFT",
+    "model": "E616P 16L",
+    "wheelbase_mm": 1644,
+    "arms": 6,
+    "weight_g": 6410,
+    "maxProp_in": 30,
+    "type": "hexa",
+    "source": "https://bharatskytech.com/product/eft-e616p-16l-agricultural-drone-frame/",
+    "note": "reseller variant table; MTOW ~35 kg; main table says 28-32 in props"
+  },
+  {
+    "id": "eft-e620p",
+    "brand": "EFT",
+    "model": "E620P 20L",
+    "wheelbase_mm": 1854,
+    "arms": 6,
+    "weight_g": 6790,
+    "maxProp_in": 34,
+    "type": "hexa",
+    "source": "https://bharatskytech.com/product/eft-e616p-16l-agricultural-drone-frame/",
+    "note": "reseller variant table"
   }
 ]

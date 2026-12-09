@@ -11,7 +11,9 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 - Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
 - Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
 - Eigene Teile (lokal im Browser), Export und Import als JSON, Vorschlag ans Repo per Issue.
-- Konfigurationen speichern und per Link teilen.
+- Konfigurationen speichern und per Link teilen. Der Link enthält alle Werte, liefert also auch nach Änderungen an der Datenbank dieselben Zahlen.
+- Druckansicht (auch als PDF) mit Link und Datum, Export aller Eingaben und Ergebnisse als JSON.
+- Jede Auswahl hat auch „eigener Wert“, z. B. Rotorzahl, Bauform-Faktor, Kühlung oder Ladezustand.
 - Tab „Rechenmodell“: alle Formeln und Konstanten offen erklärt.
 
 Läuft komplett statisch, ohne Build-Schritt und ohne Server. Lokal starten mit z. B. `npx serve .` oder `python -m http.server`. Ein Server ist nötig, weil die Teile per `fetch` geladen werden.
@@ -63,6 +65,8 @@ Bewusste Unterschiede:
   Herleitung, Formeln und Quellen stehen in [docs/rechenmodell-research.md](docs/rechenmodell-research.md).
 
 Tests: `npm test`. Er prüft die Referenzfälle mit Toleranzen sowie Schema und Plausibilität der Teile-Daten.
+
+Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 13 %, Strom 54 %. Bei großen Motoren liegen die gemessenen Drehzahlen bei Vollgas nur bei 75–85 % dessen, was Kv × Spannung erwarten lässt. Diese Lücke ist im Modell noch offen.
 
 ## Teile beitragen
 

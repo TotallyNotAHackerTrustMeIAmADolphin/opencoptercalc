@@ -79,7 +79,7 @@ export function simulate(cfg, k = K) {
   if (cfg.coax) pc = { ...pc, fm: pc.fm / k.coaxPower, stat: { ct: pc.stat.ct * k.coaxPower ** (-2 / 3), cp: pc.stat.cp } };
 
   const S = b.S, P = b.P || 1;
-  const voc = S * (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7);
+  const voc = S * (typeof b.chargeState === 'number' ? b.chargeState : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7)); // number = own rest voltage per cell
   const riPack = b.cellRi_ohm * S / P;
   const capAh = b.cellCap_mAh * P / 1000;
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
@@ -88,7 +88,7 @@ export function simulate(cfg, k = K) {
   const kt = 60 / (2 * Math.PI * m.kv);
   const rpmRef = m.kv * (m.ioV || 10);
   const io = rpm => m.io * Math.pow(Math.max(rpm, 1) / rpmRef, k.ioExp);
-  const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (COOLING[m.cooling || 'gut'] ?? 1);
+  const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'gut'] ?? 1);
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
   const propPower = (rpm, c) => c.cp * rho * Math.pow(rpm / gear / 60, 3) * Math.pow(D, 5);
@@ -160,7 +160,7 @@ export function simulate(cfg, k = K) {
   const usable_g = maxThrustTotal_g * k.usableThrust;
   const cosTilt = cfg.auw_g / usable_g;
   const tilt = cosTilt < 1 ? Math.acos(cosTilt) : 0;
-  const cdA = k.cdA0 * Math.pow((cfg.frame?.wheelbase_mm || 450) / 1000, 2) * (k.design[cfg.design || 'standard'] ?? 1); // m^2
+  const cdA = k.cdA0 * Math.pow((cfg.frame?.wheelbase_mm || 450) / 1000, 2) * (typeof cfg.design === 'number' ? cfg.design : k.design[cfg.design || 'standard'] ?? 1); // m^2
   const v0 = k.zeroThrust * max.rpm / gear / 60 * cfg.prop.pitch * 0.0254; // m/s
   const T0 = maxThrustTotal_g / 1000 * G, thrustAt = va => T0 * Math.max(0, 1 - va / v0) ** 2;
   // Climb: thrust left after the axial inflow must still carry the weight.

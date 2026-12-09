@@ -1,0 +1,37 @@
+{
+  "motors": [
+    {
+      "id": "crazepony-dx2205-2300kv",
+      "brand": "Crazepony",
+      "model": "DX2205 2300KV",
+      "kv": 2300,
+      "weight_g": 28.8,
+      "maxCurrent_A": 27.6,
+      "maxPower_W": 408,
+      "cells": "2-4S",
+      "stator": "2205",
+      "shaft_mm": 5,
+      "note": "Händlerangaben (Amazon). Io und Rm veröffentlicht der Hersteller nicht; bitte selbst eintragen oder messen.",
+      "source": "https://www.amazon.com/Crazepony-DX2205-2300KV-Brushless-Quadcopter/dp/B07B4738T9"
+    }
+  ],
+  "batteries": [
+    {
+      "id": "lemonrc-4300mah-4s-35c-xt90",
+      "brand": "LemonRC (Pichler)",
+      "model": "4300mAh 4S 35C/70C XT90 (Pichler 15733)",
+      "chemistry": "LiPo",
+      "cells_s": 4,
+      "cells_p": 1,
+      "capacity_mAh": 4300,
+      "c_cont": 35,
+      "c_burst": 70,
+      "weight_g": 422,
+      "cellVoltage_nom": 3.7,
+      "connector": "XT90",
+      "source": "https://www.galaxus.de/de/s5/product/pichler-lemonrc-xt-4300-148v-35c-lipo-akku-4300-mah-1480-v-rc-akku-24449893",
+      "note": "Maße 136 x 43 x 33 mm (Galaxus)."
+    }
+  ],
+  "props": []
+}

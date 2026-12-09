@@ -1,0 +1,21 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { toLink, fromLink } from '../js/config.js';
+
+test('lesbarer Link: hin und zurück', () => {
+  const s = { g: ['6', 'flat', '1', 'standard'], env: ['500', '25', '1013'], misc: ['5', ''], meas: ['600', ['frame', 'escs,extras']],
+    extras: [{ name: 'FC; Empfänger', qty: 1, weight_g: 12 }],
+    parts: { frames: { id: undefined, edits: { weight_g: '500' } }, motors: { id: 'crazepony-dx2205-2300kv', edits: { kv: '2300', io_A: '1.4' } } } };
+  const link = toLink(s);
+  assert.match(link, /rotoren=6&/);
+  assert.match(link, /motor=crazepony-dx2205-2300kv/);
+  const r = fromLink(link);
+  assert.deepEqual(r.g, s.g); assert.deepEqual(r.env, s.env); assert.deepEqual(r.meas, s.meas);
+  assert.equal(r.parts.motors.edits.io_A, '1.4'); assert.equal(r.parts.frames.edits.weight_g, '500'); assert.equal(r.parts.frames.id, undefined);
+  assert.equal(r.extras[0].weight_g, 12);
+});
+
+test('alter Base64-Link lädt weiter', () => {
+  const old = Buffer.from(JSON.stringify({ g: ['4'], env: [], parts: {} })).toString('base64');
+  assert.deepEqual(fromLink(old).g, ['4']);
+});

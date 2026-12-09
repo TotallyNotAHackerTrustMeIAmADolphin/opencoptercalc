@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, toLink, fromLink } from './config.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
@@ -25,21 +25,49 @@ const findPart = (kind, id) => db[kind]?.find(p => p.id === id);
 // ---------- configurator state ----------
 const state = { parts: {}, extras: [] };
 
-function makePicker(container, kind, onPick) {
-  container.innerHTML = '<input type="search" placeholder="suchen…"><select></select>';
-  const [search, sel] = [$('input', container), $('select', container)];
-  const fill = () => {
-    const q = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    const cur = sel.value;
-    sel.innerHTML = '<option value="">– auswählen –</option>' + db[kind]
-      .filter(p => q.every(w => KINDS[kind].name(p).toLowerCase().includes(w) || String(p.stator || '').includes(w)))
-      .map(p => `<option value="${p.id}">${KINDS[kind].name(p)}${p.custom ? ' (eigen)' : ''}</option>`).join('');
-    sel.value = cur;
+// Own list instead of a native <select>: some browsers close the native popup right away, and this way search and list are one field.
+// onPick(null) = "eigene Werte".
+function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (frei eingeben)') {
+  container.innerHTML = '<div class="combo"><input type="search" placeholder="suchen oder auswählen…" autocomplete="off"><div class="combo-list" hidden></div></div>';
+  const [inp, list] = [$('input', container), $('.combo-list', container)];
+  let shown = '', hi = 0, items = [];
+  const label = p => KINDS[kind].name(p) + (p.custom ? ' (eigen)' : '');
+  const render = () => {
+    const q = inp.value === shown ? [] : inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+    items = [null, ...db[kind].filter(p => q.every(w => label(p).toLowerCase().includes(w) || String(p.stator || '').includes(w)))];
+    hi = Math.min(hi, items.length - 1);
+    list.innerHTML = items.map((p, i) => `<div class="${i === hi ? 'hi' : ''}${p ? '' : ' custom'}" data-i="${i}">${p ? label(p) : customLabel}</div>`).join('')
+      + (items.length === 1 ? '<div class="none">kein Treffer</div>' : '');
+    list.hidden = false;
+    list.children[hi]?.scrollIntoView({ block: 'nearest' });
   };
-  search.addEventListener('input', fill);
-  sel.addEventListener('change', () => sel.value && onPick(findPart(kind, sel.value)));
-  fill();
-  return { set: id => { sel.value = id; } };
+  const pick = i => { const p = items[i]; inp.value = shown = p ? label(p) : customLabel; list.hidden = true; inp.blur(); onPick(p ?? null); };
+  inp.addEventListener('focus', () => { hi = 0; render(); inp.select(); });
+  inp.addEventListener('input', () => { hi = 0; render(); });
+  inp.addEventListener('blur', () => { list.hidden = true; inp.value = shown; });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(items.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); render(); e.preventDefault(); }
+    else if (e.key === 'Enter') { pick(hi); e.preventDefault(); }
+    else if (e.key === 'Escape') inp.blur();
+  });
+  list.addEventListener('mousedown', e => { const d = e.target.closest('[data-i]'); e.preventDefault(); if (d) pick(+d.dataset.i); });
+  return { set: (id, custom) => { const p = findPart(kind, id); inp.value = shown = p ? label(p) : custom ? customLabel : ''; } };
+}
+
+// "eigener Wert…" for fixed dropdowns: a number field appears next to the select; selVal() returns that number.
+function addCustomOption(sel, title) {
+  sel.insertAdjacentHTML('beforeend', '<option value="custom">eigener Wert…</option>');
+  const inp = Object.assign(document.createElement('input'), { type: 'number', step: 'any', className: 'custom-val', title, placeholder: title, hidden: true });
+  sel.after(inp);
+  sel.addEventListener('change', () => { inp.hidden = sel.value !== 'custom'; if (!inp.hidden) inp.focus(); });
+  inp.addEventListener('input', () => sel.dispatchEvent(new Event('input', { bubbles: true })));
+}
+const selVal = sel => sel.value === 'custom' ? num(sel.nextElementSibling.value) : sel.value;
+function setSel(sel, v) {
+  if (v == null) return;
+  const box = sel.nextElementSibling?.classList.contains('custom-val') ? sel.nextElementSibling : null;
+  if (v !== 'custom' && [...sel.options].some(o => o.value === String(v))) { sel.value = v; if (box) box.hidden = true; return; }
+  if (box) { sel.value = 'custom'; box.value = v; box.hidden = false; }
 }
 
 function initPartCards() {
@@ -56,13 +84,13 @@ function initPartCards() {
         else if (!keepEdits && inp.tagName === 'INPUT' && f !== 'maxDischarge') inp.value = '';
         inp.classList.remove('edited');
       }
-      src.innerHTML = p ? `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}` : '';
+      src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}`;
       recompute();
     };
-    const picker = makePicker($('.picker', card), kind, p => apply(p));
+    const picker = makePicker($('.picker', card), kind, p => apply(p, !p));
     card._set = (id, values) => {
-      const p = findPart(kind, id); picker.set(id || ''); apply(p);
-      if (values) for (const inp of $$('[data-f]', card)) if (values[inp.dataset.f] != null) { inp.value = values[inp.dataset.f]; markEdited(card, inp); }
+      const p = findPart(kind, id); picker.set(id || '', !p && values); apply(p);
+      if (values) for (const inp of $$('[data-f]', card)) if (values[inp.dataset.f] != null) { if (inp.tagName === 'SELECT') setSel(inp, values[inp.dataset.f]); else inp.value = values[inp.dataset.f]; markEdited(card, inp); }
       recompute();
     };
     for (const inp of $$('[data-f]', card)) inp.addEventListener('input', () => { markEdited(card, inp); recompute(); });
@@ -74,13 +102,14 @@ function markEdited(card, inp) {
 }
 function readCard(kind) {
   const card = $(`.card.part[data-kind="${kind}"]`), v = {};
-  for (const inp of $$('[data-f]', card)) v[inp.dataset.f] = inp.tagName === 'SELECT' ? inp.value : num(inp.value);
+  for (const inp of $$('[data-f]', card)) v[inp.dataset.f] = inp.tagName === 'SELECT' ? selVal(inp) : num(inp.value);
   return v;
 }
 
 // ---------- extras (electronics, payload) ----------
 function initExtras() {
   makePicker($('#extras-picker'), 'electronics', p => {
+    if (!p) { $('#extras-add-custom').click(); return; }
     state.extras.push({ id: p.id, name: KINDS.electronics.name(p), qty: 1, weight_g: p.weight_g ?? 0,
       current_A: p.current_A ?? (p.power_W ? null : 0), power_W: p.power_W, source: p.source });
     renderExtras(); recompute();
@@ -101,13 +130,13 @@ function renderExtras() {
 }
 
 // ---------- weight ----------
-const COLORS = { frame: '#5c6bc0', motors: '#c62828', props: '#ef6c00', escs: '#8e24aa', battery: '#2e7d32', extras: '#00838f', misc: '#9e9e9e' };
+const COLORS = { frame: '#5c6bc0', motors: '#c62828', props: '#ef6c00', escs: '#8e24aa', battery: '#2e7d32', extras: '#00838f', misc: '#9e9e9e', measured: '#455a64' };
 const partName = kind => { const p = state.parts[kind]; return p?.id ? KINDS[kind].name(findPart(kind, p.id) || {}) : null; };
 
 function renderWeight(items, auw, sim) {
   const groups = {};
   for (const i of items) groups[i.group] = (groups[i.group] || 0) + i.total;
-  const names = { frame: 'Rahmen', motors: 'Motoren', props: 'Propeller', escs: 'Regler', battery: 'Akku', extras: 'Elektronik & Nutzlast', misc: 'Kleinteile' };
+  const names = { frame: 'Rahmen', motors: 'Motoren', props: 'Propeller', escs: 'Regler', battery: 'Akku', extras: 'Elektronik & Nutzlast', misc: 'Kleinteile', measured: 'Gewogen' };
   const bar = Object.entries(groups).filter(([, g]) => g > 0).map(([k, g]) =>
     `<div style="width:${g / auw * 100}%;background:${COLORS[k]}" title="${names[k]}: ${fmt(g, 0)} g"></div>`).join('');
   const rows = items.map(i => `<tr><td><span class="swatch" style="background:${COLORS[i.group]}"></span>${i.label}
@@ -123,10 +152,11 @@ function renderWeight(items, auw, sim) {
 }
 
 // ---------- compute ----------
+const measured = () => { const g = num($('#meas-g').value); return g == null ? null : { g, incl: $$('#meas-incl input:checked').flatMap(c => c.value.split(',')) }; };
 let last = null;
 function collect() {
   return {
-    rotors: +$('#g-rotors').value, design: $('#g-design').value, coax: $('#g-coax').value === 'coax', gear: num($('#g-gear').value) || 1,
+    rotors: Math.max(1, Math.round(selVal($('#g-rotors')) || 4)), design: selVal($('#g-design')) ?? 'standard', coax: $('#g-coax').value === 'coax', gear: num($('#g-gear').value) || 1,
     env: { elevation: num($('#env-elev').value) ?? 0, tempC: num($('#env-temp').value) ?? 15, qnh: num($('#env-qnh').value) ?? 1013.25 },
     frame: readCard('frames'), motor: readCard('motors'), prop: readCard('props'), batt: readCard('batteries'), esc: readCard('escs'),
   };
@@ -136,7 +166,7 @@ function recompute() {
   if (!db.motors) return;
   const v = collect();
   const names = Object.fromEntries(Object.keys(KINDS).map(k => [k, partName(k)]));
-  const { items, auw, warn, sim } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value) });
+  const { items, auw, warn, sim } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value), measured: measured() });
   last = { v, items, auw, sim };
   renderWeight(items, auw, sim);
   renderKpis(sim, auw);
@@ -189,22 +219,32 @@ function renderDetails(s) {
 
 // ---------- charts (plain canvas) ----------
 function chart(cv, series, xLabel) {
-  const c = cv.getContext('2d'), W = cv.width, H = cv.height, L = 48, R = 48, T = 14, B = 34;
-  c.clearRect(0, 0, W, H); c.font = '11px system-ui'; c.fillStyle = '#667';
+  // Draw at the canvas' real on-screen size × devicePixelRatio, so lines and text stay sharp.
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 640, H = Math.round(Math.min(320, Math.max(220, W * 0.45)));
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; }
+  const c = cv.getContext('2d'), L = 52, R = 52, T = 30, B = 40;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  c.font = '11.5px "Segoe UI", system-ui, sans-serif'; c.fillStyle = '#6b7686'; c.textBaseline = 'middle';
   if (!series.length) return;
   const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
   const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
-  c.strokeStyle = '#dde1e6'; c.strokeRect(L, T, W - L - R, H - T - B);
-  for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; c.fillText(fmt(x, x1 - x0 < 10 ? 1 : 0), X(x) - 10, H - B + 14); }
-  c.fillText(xLabel, W / 2 - 30, H - 6);
+  c.strokeStyle = '#eef1f5'; c.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = Math.round(T + (H - T - B) * i / 4) + 0.5; c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke(); }
+  c.textAlign = 'center';
+  for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; c.fillText(fmt(x, x1 - x0 < 10 ? 1 : 0), X(x), H - B + 14); }
+  c.fillText(xLabel, (L + W - R) / 2, H - 10);
   series.forEach((s, si) => {
-    const ys = s.pts.map(p => p[1]).filter(Number.isFinite), y1 = Math.max(...ys) * 1.05 || 1;
+    const ys = s.pts.map(p => p[1]).filter(Number.isFinite), raw = Math.max(...ys) * 1.02 / 4 || 0.25;
+    const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps
     const Y = y => H - B - y / y1 * (H - T - B);
-    c.strokeStyle = s.color; c.lineWidth = 2; c.beginPath();
+    c.strokeStyle = s.color; c.lineWidth = 2.25; c.lineJoin = c.lineCap = 'round'; c.beginPath();
     s.pts.forEach(([x, y], i) => Number.isFinite(y) && (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke();
-    c.fillStyle = s.color; const ax = si === 0 ? 4 : W - R + 4;
-    for (let i = 0; i <= 4; i++) c.fillText(fmt(y1 * i / 4, y1 < 10 ? 1 : 0), ax, Y(y1 * i / 4) + 4);
-    c.fillText(s.label, si === 0 ? L + 6 : W - R - 6 - c.measureText(s.label).width, T + 14 + 0 * si);
+    c.fillStyle = s.color; c.textAlign = si === 0 ? 'right' : 'left';
+    for (let i = 0; i <= 4; i++) c.fillText(fmt(y1 * i / 4, y1 < 10 ? 1 : 0), si === 0 ? L - 8 : W - R + 8, Y(y1 * i / 4));
+    // legend: colored dot + label, top-left / top-right
+    c.font = '600 12px "Segoe UI", system-ui, sans-serif'; const tw = c.measureText(s.label).width, lx = si === 0 ? L : W - R - tw - 14;
+    c.beginPath(); c.arc(lx + 4, T - 14, 4, 0, 7); c.fill(); c.textAlign = 'left'; c.fillText(s.label, lx + 14, T - 14);
+    c.font = '11.5px "Segoe UI", system-ui, sans-serif';
   });
   c.lineWidth = 1;
 }
@@ -212,43 +252,45 @@ function drawCharts(s) {
   const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise');
   if (!s) { chart(ct, []); chart(cp, []); chart(cc, []); return; }
   const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000;
-  chart(cc, [{ label: 'Strom gesamt [A]', color: '#1565c0', pts: pc.map(p => [p.V * 3.6, p.I]) },
-             { label: 'Flugzeit [min]', color: '#2e7d32', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) }], 'Geschwindigkeit [km/h]');
+  chart(cc, [{ label: 'Strom gesamt [A]', color: '#2563eb', pts: pc.map(p => [p.V * 3.6, p.I]) },
+             { label: 'Flugzeit [min]', color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) }], 'Geschwindigkeit [km/h]');
   const tc = s.curve;
-  chart(ct, [{ label: 'Schub gesamt [g]', color: '#c62828', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
-             { label: 'Strom gesamt [A]', color: '#1565c0', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]');
+  chart(ct, [{ label: 'Schub gesamt [g]', color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
+             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]');
   const pts = [];
   const maxPay = Math.max(50, s.flight.payloadMax_g);
   for (let i = 0; i <= 20; i++) {
     const pay = maxPay * i / 20, r = simulate({ ...s.input, auw_g: s.input.auw_g + pay });
     pts.push([pay, r.hover.feasible && r.hover.throttle <= 0.8 ? r.battery.flightHoverMin : NaN]);
   }
-  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#2e7d32', pts }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)');
+  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)');
 }
 
 // ---------- persistence: share link + local saves ----------
 function snapshot() {
-  const s = { g: [$('#g-rotors').value, $('#g-coax').value, $('#g-gear').value, $('#g-design').value], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
-    misc: [$('#misc-pct').value, $('#misc-fixed').value], extras: state.extras, parts: {} };
+  const s = { g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
+    misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: state.extras, parts: {} };
   for (const card of $$('.card.part')) {
     const kind = card.dataset.kind, edits = {};
-    for (const inp of $$('[data-f]', card)) if (inp.classList.contains('edited') || !state.parts[kind]?.id) if (inp.value !== '') edits[inp.dataset.f] = inp.value;
-    for (const sel of $$('select[data-f]', card)) edits[sel.dataset.f] = sel.value;
+    // all values, not only edits: the link gives the same numbers even after the parts database changes
+    for (const inp of $$('[data-f]', card)) if (inp.value !== '') edits[inp.dataset.f] = inp.value;
+    for (const sel of $$('select[data-f]', card)) edits[sel.dataset.f] = selVal(sel);
     s.parts[kind] = { id: state.parts[kind]?.id, edits };
   }
   return s;
 }
 function restore(s) {
-  [$('#g-rotors').value, $('#g-coax').value, $('#g-gear').value, $('#g-design').value = 'standard'] = s.g;
+  setSel($('#g-rotors'), s.g[0]); [$('#g-coax').value, $('#g-gear').value] = [s.g[1], s.g[2]]; setSel($('#g-design'), s.g[3] ?? 'standard');
   [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value] = s.env;
   [$('#misc-pct').value, $('#misc-fixed').value] = s.misc || [5, ''];
+  const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
   state.extras = s.extras || []; renderExtras();
   for (const card of $$('.card.part')) { const p = s.parts?.[card.dataset.kind]; if (p) card._set(p.id, p.edits); }
   recompute();
 }
 let hashTimer;
-function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', '#' + btoa(unescape(encodeURIComponent(JSON.stringify(snapshot()))))), 300); }
-function loadHash() { try { if (location.hash.length > 2) { restore(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))))); return true; } } catch (e) { console.warn('bad link', e); } return false; }
+function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', '#' + toLink(snapshot())), 300); }
+function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(location.hash.slice(1))); return true; } } catch (e) { console.warn('bad link', e); } return false; }
 
 function initActions() {
   $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = 'Link kopiert ✓'; setTimeout(() => $('#btn-share').textContent = 'Link zu dieser Konfiguration kopieren', 1500); };
@@ -256,7 +298,18 @@ function initActions() {
   $('#btn-save').onclick = () => { const name = prompt('Name der Konfiguration?'); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
   $('#saved-configs').onchange = e => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); if (saved[e.target.value]) restore(saved[e.target.value]); };
   fillSaved();
-  for (const id of ['g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed']) $('#' + id).addEventListener('input', recompute);
+  const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
+  window.addEventListener('beforeprint', () => { $('#print-link').textContent = `Stand ${new Date().toLocaleString('de-DE')} · Konfiguration: ${linkNow()}`; });
+  $('#btn-print').onclick = () => window.print();
+  $('#btn-export').onclick = () => {
+    const { items, auw, sim } = last || {};
+    const data = { tool: 'OpenCopterCalc', date: new Date().toISOString(), link: linkNow(), config: snapshot(), weight: { auw_g: auw, items }, results: sim };
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `opencoptercalc-${new Date().toISOString().slice(0, 10)}.json` });
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && drawCharts(last.sim), 120); });
+  for (const id of ['g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed', 'meas-g']) $('#' + id).addEventListener('input', recompute);
+  $('#meas-incl').addEventListener('change', recompute);
 }
 
 // ---------- library ----------
@@ -319,6 +372,7 @@ async function boot() {
   $('#repo-link').href = REPO + '/issues';
   $('#about').innerHTML = aboutHtml;
   await loadDB();
+  for (const [sel, t] of [['#g-rotors', 'Anzahl Rotoren'], ['#g-design', 'Widerstandsfaktor (Standard = 1)'], ['select[data-f="cooling"]', 'Faktor Wärmewiderstand (gut = 1)'], ['select[data-f="chargeState"]', 'Ruhespannung/Zelle [V]']]) addCustomOption($(sel), t);
   initPartCards(); initExtras(); initActions(); initLibrary();
   if (!loadHash()) restore(DEFAULTS.example(db));
 }

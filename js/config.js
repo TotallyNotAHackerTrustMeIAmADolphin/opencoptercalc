@@ -44,11 +44,17 @@ export function weightItems(v, opt) {
   add('escs', n.escs || 'Regler', Math.ceil(rot / per), v.esc.weight_g, per > 1 ? `${per} Motoren je Einheit` : '');
   add('battery', n.batteries || 'Akku', 1, v.batt.weight_g);
   for (const e of opt.extras || []) add('extras', e.name, e.qty || 0, e.weight_g);
-  const parts = items.reduce((s, i) => s + i.total, 0);
+  // opt.measured = { g, incl: [groups] }: a weighed sub-assembly replaces the listed groups
+  const m = opt.measured?.g != null ? opt.measured : null, inM = g => !!m && m.incl.includes(g);
+  const parts = items.reduce((s, i) => s + (inM(i.group) ? 0 : i.total), 0);
   const fixed = opt.miscFixed ?? null, pct = opt.miscPct ?? 5;
   const misc = fixed ?? parts * pct / 100;
   items.push({ group: 'misc', label: 'Kabel, Stecker, Schrauben, Kleinteile', qty: 1, unit: misc, total: misc,
     note: fixed != null ? 'fester Wert' : `Schätzung: ${pct} % von ${fmt(parts, 0)} g`, estimate: fixed == null });
+  if (m) {
+    for (const i of items) if (inM(i.group)) Object.assign(i, { total: 0, missing: false, estimate: false, note: 'im gewogenen Gewicht enthalten' });
+    items.unshift({ group: 'measured', label: 'Gewogen', qty: 1, unit: m.g, total: m.g, note: 'eigene Messung' });
+  }
   return items;
 }
 
@@ -98,4 +104,36 @@ function warnings(s, v, w) {
     const arm = wb / 2 * Math.sin(Math.PI / v.rotors) * 2; // spacing between neighbouring motors
     if (D * 25.4 > arm) w.push(['bad', `Props berühren sich: Ø ${fmt(D * 25.4, 0)} mm > Motorabstand ${fmt(arm, 0)} mm.`]);
   }
+}
+
+// ---------- share link: readable key=value hash (old base64-JSON links still load) ----------
+const LINK_KINDS = { frames: 'rahmen', motors: 'motor', props: 'prop', batteries: 'akku', escs: 'regler' };
+const LINK_TOP = [['rotoren', s => s.g, 0], ['anordnung', s => s.g, 1], ['getriebe', s => s.g, 2], ['bauform', s => s.g, 3],
+  ['hoehe', s => s.env, 0], ['temp', s => s.env, 1], ['qnh', s => s.env, 2], ['kleinteile_pct', s => s.misc, 0], ['kleinteile_g', s => s.misc, 1], ['gewogen_g', s => s.meas, 0]];
+
+export function toLink(s) {
+  const q = new URLSearchParams();
+  for (const [k, get, i] of LINK_TOP) { const v = get(s)?.[i]; if (v != null && v !== '') q.set(k, v); }
+  if (s.meas?.[0]) q.set('gewogen_mit', s.meas[1].join('+'));
+  for (const e of s.extras || []) q.append('extra', [e.qty, e.weight_g, e.current_A ?? '', e.id ?? '', e.name].join(';'));
+  for (const [kind, p] of Object.entries(s.parts || {})) {
+    const k = LINK_KINDS[kind];
+    if (p.id) q.set(k, p.id);
+    for (const [f, v] of Object.entries(p.edits || {})) if (v != null && v !== '') q.set(`${k}.${f}`, v);
+  }
+  return q.toString().replace(/%2C/g, ',').replace(/%2B/g, '+');
+}
+
+export function fromLink(hash) {
+  if (/^eyJ/.test(hash)) return JSON.parse(decodeURIComponent(escape(atob(hash))));
+  const q = new URLSearchParams(hash.replace(/\+/g, '%2B')), s = { g: [], env: [], misc: [], meas: [], extras: [], parts: {} };
+  for (const [k, get, i] of LINK_TOP) get(s)[i] = q.get(k) ?? '';
+  s.meas[1] = q.has('gewogen_mit') ? q.get('gewogen_mit').split('+').filter(Boolean) : null;
+  s.extras = q.getAll('extra').map(x => { const [qty, w, a, id, ...n] = x.split(';'), name = n.join(';'); return { ...(id ? { id } : {}), name, qty: +qty, weight_g: +w, ...(a ? { current_A: +a } : {}) }; });
+  for (const [kind, k] of Object.entries(LINK_KINDS)) {
+    const edits = {};
+    for (const [key, v] of q) if (key.startsWith(k + '.')) edits[key.slice(k.length + 1)] = v;
+    if (q.has(k) || Object.keys(edits).length) s.parts[kind] = { id: q.get(k) || undefined, edits };
+  }
+  return s;
 }

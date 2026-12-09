@@ -10,6 +10,7 @@
 <header>
   <h1>OpenCopterCalc</h1>
   <p class="sub">Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Genauigkeit ca. ±15 % gegenüber echten Messungen.</p>
+  <p class="print-only" id="print-link"></p>
   <nav>
     <button data-tab="config" class="active">Konfigurator</button>
     <button data-tab="library">Teile-Bibliothek</button>
@@ -113,6 +114,20 @@
           <label>oder fix [g] <input id="misc-fixed" type="number" placeholder="leer = Pauschale"></label>
         </div>
       </div>
+
+      <div class="card" id="card-measured">
+        <h2>Gewogenes Gewicht (optional)</h2>
+        <p class="src">Schon etwas gewogen? Gewicht eintragen und anhaken, was auf der Waage lag. Alles nicht Angehakte wird aus den Teilen dazugerechnet.</p>
+        <div class="grid3"><label>Gewogen [g] <input id="meas-g" type="number" min="0" placeholder="leer = aus Teilen"></label></div>
+        <div class="checks" id="meas-incl">
+          <label><input type="checkbox" value="frame" checked> Rahmen</label>
+          <label><input type="checkbox" value="escs,extras" checked> Elektronik (Regler, FC, Nutzlast)</label>
+          <label><input type="checkbox" value="misc" checked> Kabel &amp; Kleinteile</label>
+          <label><input type="checkbox" value="motors" checked> Motoren</label>
+          <label><input type="checkbox" value="props" checked> Propeller</label>
+          <label><input type="checkbox" value="battery" checked> Akku</label>
+        </div>
+      </div>
     </div>
 
     <div class="col-results">
@@ -124,7 +139,9 @@
       <div class="card"><h2>Flugzeit über Zuladung</h2><canvas id="chart-payload" width="640" height="300"></canvas></div>
       <div class="card"><h2>Reiseflug: Strom &amp; Flugzeit über Geschwindigkeit</h2><canvas id="chart-cruise" width="640" height="300"></canvas></div>
       <div class="card actions">
-        <button id="btn-share">Link zu dieser Konfiguration kopieren</button>
+        <button id="btn-share" class="primary">Link zu dieser Konfiguration kopieren</button>
+        <button id="btn-print">Drucken / PDF</button>
+        <button id="btn-export">Export (JSON)</button>
         <button id="btn-save">Konfiguration lokal speichern</button>
         <select id="saved-configs"><option value="">gespeicherte Konfigurationen…</option></select>
       </div>
