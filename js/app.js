@@ -15,7 +15,7 @@ async function loadDB() {
   const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
   await Promise.all(Object.keys(KINDS).map(async k => {
     let list = [];
-    try { list = await (await fetch(`data/${k}.json`)).json(); } catch (e) { console.warn('no data for', k, e); }
+    try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`)).json(); } catch (e) { console.warn('no data for', k, e); }
     db[k] = [...list, ...(custom[k] || []).map(p => ({ ...p, custom: true }))];
     db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'de', { numeric: true }));
   }));
