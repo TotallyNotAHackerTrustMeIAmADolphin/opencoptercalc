@@ -48,16 +48,21 @@ export function weightItems(v, opt) {
   add('escs', n.escs || 'Regler', Math.ceil(rot / per), v.esc.weight_g, per > 1 ? `${per} Motoren je Einheit` : '');
   add('battery', n.batteries || 'Akku', 1, v.batt.weight_g);
   for (const e of opt.extras || []) add('extras', e.name, e.qty || 0, e.weight_g);
-  // opt.measured = { g, incl: [groups] }: a weighed sub-assembly replaces the listed groups
+  // opt.measured = { g, incl: [groups] }: the weighed groups keep their known part weights,
+  // and whatever the scale shows beyond them becomes one "rest" item, so the total equals the scale.
   const m = opt.measured?.g != null ? opt.measured : null, inM = g => !!m && m.incl.includes(g);
   const parts = items.reduce((s, i) => s + (inM(i.group) ? 0 : i.total), 0);
   const fixed = opt.miscFixed ?? null, pct = opt.miscPct ?? 5;
-  const misc = fixed ?? parts * pct / 100;
-  items.push({ group: 'misc', label: 'Kabel, Stecker, Schrauben, Kleinteile', qty: 1, unit: misc, total: misc,
-    note: fixed != null ? 'fester Wert' : `Schätzung: ${pct} % von ${fmt(parts, 0)} g`, estimate: fixed == null });
+  if (!inM('misc')) {
+    const misc = fixed ?? parts * pct / 100;
+    items.push({ group: 'misc', label: 'Kabel, Stecker, Schrauben, Kleinteile', qty: 1, unit: misc, total: misc,
+      note: fixed != null ? 'fester Wert' : `Schätzung: ${pct} % von ${fmt(parts, 0)} g`, estimate: fixed == null });
+  }
   if (m) {
-    for (const i of items) if (inM(i.group)) Object.assign(i, { total: 0, missing: false, estimate: false, note: 'im gewogenen Gewicht enthalten' });
-    items.unshift({ group: 'measured', label: 'Gewogen', qty: 1, unit: m.g, total: m.g, note: 'eigene Messung' });
+    for (const i of items) if (inM(i.group)) Object.assign(i, { missing: false, note: i.missing ? 'Gewicht unbekannt, steckt im Rest der Messung' : i.note });
+    const known = items.reduce((s, i) => s + (inM(i.group) ? i.total : 0), 0), rest = m.g - known;
+    items.push({ group: 'measured', label: inM('misc') ? 'Kabel, Kleinteile & Rest (aus Messung)' : 'Rest der Messung', qty: 1, unit: rest, total: rest,
+      note: `gewogen ${fmt(m.g, 0)} g − bekannte Teile ${fmt(known, 0)} g` + (rest < 0 ? ': Teile sind schwerer als gewogen, Angaben prüfen' : ''), negative: rest < 0 });
   }
   return items;
 }

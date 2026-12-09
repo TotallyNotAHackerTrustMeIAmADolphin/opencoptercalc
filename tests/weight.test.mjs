@@ -13,4 +13,9 @@ test('gewogenes Gewicht ersetzt die angehakten Gruppen', () => {
   assert.equal(sum(weightItems(v, { measured: { g: 1500, incl: ['frame', 'escs', 'extras', 'misc', 'motors', 'props', 'battery'] } })), 1500);
   // missing frame weight is no warning when the frame was weighed
   assert.ok(!weightItems({ ...v, frame: {} }, { measured: { g: 500, incl: ['frame'] } }).some(i => i.missing));
+  // weighed groups keep their part weights; the rest of the scale reading is one item
+  const all = weightItems(v, { measured: { g: 2900, incl: ['frame', 'escs', 'extras', 'misc', 'motors', 'props', 'battery'] } });
+  assert.equal(all.find(i => i.group === 'motors').total, 180);
+  assert.equal(all.find(i => i.group === 'measured').total, 2900 - (400 + 180 + 60 + 90 + 420));
+  assert.ok(!all.some(i => i.group === 'misc'));
 });

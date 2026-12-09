@@ -136,13 +136,13 @@ const partName = kind => { const p = state.parts[kind]; return p?.id ? KINDS[kin
 function renderWeight(items, auw, sim) {
   const groups = {};
   for (const i of items) groups[i.group] = (groups[i.group] || 0) + i.total;
-  const names = { frame: 'Rahmen', motors: 'Motoren', props: 'Propeller', escs: 'Regler', battery: 'Akku', extras: 'Elektronik & Nutzlast', misc: 'Kleinteile', measured: 'Gewogen' };
+  const names = { frame: 'Rahmen', motors: 'Motoren', props: 'Propeller', escs: 'Regler', battery: 'Akku', extras: 'Elektronik & Nutzlast', misc: 'Kleinteile', measured: 'Rest der Messung' };
   const bar = Object.entries(groups).filter(([, g]) => g > 0).map(([k, g]) =>
     `<div style="width:${g / auw * 100}%;background:${COLORS[k]}" title="${names[k]}: ${fmt(g, 0)} g"></div>`).join('');
   const rows = items.map(i => `<tr><td><span class="swatch" style="background:${COLORS[i.group]}"></span>${i.label}
       ${i.missing ? '<span class="tag est">Gewicht fehlt</span>' : ''}${i.estimate ? '<span class="tag est">geschätzt</span>' : ''}
       ${i.note ? `<div class="src">${i.note}</div>` : ''}</td>
-    <td class="num">${i.qty}</td><td class="num">${fmt(i.unit, 1)}</td><td class="num"><b>${fmt(i.total, 0)}</b></td><td class="num">${fmt(i.total / auw * 100, 1)} %</td></tr>`).join('');
+    <td class="num">${i.qty}</td><td class="num">${fmt(i.unit, 1)}</td><td class="num"><b${i.negative ? ' class="neg"' : ''}>${fmt(i.total, 0)}</b></td><td class="num">${fmt(i.total / auw * 100, 1)} %</td></tr>`).join('');
   const drive = (groups.motors || 0) + (groups.props || 0) + (groups.escs || 0);
   $('#weight').innerHTML = `<div class="wbar">${bar}</div>
     <table><thead><tr><th>Posten</th><th class="num">Anz.</th><th class="num">g/Stück</th><th class="num">Summe [g]</th><th class="num">Anteil</th></tr></thead>
