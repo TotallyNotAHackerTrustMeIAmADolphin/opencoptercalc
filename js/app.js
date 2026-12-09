@@ -1,6 +1,7 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
 import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack } from './config.js';
+import { RESULT_HELP, applyFieldHelp } from './help.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
@@ -223,7 +224,8 @@ function recompute() {
   saveHash();
 }
 
-function kpi(l, v, cls = '') { return `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${l}</div></div>`; }
+const tip = l => { const t = RESULT_HELP[l.split(' · ')[0]]; return t ? ` title="${esc(t)}"` : ''; };
+function kpi(l, v, cls = '') { return `<div class="kpi ${cls}"${tip(l)}><div class="v">${v}</div><div class="l">${l}</div></div>`; }
 // Full-throttle current against the weakest of motor, ESC and battery limits (same checks as the ⛔ warnings).
 function maxCurrentKpi(s) {
   const { motor, esc, batt } = last.v, rot = s.input.rotors;
@@ -254,7 +256,7 @@ function renderKpis(s, auw) {
 
 function renderDetails(s) {
   if (!s) { $('#details').innerHTML = ''; return; }
-  const t = (title, rows) => `<div><h3>${title}</h3><table>${rows.map(([l, v, u]) => `<tr><td>${l}</td><td class="num">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
+  const t = (title, rows) => `<div><h3>${title}</h3><table>${rows.map(([l, v, u]) => `<tr${tip(l)}><td>${l}</td><td class="num">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
   const mot = (p, extra = []) => [['Strom', fmt(p.I, 2), 'A'], ['Spannung', fmt(p.v, 2), 'V'], ['Drehzahl', fmt(p.rpm, 0), 'U/min'],
     ['el. Leistung', fmt(p.pin, 1), 'W'], ['mech. Leistung', fmt(p.pout, 1), 'W'], ['Wirkungsgrad', fmt(p.eff * 100, 1), '%'], ...extra];
   const b = s.battery;
@@ -371,6 +373,7 @@ function initActions() {
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && drawCharts(last.sim), 120); });
+  applyFieldHelp();
   for (const id of ['g-title', 'g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed', 'meas-g']) $('#' + id).addEventListener('input', recompute);
   $('#meas-incl').addEventListener('change', recompute);
 }

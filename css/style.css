@@ -151,3 +151,6 @@ footer { text-align:center; color:var(--muted); font-size:12px; padding:24px; }
   .details { grid-template-columns:repeat(3, 1fr); gap:8px; }
 }
 .neg { color:#dc2626; }
+
+/* hover help */
+label[title], .kpi[title], tr[title] { cursor: help; }
