@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { createServer } from '../mcp/server.mjs';
+
+const [ct, st] = InMemoryTransport.createLinkedPair();
+await createServer().connect(st);
+const client = new Client({ name: 'test', version: '0' });
+await client.connect(ct);
+const call = async (name, args) => { const r = await client.callTool({ name, arguments: args }); return { ...r, data: JSON.parse(r.content[0].text) }; };
+
+test('MCP: Tools vorhanden', async () => {
+  const { tools } = await client.listTools();
+  assert.deepStrictEqual(tools.map(t => t.name).sort(), ['get_part', 'search_parts', 'simulate_build']);
+});
+
+test('MCP: search_parts mit Filter', async () => {
+  const { data } = await call('search_parts', { kind: 'motors', query: 'mn2212', min: { kv: 900 } });
+  assert.ok(data.total >= 1 && data.parts.every(p => p.kv >= 900 && /2212/.test(p.name)));
+});
+
+test('MCP: simulate_build F450 wie im Konfigurator', async () => {
+  const { data, isError } = await call('simulate_build', {
+    frame: { id: 'dji-f450' }, motor: { id: 't-motor-mn2212-v2-0-920kv' }, prop: { id: 'apc-10x4.5mr' },
+    battery: { id: 'cnhl-g-plus-4000mah-14-8v-4s-70c-lipo-battery-with-xt90-plug' }, esc: { overrides: { contCurrent_A: 30, weight_g: 25, ri_ohm: 0.008 } },
+  });
+  assert.ok(!isError, JSON.stringify(data));
+  assert.ok(Math.abs(data.weight.reduce((s, i) => s + i.total_g, 0) - data.auw_g) < 1, 'Gewichtsposten summieren sich zum Abfluggewicht');
+  assert.ok(data.summary.flight_hover_min > 10 && data.summary.thrust_to_weight > 2, JSON.stringify(data.summary));
+});
+
+test('MCP: unbekannte id gibt Fehler', async () => {
+  const r = await call('simulate_build', { motor: { id: 'gibts-nicht' } });
+  assert.ok(r.isError && /unbekannte id/.test(r.data.errors[0]));
+});
+
+test.after(() => client.close());

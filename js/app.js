@@ -1,14 +1,7 @@
 import { simulate } from './physics.js';
-import { DEFAULTS, estimateCellRi, estimateEscRi, propDefaults, aboutHtml } from './model-notes.js';
+import { DEFAULTS, aboutHtml } from './model-notes.js';
+import { KINDS, fmt, partDefaults, evaluate } from './config.js';
 
-const KINDS = {
-  frames: { label: 'Rahmen', name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
-  motors: { label: 'Motoren', name: p => `${p.brand} ${p.model} ${p.kv}Kv`, cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
-  props: { label: 'Propeller', name: p => `${p.brand} ${p.model}`, cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
-  batteries: { label: 'Akkus', name: p => `${p.brand} ${p.model}`, cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
-  escs: { label: 'Regler', name: p => `${p.brand} ${p.model}`, cols: ['type', 'motorsPerUnit', 'contCurrent_A', 'burstCurrent_A', 'cells', 'weight_g'] },
-  electronics: { label: 'Elektronik', name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
-};
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
 
@@ -16,7 +9,6 @@ const db = {};
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const num = v => (v === '' || v == null || Number.isNaN(+v)) ? null : +v;
-const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ---------- data ----------
 async function loadDB() {
@@ -49,21 +41,6 @@ function makePicker(container, kind, onPick) {
   fill();
   return { set: id => { sel.value = id; } };
 }
-
-function partDefaults(kind, p) {
-  const v = { ...p };
-  if (kind === 'props') Object.assign(v, { ...propDefaults(p), ...pick(p, ['pConst', 'tConst']) });
-  if (kind === 'batteries') {
-    v.cells_p ??= 1;
-    v.cellVoltage_nom ??= DEFAULTS.cellVoltage[p.chemistry] ?? 3.7;
-    v.ri_cell_ohm ??= estimateCellRi(p.capacity_mAh / v.cells_p);
-    if (v.c_cont == null && p.maxCurrent_A) v.c_cont = +(p.maxCurrent_A / (p.capacity_mAh / 1000)).toFixed(1);
-  }
-  if (kind === 'escs') { v.motorsPerUnit ??= p.type === '4in1' ? 4 : 1; v.ri_ohm ??= estimateEscRi(p.contCurrent_A); }
-  if (kind === 'motors') v.io_V ??= 10;
-  return v;
-}
-const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
 
 function initPartCards() {
   for (const card of $$('.card.part')) {
@@ -125,23 +102,6 @@ function renderExtras() {
 
 // ---------- weight ----------
 const COLORS = { frame: '#5c6bc0', motors: '#c62828', props: '#ef6c00', escs: '#8e24aa', battery: '#2e7d32', extras: '#00838f', misc: '#9e9e9e' };
-function weightItems(v) {
-  const rot = v.rotors, items = [];
-  const add = (group, label, qty, unit, note) => items.push({ group, label, qty, unit, total: qty * (unit || 0), note, missing: unit == null });
-  add('frame', partName('frames') || 'Rahmen', 1, v.frame.weight_g);
-  add('motors', partName('motors') || 'Motor', rot, v.motor.weight_g);
-  add('props', partName('props') || 'Propeller', rot, v.prop.weight_g);
-  const per = v.esc.motorsPerUnit || 1;
-  add('escs', partName('escs') || 'Regler', Math.ceil(rot / per), v.esc.weight_g, per > 1 ? `${per} Motoren je Einheit` : '');
-  add('battery', partName('batteries') || 'Akku', 1, v.batt.weight_g);
-  for (const e of state.extras) add('extras', e.name, e.qty || 0, e.weight_g);
-  const parts = items.reduce((s, i) => s + i.total, 0);
-  const fixed = num($('#misc-fixed').value), pct = num($('#misc-pct').value) || 0;
-  const misc = fixed ?? parts * pct / 100;
-  items.push({ group: 'misc', label: 'Kabel, Stecker, Schrauben, Kleinteile', qty: 1, unit: misc, total: misc,
-    note: fixed != null ? 'fester Wert' : `Schätzung: ${pct} % von ${fmt(parts, 0)} g`, estimate: fixed == null });
-  return items;
-}
 const partName = kind => { const p = state.parts[kind]; return p?.id ? KINDS[kind].name(findPart(kind, p.id) || {}) : null; };
 
 function renderWeight(items, auw, sim) {
@@ -175,30 +135,8 @@ function collect() {
 function recompute() {
   if (!db.motors) return;
   const v = collect();
-  const items = weightItems(v);
-  const auw = items.reduce((s, i) => s + i.total, 0);
-  const warn = [];
-  const need = { 'Motor Kv': v.motor.kv, 'Motor Io': v.motor.io_A, 'Motor Rm': v.motor.rm_ohm, 'Prop-Durchmesser': v.prop.diameter_in,
-    'Prop-Steigung': v.prop.pitch_in, 'Akku-Zellen': v.batt.cells_s, 'Akku-Kapazität': v.batt.capacity_mAh, 'Akku Ri': v.batt.ri_cell_ohm, 'Regler-Widerstand': v.esc.ri_ohm };
-  for (const inp of $$('.card.part input[data-f]')) inp.classList.remove('missing');
-  const missing = Object.entries(need).filter(([, x]) => !x).map(([k]) => k);
-  for (const it of items) if (it.missing) warn.push(['warn', `Gewicht fehlt für „${it.label}“: bitte eintragen, sonst ist das Abfluggewicht zu niedrig.`]);
-  let sim = null;
-  if (missing.length) warn.unshift(['info', `Für die Simulation fehlen noch: ${missing.join(', ')}.`]);
-  else {
-    const accI = state.extras.reduce((s, e) => s + (e.qty || 0) * (e.current_A ?? (e.power_W ? e.power_W / ((v.batt.cellVoltage_nom || 3.7) * v.batt.cells_s) : 0)), 0);
-    const input = {
-      auw_g: auw, rotors: v.rotors, coax: v.coax, design: v.design, gear: v.gear, accessoryCurrent_A: accI, env: v.env,
-      battery: { S: v.batt.cells_s, P: v.batt.cells_p || 1, cellCap_mAh: v.batt.capacity_mAh / (v.batt.cells_p || 1), cellRi_ohm: v.batt.ri_cell_ohm,
-        cellV: v.batt.cellVoltage_nom || 3.7, chargeState: v.batt.chargeState, maxDischarge: (v.batt.maxDischarge ?? 85) / 100 },
-      esc: { ri_ohm: v.esc.ri_ohm, contCurrent_A: v.esc.contCurrent_A },
-      motor: { kv: v.motor.kv, io: v.motor.io_A, ioV: v.motor.io_V || 10, rm: v.motor.rm_ohm, weight_g: v.motor.weight_g, cooling: v.motor.cooling },
-      prop: { diameter: v.prop.diameter_in, pitch: v.prop.pitch_in, blades: v.prop.blades || 2, pConst: v.prop.pConst || 1.1, tConst: v.prop.tConst || 1.0 },
-      frame: { wheelbase_mm: v.frame.wheelbase_mm },
-    };
-    sim = simulate(input); sim.input = input;
-    warnings(sim, v, warn);
-  }
+  const names = Object.fromEntries(Object.keys(KINDS).map(k => [k, partName(k)]));
+  const { items, auw, warn, sim } = evaluate(v, { names, extras: state.extras, miscPct: num($('#misc-pct').value) || 0, miscFixed: num($('#misc-fixed').value) });
   last = { v, items, auw, sim };
   renderWeight(items, auw, sim);
   renderKpis(sim, auw);
@@ -206,25 +144,6 @@ function recompute() {
   drawCharts(sim);
   $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
   saveHash();
-}
-
-function warnings(s, v, w) {
-  const m = v.motor;
-  if (!s.hover.feasible) w.push(['bad', 'Kann nicht schweben: der Antrieb schafft das Abfluggewicht nicht.']);
-  else if (s.hover.throttle > 0.8) w.push(['bad', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: keine Reserve zum Steuern (Ziel < 60 %).`]);
-  else if (s.hover.throttle > 0.65) w.push(['warn', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: wenig Reserve.`]);
-  if (s.total.thrustWeight < 2) w.push(['warn', `Schub/Gewicht ${fmt(s.total.thrustWeight, 1)}: für sicheres Fliegen mind. 2 empfohlen.`]);
-  if (m.maxCurrent_A && s.max.I > m.maxCurrent_A) w.push(['bad', `Motorstrom bei Vollgas ${fmt(s.max.I)} A > Motor-Maximum ${m.maxCurrent_A} A.`]);
-  if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
-  if (v.esc.contCurrent_A && s.max.I > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.I)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
-  if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', `Akkulast ${fmt(s.battery.loadC)} C > Dauer-C-Rate ${v.batt.c_cont} C.`]);
-  if (s.max.temp > 80) w.push(['warn', `Motortemperatur bei Dauer-Vollgas ca. ${fmt(s.max.temp, 0)} °C: nur kurz möglich.`]);
-  const wb = v.frame.wheelbase_mm, D = v.prop.diameter_in;
-  if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', `Propeller ${D}" ist größer als der Rahmen erlaubt (${v.frame.maxProp_in}").`]);
-  else if (wb && D) {
-    const arm = wb / 2 * Math.sin(Math.PI / v.rotors) * 2; // spacing between neighbouring motors
-    if (D * 25.4 > arm) w.push(['bad', `Props berühren sich: Ø ${fmt(D * 25.4, 0)} mm > Motorabstand ${fmt(arm, 0)} mm.`]);
-  }
 }
 
 function kpi(l, v, cls = '') { return `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${l}</div></div>`; }

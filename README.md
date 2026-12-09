@@ -16,6 +16,26 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 
 Läuft komplett statisch, ohne Build-Schritt und ohne Server. Lokal starten mit z. B. `npx serve .` oder `python -m http.server`. Ein Server ist nötig, weil die Teile per `fetch` geladen werden.
 
+## MCP-Server (für Claude & andere KI-Assistenten)
+
+Dieselbe Teile-Bibliothek und dasselbe Rechenmodell gibt es als [MCP](https://modelcontextprotocol.io)-Server. Damit kann ein Assistent Teile suchen und Antriebe durchrechnen („Finde mir einen 7"-Long-Range-Antrieb mit > 20 min Flugzeit“).
+
+| Tool | Zweck |
+|---|---|
+| `search_parts` | Bibliothek durchsuchen: Text plus numerische Min-/Max-Filter (z. B. `kv`, `cells_s`, `weight_g`) |
+| `get_part` | Datenblattwerte und Quelle eines Teils, dazu die Werte, die das Modell schätzt |
+| `simulate_build` | ganze Konfiguration rechnen: Gewicht je Posten, Flugzeiten, Schub/Gewicht, Ströme, Temperaturen, Warnungen |
+
+Einrichtung, z. B. in Claude Code:
+
+```
+git clone https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc
+cd opencoptercalc && npm install
+claude mcp add opencoptercalc -- node /pfad/zu/opencoptercalc/mcp/stdio.mjs
+```
+
+Für Claude Desktop und andere Clients in der MCP-Konfiguration eintragen: `"opencoptercalc": { "command": "node", "args": ["/pfad/zu/opencoptercalc/mcp/stdio.mjs"] }`. Eigene Teile (Export aus der Web-App) lädt der Server über die Umgebungsvariable `OCC_CUSTOM_PARTS=/pfad/teile.json`.
+
 ## Genauigkeit gegenüber Referenzrechner
 
 Das Rechenmodell wurde an Ergebnissen von Referenzrechner kalibriert: gleiche Konfiguration, beide Rechner, Ergebnisse vergleichen. Es enthält keinen Code und keine Daten von Referenzrechner, nur beobachtete Ausgaben als Testfälle (`tests/reference-cases.json`).
