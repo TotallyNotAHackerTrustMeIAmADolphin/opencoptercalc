@@ -187,6 +187,15 @@ function recompute() {
 }
 
 function kpi(l, v, cls = '') { return `<div class="kpi ${cls}"><div class="v">${v}</div><div class="l">${l}</div></div>`; }
+// Full-throttle current against the weakest of motor, ESC and battery limits (same checks as the ⛔ warnings).
+function maxCurrentKpi(s) {
+  const { motor, esc, batt } = last.v, rot = s.input.rotors;
+  const limits = [[motor.maxCurrent_A * rot, 'Motoren'], [esc.contCurrent_A * rot, 'Regler'], [batt.c_cont * batt.capacity_mAh / 1000, 'Akku']]
+    .filter(([a]) => a > 0).sort((a, b) => a[0] - b[0]);
+  const [lim, who] = limits[0] || [];
+  const cls = !lim ? '' : s.total.maxI > lim ? 'bad' : s.total.maxI > 0.9 * lim ? 'warn' : 'ok';
+  return kpi(`Strom Vollgas (gesamt)${lim ? ` · max. ${fmt(lim, 0)} A (${who})` : ''}`, fmt(s.total.maxI) + ' A', cls);
+}
 function renderKpis(s, auw) {
   if (!s) { $('#kpis').innerHTML = kpi('Abfluggewicht', fmt(auw, 0) + ' g'); return; }
   const h = s.hover;
@@ -198,7 +207,7 @@ function renderKpis(s, auw) {
     kpi('Schub/Gewicht', fmt(s.total.thrustWeight, 1) + ' : 1', s.total.thrustWeight >= 2 ? 'ok' : 'bad'),
     kpi('Schwebegas', fmt(h.throttle * 100, 0) + ' %', h.throttle < 0.65 ? 'ok' : h.throttle < 0.8 ? 'warn' : 'bad'),
     kpi('Strom Schweben (gesamt)', fmt(s.total.hoverI) + ' A'),
-    kpi('Strom Vollgas (gesamt)', fmt(s.total.maxI) + ' A'),
+    maxCurrentKpi(s),
     kpi('Effizienz Schweben', fmt(s.total.gPerW, 2) + ' g/W'),
     kpi('Motortemp. Vollgas', fmt(s.max.temp, 0) + ' °C', s.max.temp < 80 ? 'ok' : 'warn'),
     kpi('max. Geschwindigkeit', fmt(s.flight.vmaxKmh, 0) + ' km/h'),
