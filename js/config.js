@@ -22,7 +22,7 @@ export function partDefaults(kind, p) {
   if (kind === 'batteries') {
     v.cells_p ??= 1;
     v.cellVoltage_nom ??= DEFAULTS.cellVoltage[p.chemistry] ?? 3.7;
-    v.ri_cell_ohm ??= estimateCellRi(p.capacity_mAh / v.cells_p);
+    v.ri_cell_ohm ??= estimateCellRi(p.capacity_mAh / v.cells_p, p.chemistry);
     if (v.c_cont == null && p.maxCurrent_A) v.c_cont = +(p.maxCurrent_A / (p.capacity_mAh / 1000)).toFixed(1);
   }
   if (kind === 'escs') { v.motorsPerUnit ??= p.type === '4in1' ? 4 : 1; v.ri_ohm ??= estimateEscRi(p.contCurrent_A); }

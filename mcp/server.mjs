@@ -74,6 +74,8 @@ export function simulateBuild(a) {
         max_current_total_A: round(s.total.maxI), battery_load_C: round(s.battery.loadC), efficiency_hover_g_per_W: round(s.total.gPerW),
         motor_temp_full_throttle_C: round(s.max.temp), max_tilt_deg: round(s.flight.tiltMaxDeg), top_speed_kmh: round(s.flight.vmaxKmh),
         climb_rate_ms: round(s.flight.roc), max_payload_g: round(s.flight.payloadMax_g), range_km: round(s.flight.rangeKm),
+        best_range_speed_kmh: round(s.flight.rangeSpeedKmh), best_endurance_speed_kmh: round(s.flight.enduranceKmh), flight_best_endurance_min: round(s.flight.enduranceMin),
+        flight_hover_discharge_sim_min: round(s.battery.hoverDischarge.min), hover_end_cell_V: round(s.battery.hoverDischarge.endCellV),
       },
       motor: { hover: pt(s.hover), full_throttle: pt(s.max), best_efficiency: pt(s.opt) },
       battery: { voltage_under_load_V: round(s.battery.vLoad), energy_Wh: round(s.battery.energyWh), usable_mAh: round(s.battery.usable_mAh), pack_ri_mohm: round(s.battery.riPack * 1000) },

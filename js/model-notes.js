@@ -19,8 +19,9 @@ export const DEFAULTS = {
   },
 };
 
-// Pack resistance is seldom published. Fit to typical LiPo values: Ri[Ω] ≈ 13.5 / capacity[mAh] per cell.
-export const estimateCellRi = cell_mAh => cell_mAh ? +(13.5 / cell_mAh).toFixed(4) : null;
+// Pack resistance is seldom published. LiPo fit to Referenzrechner: Ri[Ω] ≈ 13.5 / capacity[mAh] per cell.
+// Li-Ion round cells are ~4x worse per Ah (Molicel P42A ≈ 18 mΩ DC at 4.2 Ah, Samsung 40T ≈ 13 mΩ at 4 Ah).
+export const estimateCellRi = (cell_mAh, chem) => cell_mAh ? +((chem === 'Li-Ion' ? 60 : 13.5) / cell_mAh).toFixed(4) : null;
 // ESC on-resistance (FETs + wiring) ≈ 0.25 / continuous current [Ω].
 export const estimateEscRi = cont_A => cont_A ? +(0.25 / cont_A).toFixed(4) : null;
 
@@ -53,11 +54,26 @@ Temperatur = Luft + Verlustleistung · R<sub>th</sub>, mit R<sub>th</sub> = ${K.
 <h3>6. Akku</h3>
 <p>Leerlaufspannung je Zelle: voll ${K.cellOcv.full} V, normal ${K.cellOcv.normal} V, tief ${K.cellOcv.low} V (bezogen auf 3,7 V Nennspannung).
 Flugzeit = nutzbare Kapazität (max. Entladung) / Strom. Gemischt: Schwebestrom + ${K.mixFactor * 100} % der Reserve bis Vollgas.
-Fehlt der Innenwiderstand, wird er geschätzt: R<sub>i</sub> ≈ 13,5 / Zellkapazität[mAh] Ω.</p>
+Fehlt der Innenwiderstand, wird er geschätzt: R<sub>i</sub> ≈ 13,5 / Zellkapazität[mAh] Ω (LiPo), 60 / Zellkapazität[mAh] Ω (Li-Ion-Rundzellen).
+Zusätzlich simuliert die Entladung bei konstanter Schwebeleistung die Leerlaufspannung und den Innenwiderstand über dem Ladezustand
+(Zellmodell nach Chen &amp; Rincón-Mora 2006). Daraus ergeben sich eine zweite Flugzeit und die Zellspannung unter Last am Ende.</p>
 <h3>7. Gewicht</h3>
 <p>Das Abfluggewicht ist die Summe aller Posten in der Tabelle. Es gibt keine versteckten Zuschläge.
 Der einzige geschätzte Posten ist „Kabel, Stecker, Schrauben“ (Standard 5 % der Teile), und den kannst du überschreiben.</p>
 <h3>8. Flugleistung</h3>
 <p>Nutzbarer Schub = ${K.usableThrust * 100} % des statischen Vollgasschubs. Max. Neigung: cos α = Gewicht / nutzbarer Schub.
-Max. Geschwindigkeit aus Gewicht·tan α = ½ρv²·c<sub>w</sub>A, mit c<sub>w</sub>A = ${K.cdA0} m² · (Achsabstand/450 mm)².</p>
+Der Propellerschub fällt mit der Anströmung: T(v) = T<sub>0</sub>·(1 − v/v<sub>0</sub>)², Nullschub bei v<sub>0</sub> = ${K.zeroThrust} × Steigungsgeschwindigkeit
+(APC-Messdaten: ≈ 1,3). Steigrate: v<sub>0</sub>·(1 − √(Gewicht/T<sub>0</sub>)). Höchstgeschwindigkeit: Schubüberschuss = Widerstand ½ρv²·c<sub>w</sub>A,
+mit c<sub>w</sub>A = ${K.cdA0} m² · (Achsabstand in m)² · Bauformfaktor.</p>
+<h3>9. Reiseflug, Reichweite, Ausdauer</h3>
+<p>Für jede Geschwindigkeit V gilt: Neigung tan α = Widerstand/Gewicht, Schub je Rotor T = √(Gewicht² + Widerstand²)/Rotoren.
+Die induzierte Geschwindigkeit folgt aus der Glauert-Gleichung v<sub>i</sub> = v<sub>h</sub>² / √((V cos α)² + (V sin α + v<sub>i</sub>)²).
+Die Wellenleistung ist P = κ·T·(v<sub>i</sub> + V sin α) + P<sub>0</sub>·(1 + ${K.profileK}·μ²), mit κ = ${K.kappa}.
+P<sub>0</sub> ist so gewählt, dass P(0) die Schwebeleistung ergibt. Die elektrische Seite läuft über dasselbe Motor- und Reglermodell wie beim Schweben.
+Beste Ausdauer liegt beim kleinsten Strom, beste Reichweite beim größten V/Strom. Zur Einordnung: Bauersfeld &amp; Scaramuzza (2022) finden dort
+≈ 0,91× bzw. ≈ 1,09× die Schwebeleistung.</p>
+<h3>10. Koaxial</h3>
+<p>Der untere Rotor läuft im Abwind des oberen. Ein Koax-Paar braucht für denselben Schub ${(K.coaxPower - 1) * 100} % mehr Leistung
+(Brazinskas et al. 2016), also FM / ${K.coaxPower}. Bei gleicher Leistung liefert es entsprechend ${K.coaxPower}^(−2/3) des statischen Schubs.</p>
+<p>Quellen und Hintergrund: <code>docs/rechenmodell-research.md</code>.</p>
 `;

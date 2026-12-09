@@ -7,7 +7,7 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 ## Funktionen
 
 - Konfigurator für Rahmen, Motor, Propeller, Akku, Regler und Elektronik, mit Suche in der Bibliothek. Jeder Wert ist überschreibbar.
-- Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung und Reichweite.
+- Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben, Entladesimulation), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung, Reiseflug-Leistungskurve mit bester Ausdauer- und Reichweiten-Geschwindigkeit.
 - Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
 - Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
 - Eigene Teile (lokal im Browser), Export und Import als JSON, Vorschlag ans Repo per Issue.
@@ -54,6 +54,13 @@ Abweichung in % (Temperatur in K), Stand der Testfälle:
 Bewusste Unterschiede:
 - **Gewicht:** Referenzrechner rechnet pro Rotor ein verstecktes Zusatzgewicht ein (in unseren Fällen 11–92 g). Hier steht stattdessen jedes Teil einzeln da, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
 - **„Gemischte“ Flugzeit:** eigene, offen dokumentierte Definition, siehe Tab „Rechenmodell“.
+- **Über Referenzrechner hinaus, aus der Literatur:**
+  - Reiseflug-Leistungskurve nach Glauert-Strahltheorie mit Profilleistung. Sie liefert die beste Ausdauer- und Reichweiten-Geschwindigkeit.
+  - Akku-Entladesimulation mit Leerlaufspannung und Innenwiderstand über dem Ladezustand.
+  - Koax-Verlust von 22 %.
+  - Eigener Innenwiderstand für Li-Ion.
+
+  Herleitung, Formeln und Quellen stehen in [docs/rechenmodell-research.md](docs/rechenmodell-research.md).
 
 Tests: `npm test`. Er prüft die Referenzfälle mit Toleranzen sowie Schema und Plausibilität der Teile-Daten.
 

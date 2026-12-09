@@ -174,14 +174,16 @@ function renderDetails(s) {
   const b = s.battery;
   $('#details').innerHTML = `<div class="details">
     ${t('Akku', [['Last', fmt(b.loadC, 2), 'C'], ['Spannung unter Last', fmt(b.vLoad, 2), 'V'], ['Nennspannung', fmt(b.vNom, 2), 'V'], ['Energie', fmt(b.energyWh, 1), 'Wh'],
-      ['nutzbare Kapazität', fmt(b.usable_mAh, 0), 'mAh'], ['Ri Pack', fmt(b.riPack * 1000, 1), 'mΩ']])}
+      ['nutzbare Kapazität', fmt(b.usable_mAh, 0), 'mAh'], ['Ri Pack', fmt(b.riPack * 1000, 1), 'mΩ'],
+      ['Schweben, Entladesimulation', fmt(b.hoverDischarge.min), 'min'], ['Zellspannung am Ende (Schweben)', fmt(b.hoverDischarge.endCellV, 2), 'V']])}
     ${t('Motor @ Schweben', mot(s.hover, [['Gas (linear)', fmt(s.hover.throttle * 100, 0), '%'], ['Schub/Motor', fmt(s.hover.thrust_g, 0), 'g'], ['Temperatur', fmt(s.hover.temp, 0), '°C'], ['spez. Schub', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
     ${t('Motor @ Vollgas', mot(s.max, [['Schub/Motor (statisch)', fmt(s.max.thrust_g, 0), 'g'], ['Temperatur', fmt(s.max.temp, 0), '°C']]))}
     ${t('Motor @ bester Wirkungsgrad', mot(s.opt))}
     ${t('Gesamt', [['Schwebe-Leistung', fmt(s.total.hoverPin, 0), 'W'], ['Vollgas-Leistung', fmt(s.total.maxPin, 0), 'W'], ['max. Schub', fmt(s.total.maxThrust_g, 0), 'g'],
       ['max. Zuladung', fmt(s.flight.payloadMax_g, 0), 'g'], ['Rotorfläche', fmt(s.discArea_dm2, 2), 'dm²'], ['Luftdichte', fmt(s.rho, 3), 'kg/m³']])}
     ${t('Flug', [['max. Neigung', fmt(s.flight.tiltMaxDeg, 0), '°'], ['max. Geschwindigkeit', fmt(s.flight.vmaxKmh, 0), 'km/h'], ['Steigrate', fmt(s.flight.roc, 1), 'm/s'],
-      ['Reichweite (bei ~½ vmax)', fmt(s.flight.rangeKm, 1), 'km']])}
+      ['beste Ausdauer bei', fmt(s.flight.enduranceKmh, 0), 'km/h'], ['Flugzeit dabei', fmt(s.flight.enduranceMin), 'min'],
+      ['beste Reichweite bei', fmt(s.flight.rangeSpeedKmh, 0), 'km/h'], ['Reichweite', fmt(s.flight.rangeKm, 1), 'km']])}
   </div>`;
 }
 
@@ -207,8 +209,11 @@ function chart(cv, series, xLabel) {
   c.lineWidth = 1;
 }
 function drawCharts(s) {
-  const ct = $('#chart-throttle'), cp = $('#chart-payload');
-  if (!s) { chart(ct, []); chart(cp, []); return; }
+  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise');
+  if (!s) { chart(ct, []); chart(cp, []); chart(cc, []); return; }
+  const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000;
+  chart(cc, [{ label: 'Strom gesamt [A]', color: '#1565c0', pts: pc.map(p => [p.V * 3.6, p.I]) },
+             { label: 'Flugzeit [min]', color: '#2e7d32', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) }], 'Geschwindigkeit [km/h]');
   const tc = s.curve;
   chart(ct, [{ label: 'Schub gesamt [g]', color: '#c62828', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
              { label: 'Strom gesamt [A]', color: '#1565c0', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]');

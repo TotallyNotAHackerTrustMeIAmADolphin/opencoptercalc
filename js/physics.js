@@ -21,7 +21,15 @@ export const K = {
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
   design: { 'low drag': 0.6, 'with fairing': 0.8, Race: 0.7, Freestyle: 0.9, standard: 1, 'small Gimbal': 1.2, 'large Gimbal': 1.5 },
   mixFactor: 0.15,
+  coaxPower: 1.22,    // coax pair needs 22 % more power for the same thrust (Brazinskas et al. 2016, Aerospace 3(4):32)
+  kappa: 1.2,         // induced-power factor in forward flight (Leishman; 1.15–1.3 for small props)
+  profileK: 4.65,     // profile power grows with (1 + profileK·mu^2)
 };
+
+// LiPo cell open-circuit voltage and relative series resistance vs. state of charge
+// (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 2 and 3).
+const cellOcv = s => -1.031 * Math.exp(-35 * s) + 3.685 + 0.2156 * s - 0.1178 * s * s + 0.3201 * s ** 3;
+const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
 
 export const COOLING = { 'sehr gut': 0.75, gut: 1.0, mittel: 1.25, gering: 1.6, schlecht: 2.0 };
 
@@ -66,7 +74,9 @@ export function simulate(cfg, k = K) {
   const rho = airDensity(cfg.env);
   const D = prop.diameter * 0.0254;
   const A = Math.PI * D * D / 4;
-  const pc = propCoefficients(prop, k);
+  let pc = propCoefficients(prop, k);
+  // Coax: the lower rotor works in the upper rotor's wake. Same power buys (1/coaxPower)^(2/3) of the thrust.
+  if (cfg.coax) pc = { ...pc, fm: pc.fm / k.coaxPower, stat: { ct: pc.stat.ct * k.coaxPower ** (-2 / 3), cp: pc.stat.cp } };
 
   const S = b.S, P = b.P || 1;
   const voc = S * (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7);
@@ -167,16 +177,51 @@ export function simulate(cfg, k = K) {
   // Mixed flight: average current = hover current + mixFactor of the reserve up to full throttle.
   const mixI = totHoverI + k.mixFactor * (totMaxI - totHoverI);
 
+  // Level forward flight (Leishman ch. 5, Gong et al. 2022): tilt balances drag, Glauert induced velocity,
+  // P = kappa*T*(vi + V sin a) + P0*(1 + K mu^2); P0 makes P(0) equal the hover power above.
+  function cruise(V) {
+    const drag = 0.5 * rho * cdA * V * V, a = Math.atan2(drag, auwN), T = Math.hypot(auwN, drag) / rot;
+    const vh = Math.sqrt(T / (2 * rho * A));
+    let vi = vh;
+    for (let i = 0; i < 60; i++) vi = 0.5 * (vi + vh * vh / Math.hypot(V * Math.cos(a), V * Math.sin(a) + vi));
+    const rpm = Math.sqrt(T / (pc.hover.ct * rho * Math.pow(D, 4))) * 60 * gear;
+    const mu = V * Math.cos(a) / (Math.PI * rpm / gear / 60 * D);
+    const p0 = Math.max(0, 1 / pc.fm - k.kappa) * T * vh;
+    const op = partLoad(rpm, k.kappa * T * (vi + V * Math.sin(a)) + p0 * (1 + k.profileK * mu * mu));
+    return { V, tiltDeg: a * 180 / Math.PI, I: op.I * rot + iAcc, pin: op.pin * rot, throttle: op.throttle };
+  }
+  const powerCurve = [];
+  for (let i = 0; i <= 40 && vmax > 0; i++) { const c = cruise(vmax * i / 40); if (c.throttle > 1) break; powerCurve.push(c); }
+  const pick = f => powerCurve.slice(1).reduce((b, c) => (f(c) > f(b) ? c : b), powerCurve[1] || powerCurve[0]);
+  const best = powerCurve.length > 1 && { endurance: pick(c => -c.I), range: pick(c => c.V / c.I) };
+
+  // Discharge at constant hover power with OCV(SoC) and Ri(SoC); LiPo curve shifted by the chemistry's nominal voltage.
+  function discharge(pTerm) {
+    const end = 1 - (b.maxDischarge ?? 0.85), shift = (b.cellV ?? 3.7) - 3.7, ds = 0.002;
+    let soc = 1, h = 0, v = voc, I = 0;
+    for (; soc > end; soc -= ds) {
+      const ocv = S * (cellOcv(soc) + shift), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
+      if (disc < 0) return { min: h * 60, endCellV: v / S, collapsed: true };
+      I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r; h += ds * capAh / I;
+    }
+    return { min: h * 60, endCellV: v / S, endI: I, collapsed: false };
+  }
+  const hoverDischarge = discharge(hover.vBat * totHoverI);
+
   return {
     rho, discArea_dm2: A * rot * 100, coeff: pc,
     battery: {
       voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capAh, usable_mAh: usableAh * 1000,
       riPack, loadC: totMaxI / capAh, vLoad: max.vBat,
       flightMaxMin: usableAh / totMaxI * 60, flightHoverMin: usableAh / totHoverI * 60, flightMixedMin: usableAh / mixI * 60,
+      hoverDischarge,
     },
     flight: {
       tiltMaxDeg: tilt * 180 / Math.PI, vmaxKmh: vmax * 3.6, roc, payloadMax_g: Math.max(0, usable_g - cfg.auw_g),
-      rangeKm: vmax / 2 * 3.6 * (usableAh / mixI), // shortcut: cruise at half vmax with mixed-flight current
+      powerCurve,
+      enduranceKmh: best ? best.endurance.V * 3.6 : 0, enduranceMin: best ? usableAh / best.endurance.I * 60 : 0,
+      rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? usableAh / best.range.I * 60 : 0,
+      rangeKm: best ? best.range.V * 3.6 * usableAh / best.range.I : 0,
     },
     max, hover, opt, curve,
     total: {
