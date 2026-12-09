@@ -38,7 +38,7 @@ main { padding:20px 24px; max-width:1548px; margin:auto; }
 .grid3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px 12px; }
 @media (max-width:520px) { .grid3 { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 .grid3 label > input, .grid3 label > select { width:100%; }
-.checks { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; }
+.checks { display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:10px; }
 .checks label { display:flex; flex-direction:row; align-items:center; color:inherit; gap:6px; font-size:13px; cursor:pointer; }
 .checks input { width:auto; height:auto; }
 
