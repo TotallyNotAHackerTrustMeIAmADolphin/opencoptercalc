@@ -234,13 +234,13 @@ function chart(cv, series, xLabel) {
   for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; c.fillText(fmt(x, x1 - x0 < 10 ? 1 : 0), X(x), H - B + 14); }
   c.fillText(xLabel, (L + W - R) / 2, H - 10);
   series.forEach((s, si) => {
-    const ys = s.pts.map(p => p[1]).filter(Number.isFinite), raw = Math.max(...ys) * 1.02 / 4 || 0.25;
-    const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps
-    const Y = y => H - B - y / y1 * (H - T - B);
+    const ys = s.pts.map(p => p[1]).filter(Number.isFinite), lo = s.y0 ?? 0, raw = (Math.max(...ys) - lo) * 1.02 / 4 || 0.25;
+    const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps (span above lo)
+    const Y = y => H - B - (y - lo) / y1 * (H - T - B);
     c.strokeStyle = s.color; c.lineWidth = 2.25; c.lineJoin = c.lineCap = 'round'; c.beginPath();
     s.pts.forEach(([x, y], i) => Number.isFinite(y) && (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke();
     c.fillStyle = s.color; c.textAlign = si === 0 ? 'right' : 'left';
-    for (let i = 0; i <= 4; i++) c.fillText(fmt(y1 * i / 4, y1 < 10 ? 1 : 0), si === 0 ? L - 8 : W - R + 8, Y(y1 * i / 4));
+    for (let i = 0; i <= 4; i++) c.fillText(fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), si === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4));
     // legend: colored dot + label, top-left / top-right
     c.font = '600 12px "Segoe UI", system-ui, sans-serif'; const tw = c.measureText(s.label).width, lx = si === 0 ? L : W - R - tw - 14;
     c.beginPath(); c.arc(lx + 4, T - 14, 4, 0, 7); c.fill(); c.textAlign = 'left'; c.fillText(s.label, lx + 14, T - 14);
@@ -249,8 +249,11 @@ function chart(cv, series, xLabel) {
   c.lineWidth = 1;
 }
 function drawCharts(s) {
-  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise');
-  if (!s) { chart(ct, []); chart(cp, []); chart(cc, []); return; }
+  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cv = $('#chart-volt');
+  if (!s) { chart(ct, []); chart(cp, []); chart(cc, []); chart(cv, []); return; }
+  const tr = s.battery.hoverDischarge.trace;
+  chart(cv, [{ label: 'Zellspannung unter Last [V]', color: '#2e7d32', y0: 3, pts: tr.map(p => [p.min, p.cellV]) },
+             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tr.map(p => [p.min, p.I]) }], 'Flugzeit im Schwebeflug [min]');
   const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000;
   chart(cc, [{ label: 'Strom gesamt [A]', color: '#2563eb', pts: pc.map(p => [p.V * 3.6, p.I]) },
              { label: 'Flugzeit [min]', color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) }], 'Geschwindigkeit [km/h]');

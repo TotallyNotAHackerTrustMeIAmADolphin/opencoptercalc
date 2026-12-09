@@ -198,13 +198,15 @@ export function simulate(cfg, k = K) {
   // Discharge at constant hover power with OCV(SoC) and Ri(SoC); LiPo curve shifted by the chemistry's nominal voltage.
   function discharge(pTerm) {
     const end = 1 - (b.maxDischarge ?? 0.85), shift = (b.cellV ?? 3.7) - 3.7, ds = 0.002;
-    let soc = 1, h = 0, v = voc, I = 0;
+    let soc = 1, h = 0, v = voc, I = 0, n = 0; const trace = [];
     for (; soc > end; soc -= ds) {
       const ocv = S * (cellOcv(soc) + shift), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
-      if (disc < 0) return { min: h * 60, endCellV: v / S, collapsed: true };
+      if (disc < 0) return { min: h * 60, endCellV: v / S, collapsed: true, trace };
       I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r; h += ds * capAh / I;
+      if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I });
     }
-    return { min: h * 60, endCellV: v / S, endI: I, collapsed: false };
+    trace.push({ min: h * 60, cellV: v / S, I });
+    return { min: h * 60, endCellV: v / S, endI: I, collapsed: false, trace };
   }
   const hoverDischarge = discharge(hover.vBat * totHoverI);
 
