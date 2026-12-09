@@ -2,6 +2,7 @@ import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
 import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack } from './config.js';
 import { RESULT_HELP, applyFieldHelp } from './help.js';
+import { tr, locale, initI18n } from './i18n.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
@@ -144,7 +145,7 @@ function initExtras() {
       current_A: p.current_A ?? (p.power_W ? null : 0), power_W: p.power_W, source: p.source });
     renderExtras(); recompute();
   });
-  $('#extras-add-custom').onclick = () => { state.extras.push({ name: 'Nutzlast', qty: 1, weight_g: 100, current_A: 0 }); renderExtras(); recompute(); };
+  $('#extras-add-custom').onclick = () => { state.extras.push({ name: tr('Nutzlast'), qty: 1, weight_g: 100, current_A: 0 }); renderExtras(); recompute(); };
 }
 function renderExtras() {
   $('#extras-table tbody').innerHTML = state.extras.map((e, i) => `<tr>
@@ -220,7 +221,7 @@ function recompute() {
   drawCharts(sim);
   $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
   const title = $('#g-title').value.trim();
-  document.title = (title ? title + ' – ' : '') + 'OpenCopterCalc – Multikopter-Konfigurator & Simulator';
+  document.title = (title ? title + ' – ' : '') + tr('OpenCopterCalc – Multikopter-Konfigurator & Simulator');
   saveHash();
 }
 
@@ -357,13 +358,13 @@ function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(loc
 function initActions() {
   $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = 'Link kopiert ✓'; setTimeout(() => $('#btn-share').textContent = 'Link zu dieser Konfiguration kopieren', 1500); };
   const fillSaved = () => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); $('#saved-configs').innerHTML = '<option value="">gespeicherte Konfigurationen…</option>' + Object.keys(saved).map(k => `<option>${k}</option>`).join(''); };
-  $('#btn-save').onclick = () => { const name = prompt('Name der Konfiguration?', $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
+  $('#btn-save').onclick = () => { const name = prompt(tr('Name der Konfiguration?'), $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
   $('#saved-configs').onchange = e => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); if (saved[e.target.value]) restore(saved[e.target.value]); };
   fillSaved();
   const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
   window.addEventListener('beforeprint', () => {
     const t = $('#g-title').value.trim(), a = Object.assign(document.createElement('a'), { href: linkNow(), textContent: 'Konfiguration im Rechner öffnen' });
-    $('#print-link').replaceChildren(...(t ? [Object.assign(document.createElement('b'), { textContent: t }), ' · '] : []), `Stand ${new Date().toLocaleString('de-DE')} · `, a);
+    $('#print-link').replaceChildren(...(t ? [Object.assign(document.createElement('b'), { textContent: t }), ' · '] : []), `Stand ${new Date().toLocaleString(locale)} · `, a);
   });
   $('#btn-print').onclick = () => window.print();
   $('#btn-export').onclick = () => {
@@ -435,6 +436,7 @@ function initTabs() {
 }
 async function boot() {
   initTabs();
+  initI18n(); // after initTabs, so the language button keeps its own click handler
   $('#repo-link').href = REPO + '/issues';
   $('#about').innerHTML = aboutHtml;
   await loadDB();

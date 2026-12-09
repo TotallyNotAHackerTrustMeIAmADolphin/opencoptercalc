@@ -1,5 +1,6 @@
 // Defaults and estimates for values manufacturers rarely publish. Every estimate is shown as such in the UI.
 import { K } from './physics.js';
+import { lang } from './i18n.js';
 
 export const DEFAULTS = {
   cellVoltage: { LiPo: 3.7, LiHV: 3.8, 'Li-Ion': 3.6 },
@@ -35,7 +36,7 @@ export function propDefaults(p) {
   return { pConst: 1.09, tConst: 1.0 };
 }
 
-export const aboutHtml = `
+const aboutHtmlDe = `
 <h2>So rechnet OpenCopterCalc</h2>
 <p>Alle Formeln stehen in <code>js/physics.js</code>. Die Konstanten wurden gegen Referenzrechnungen von Referenzrechner abgeglichen
 (<code>tests/reference-cases.json</code>, Abweichungstabelle in der README). Code und Daten von Referenzrechner werden nicht verwendet.</p>
@@ -78,7 +79,56 @@ P<sub>0</sub> ist so gewählt, dass P(0) die Schwebeleistung ergibt. Die elektri
 Beste Ausdauer liegt beim kleinsten Strom, beste Reichweite beim größten V/Strom. Zur Einordnung: Bauersfeld &amp; Scaramuzza (2022) finden dort
 ≈ 0,91× bzw. ≈ 1,09× die Schwebeleistung.</p>
 <h3>10. Koaxial</h3>
-<p>Der untere Rotor läuft im Abwind des oberen. Ein Koax-Paar braucht für denselben Schub ${(K.coaxPower - 1) * 100} % mehr Leistung
+<p>Der untere Rotor läuft im Abwind des oberen. Ein Koax-Paar braucht für denselben Schub ${Math.round((K.coaxPower - 1) * 100)} % mehr Leistung
 (Brazinskas et al. 2016), also FM / ${K.coaxPower}. Bei gleicher Leistung liefert es entsprechend ${K.coaxPower}^(−2/3) des statischen Schubs.</p>
 <p>Quellen und Hintergrund: <code>docs/rechenmodell-research.md</code>.</p>
 `;
+
+const aboutHtmlEn = `
+<h2>How OpenCopterCalc calculates</h2>
+<p>All formulas are in <code>js/physics.js</code>. The constants were matched against Referenzrechner reference calculations
+(<code>tests/reference-cases.json</code>, deviation table in the README). No Referenzrechner code or data is used.</p>
+<h3>1. Air</h3>
+<p>Density ρ from field elevation, temperature and QNH (standard atmosphere): p = QNH·(1 − 2.256·10⁻⁵·h)^5.256, ρ = p / (287.05·T).</p>
+<h3>2. Propeller</h3>
+<p>Thrust coefficient C<sub>t</sub> = ${K.ct0}·TConst·(pitch/diameter)^(2/3)·(blades/2)^${K.bladeExpCt}.
+Figure of merit FM = ${K.fm0}·TConst^1.5 / PConst. Thrust T = C<sub>t</sub>·ρ·n²·D⁴.</p>
+<h3>3. Hover</h3>
+<p>Thrust per rotor = takeoff weight / rotors. Shaft power from momentum theory P = T^1.5 / √(2ρA) / FM.
+The ESC works with PWM: motor current I<sub>m</sub> = torque/K<sub>t</sub> + I<sub>0</sub>, motor voltage U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
+throttle = U<sub>m</sub>/U<sub>battery</sub>, battery current = throttle·I<sub>m</sub>.</p>
+<h3>4. Full throttle</h3>
+<p>Full battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC. The speed follows from the balance
+of motor and prop torque (static coefficients: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
+<h3>5. Motor</h3>
+<p>R = Rm·${K.rmFactor} (leads, warm copper). No-load current grows with speed: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.
+If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and motor weight m [g], fitted to all motors in the database with manufacturer values:
+R<sub>m</sub> ≈ 1.108·10<sup>5</sup> · Kv<sup>−1.263</sup> · m<sup>−1.340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5.805·10<sup>−6</sup> · Kv<sup>1.111</sup> · m<sup>1.050</sup> A (±55 %).
+Temperature = air + power loss · R<sub>th</sub>, with R<sub>th</sub> = ${K.rth} K/W · (64 g / motor weight)^${K.rthMassExp} · cooling factor.</p>
+<h3>6. Battery</h3>
+<p>Open-circuit voltage per cell: full ${K.cellOcv.full} V, normal ${K.cellOcv.normal} V, low ${K.cellOcv.low} V (relative to 3.7 V nominal).
+Flight time = usable capacity (max. discharge) / current. Mixed: hover current + ${K.mixFactor * 100} % of the reserve up to full throttle.
+If the internal resistance is missing, it is estimated: R<sub>i</sub> ≈ 13.5 / cell capacity[mAh] Ω (LiPo), 60 / cell capacity[mAh] Ω (Li-Ion round cells).
+In addition, the discharge at constant hover power is simulated with open-circuit voltage and internal resistance over the state of charge
+(cell model after Chen &amp; Rincón-Mora 2006). This gives a second flight time and the cell voltage under load at the end.</p>
+<h3>7. Weight</h3>
+<p>The takeoff weight is the sum of all items in the table. There are no hidden extras.
+The only estimated item is "Wires, connectors, screws" (default 5 % of the parts), and you can override it.</p>
+<h3>8. Flight performance</h3>
+<p>Usable thrust = ${K.usableThrust * 100} % of the static full-throttle thrust. Max. tilt: cos α = weight / usable thrust.
+Prop thrust falls with the inflow: T(v) = T<sub>0</sub>·(1 − v/v<sub>0</sub>)², zero thrust at v<sub>0</sub> = ${K.zeroThrust} × pitch speed
+(APC measurement data: ≈ 1.3). Climb rate: v<sub>0</sub>·(1 − √(weight/T<sub>0</sub>)). Top speed: thrust surplus = drag ½ρv²·c<sub>d</sub>A,
+with c<sub>d</sub>A = ${K.cdA0} m² · (wheelbase in m)² · body shape factor.</p>
+<h3>9. Cruise, range, endurance</h3>
+<p>For every speed V: tilt tan α = drag/weight, thrust per rotor T = √(weight² + drag²)/rotors.
+The induced velocity follows from Glauert's equation v<sub>i</sub> = v<sub>h</sub>² / √((V cos α)² + (V sin α + v<sub>i</sub>)²).
+Shaft power is P = κ·T·(v<sub>i</sub> + V sin α) + P<sub>0</sub>·(1 + ${K.profileK}·μ²), with κ = ${K.kappa}.
+P<sub>0</sub> is chosen so that P(0) equals the hover power. The electrical side uses the same motor and ESC model as in hover.
+Best endurance is at the lowest current, best range at the highest V/current. For comparison: Bauersfeld &amp; Scaramuzza (2022) find there
+≈ 0.91× and ≈ 1.09× the hover power.</p>
+<h3>10. Coaxial</h3>
+<p>The lower rotor runs in the downwash of the upper one. A coax pair needs ${Math.round((K.coaxPower - 1) * 100)} % more power for the same thrust
+(Brazinskas et al. 2016), i.e. FM / ${K.coaxPower}. At equal power it delivers ${K.coaxPower}^(−2/3) of the static thrust.</p>
+<p>Sources and background (German): <code>docs/rechenmodell-research.md</code>.</p>
+`;
+export const aboutHtml = lang === 'en' ? aboutHtmlEn : aboutHtmlDe;

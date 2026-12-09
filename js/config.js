@@ -1,5 +1,6 @@
 // DOM-free configuration logic shared by the web app and the MCP server:
 // part defaults, itemized weight, simulate() input and warnings.
+import { locale } from './i18n.js';
 import { simulate } from './physics.js';
 import { DEFAULTS, estimateCellRi, estimateEscRi, estimateMotorRm, estimateMotorIo, propDefaults } from './model-notes.js';
 
@@ -12,7 +13,7 @@ export const KINDS = {
   electronics: { label: 'Elektronik', name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
 };
 
-export const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+export const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
 
 // Same battery with other S/P: capacity grows with P, weight with S x P (per-cell values from the database entry).

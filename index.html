@@ -6,7 +6,7 @@
 <title>OpenCopterCalc – Multikopter-Konfigurator &amp; Simulator</title>
 <link rel="stylesheet" href="css/style.css?v=dev">
 <!-- v=dev is replaced by the commit id on deploy, so browsers fetch fresh files after every update -->
-<script type="importmap">{ "imports": { "./js/physics.js": "./js/physics.js?v=dev", "./js/config.js": "./js/config.js?v=dev", "./js/model-notes.js": "./js/model-notes.js?v=dev" } }</script>
+<script type="importmap">{ "imports": { "./js/physics.js": "./js/physics.js?v=dev", "./js/config.js": "./js/config.js?v=dev", "./js/model-notes.js": "./js/model-notes.js?v=dev", "./js/help.js": "./js/help.js?v=dev", "./js/i18n.js": "./js/i18n.js?v=dev" } }</script>
 </head>
 <body>
 <header>
@@ -62,7 +62,7 @@
           <label>Gewicht [g] <input data-f="weight_g" type="number" step="0.1"></label>
           <label>max. Strom [A] <input data-f="maxCurrent_A" type="number" step="0.1"></label>
           <label>max. Leistung [W] <input data-f="maxPower_W" type="number"></label>
-          <label>Kühlung <select data-f="cooling"><option>sehr gut</option><option selected>gut</option><option>mittel</option><option>gering</option><option>schlecht</option></select></label>
+          <label>Kühlung <select data-f="cooling"><option value="sehr gut">sehr gut</option><option value="gut" selected>gut</option><option value="mittel">mittel</option><option value="gering">gering</option><option value="schlecht">schlecht</option></select></label>
         </div>
       </div>
 
@@ -74,8 +74,8 @@
           <label>Steigung ["] <input data-f="pitch_in" type="number" step="0.1"></label>
           <label>Blätter <input data-f="blades" type="number" min="2" max="6"></label>
           <label>Gewicht/Stück [g] <input data-f="weight_g" type="number" step="0.1"></label>
-          <label title="Leistungsfaktor: größer = Prop braucht mehr Leistung bei gleicher Drehzahl">PConst <input data-f="pConst" type="number" step="0.01"></label>
-          <label title="Schubfaktor: größer = mehr Schub bei gleicher Drehzahl">TConst <input data-f="tConst" type="number" step="0.01"></label>
+          <label>PConst <input data-f="pConst" type="number" step="0.01"></label>
+          <label>TConst <input data-f="tConst" type="number" step="0.01"></label>
         </div>
       </div>
 
@@ -85,12 +85,12 @@
         <div class="fields grid3">
           <label>Zellen S <input data-f="cells_s" type="number" min="1"></label>
           <label>parallel P <input data-f="cells_p" type="number" min="1"></label>
-          <label title="Gesamtkapazität des Packs = Zellkapazität × P">Kapazität Pack [mAh] <input data-f="capacity_mAh" type="number"></label>
+          <label>Kapazität Pack [mAh] <input data-f="capacity_mAh" type="number"></label>
           <label>C Dauer <input data-f="c_cont" type="number"></label>
           <label>Gewicht Pack [g] <input data-f="weight_g" type="number"></label>
-          <label title="Bestimmt die Schätzung des Innenwiderstands, wenn keiner eingetragen ist">Zellchemie <select data-f="chemistry"><option selected>LiPo</option><option>LiHV</option><option>Li-Ion</option></select></label>
+          <label>Zellchemie <select data-f="chemistry"><option selected>LiPo</option><option>LiHV</option><option>Li-Ion</option></select></label>
           <label>Nennspannung/Zelle [V] <input data-f="cellVoltage_nom" type="number" step="0.01"></label>
-          <label title="Geschätzt aus der Kapazität, wenn der Hersteller nichts angibt">Ri/Zelle [Ω] <input data-f="ri_cell_ohm" type="number" step="0.0001"></label>
+          <label>Ri/Zelle [Ω] <input data-f="ri_cell_ohm" type="number" step="0.0001"></label>
           <label>Ladezustand <select data-f="chargeState"><option value="full">voll</option><option value="normal" selected>normal</option><option value="low">tief</option></select></label>
           <label>max. Entladung [%] <input data-f="maxDischarge" type="number" value="85"></label>
         </div>
@@ -103,7 +103,7 @@
           <label>Dauerstrom [A] <input data-f="contCurrent_A" type="number"></label>
           <label>Motoren je Einheit <input data-f="motorsPerUnit" type="number" min="1"></label>
           <label>Gewicht/Einheit [g] <input data-f="weight_g" type="number" step="0.1"></label>
-          <label title="Geschätzt aus dem Dauerstrom, wenn nichts angegeben ist">Widerstand [Ω] <input data-f="ri_ohm" type="number" step="0.0001"></label>
+          <label>Widerstand [Ω] <input data-f="ri_ohm" type="number" step="0.0001"></label>
         </div>
       </div>
 
