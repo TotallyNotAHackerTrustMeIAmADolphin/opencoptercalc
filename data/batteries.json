@@ -2147,8 +2147,9 @@
     "capacity_mAh": 10000,
     "c_cont": 10,
     "cellVoltage_nom": 3.7,
-    "source": "https://rotorama.com/product/liion-10000mah-6s2p-samsung-50s",
-    "note": "Gewicht 846 g vom Nutzer gewogen. Werte laut Akku-Etikett (22,2 V, 222 Wh, 10C). Den Namen \"Ultra PowerCore\" führt kein gefundener Shop. Rotorama verkauft Racepow 10000mAh 6S2P in zwei Varianten: Samsung INR21700-50S (899 g, XT60, 43x77x130 mm, 50-90 A) und Reliance INR21700-RS50 (830 g, XT60, 43x77x130 mm, bis 140 A; https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p).",
-    "weight_g": 846
+    "source": "https://racepow.co/products/22-2v-10000mah-21700-lipo-battery-pack",
+    "note": "Gewicht 846 g vom Nutzer gewogen. Racepow-Herstellerseite (22,2 V 10000 mAh 21700): 100 A Dauer, 200 A Puls für max. 2 s, Gewicht max. 920 g; Zelltyp dort nicht genannt. Rotorama verkauft den Pack mit Samsung 50S (899 g) oder Reliance RS50 (830 g, bis 140 A): https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p. 12 Zellen 50S (72,7 g) wiegen allein schon 872 g, mehr als der ganze Pack; mit RS50 (ca. 66 g je Zelle laut Händlern) passt das Gewicht. Vermutlich also RS50, nicht bestätigt.",
+    "weight_g": 846,
+    "c_burst": 20
   }
 ]
