@@ -16,21 +16,18 @@ export const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.to
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
 
 // Part values with model defaults filled in for what the datasheet does not publish.
+// Estimates (motor Io/Rm, battery and ESC Ri) are not filled in here: evaluate() adds them, so they stay
+// empty fields in the UI (shown as estimated) and never end up in a link as if they were measured.
 export function partDefaults(kind, p) {
   const v = { ...p };
   if (kind === 'props') Object.assign(v, { ...propDefaults(p), ...pick(p, ['pConst', 'tConst']) });
   if (kind === 'batteries') {
     v.cells_p ??= 1;
     v.cellVoltage_nom ??= DEFAULTS.cellVoltage[p.chemistry] ?? 3.7;
-    v.ri_cell_ohm ??= estimateCellRi(p.capacity_mAh / v.cells_p, p.chemistry);
     if (v.c_cont == null && p.maxCurrent_A) v.c_cont = +(p.maxCurrent_A / (p.capacity_mAh / 1000)).toFixed(1);
   }
-  if (kind === 'escs') { v.motorsPerUnit ??= p.type === '4in1' ? 4 : 1; v.ri_ohm ??= estimateEscRi(p.contCurrent_A); }
-  if (kind === 'motors') {
-    if (v.io_A == null) { v.io_A = estimateMotorIo(p.kv, p.weight_g); v.io_V = 10; }
-    v.io_V ??= 10;
-    v.rm_ohm ??= estimateMotorRm(p.kv, p.weight_g);
-  }
+  if (kind === 'escs') v.motorsPerUnit ??= p.type === '4in1' ? 4 : 1;
+  if (kind === 'motors') v.io_V ??= 10;
   return v;
 }
 
