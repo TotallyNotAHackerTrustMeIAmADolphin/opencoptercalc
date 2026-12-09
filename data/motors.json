@@ -3772,5 +3772,18 @@
     "shaft_mm": 5,
     "note": "Händlerangaben (Amazon). Io und Rm veröffentlicht der Hersteller nicht; bitte selbst eintragen oder messen.",
     "source": "https://www.amazon.com/Crazepony-DX2205-2300KV-Brushless-Quadcopter/dp/B07B4738T9"
+  },
+  {
+    "id": "hacker-q150-6m-v2-87kv",
+    "brand": "Hacker",
+    "model": "Q150-6M-V2",
+    "kv": 87,
+    "weight_g": 2380,
+    "io_A": 2.8,
+    "maxCurrent_A": 130,
+    "cells": "14-15S",
+    "poles": "42",
+    "source": "https://www.lindinger.at/en/AIRPLANES/ELECTRIC-POWERPLANTS/Motors/HACKER-Q150-6M-V2-kv-87-Brushless-Motor/9802130",
+    "note": "Art.-Nr. 10109094. 150 x 80 mm, empfohlener Regler 160-300 A, Prop 38x12. Ri nicht veröffentlicht; Io ohne Spannungsangabe."
   }
 ]

@@ -704,5 +704,17 @@
     "mounting": "Gorilla 39.5x16 / 30.5x30.5 (Adapter)",
     "source": "https://www.readymaderc.com/products/details/86468-tbs-lucid-4in1-8s-60a-esc",
     "note": "60 A je Kanal für 60 s, Spitze 85 A für 10 s. 22 g mit Montagewinkeln, 50 x 42 mm, AM32-Firmware, kein BEC."
+  },
+  {
+    "id": "jeti-spin-200-pro-opto",
+    "brand": "Jeti",
+    "model": "SPIN 200 PRO Opto (JSP-200-O)",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 170,
+    "cells": "4-14S",
+    "weight_g": 340,
+    "source": "https://hackermotors.us/product/spin-200-pro-opto/",
+    "note": "Dauerstrom 170 A nur bei guter Kühlung und unter 20 °C. Innenwiderstand 2 x 0,8 mOhm, 30 FETs, 120 x 63 x 27 mm ohne Kabel, Optokoppler (kein BEC)."
   }
 ]
