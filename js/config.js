@@ -151,7 +151,7 @@ export function fromLink(hash) {
   if (/^eyJ/.test(hash)) return JSON.parse(decodeURIComponent(escape(atob(hash))));
   const q = new URLSearchParams(hash.replace(/\+/g, '%2B')), s = { g: [], env: [], misc: [], meas: [], extras: [], parts: {} };
   s.title = q.get('titel') ?? '';
-  for (const [k, get, i] of LINK_TOP) get(s)[i] = q.get(k) ?? '';
+  for (const [k, get, i] of LINK_TOP) get(s)[i] = q.get(k) ?? undefined; // absent → page default
   s.meas[1] = q.has('gewogen_mit') ? q.get('gewogen_mit').split('+').filter(Boolean) : null;
   s.extras = q.getAll('extra').map(x => { const [qty, w, a, id, ...n] = x.split(';'), name = n.join(';'); return { ...(id ? { id } : {}), name, qty: +qty, weight_g: +w, ...(a ? { current_A: +a } : {}) }; });
   for (const [kind, k] of Object.entries(LINK_KINDS)) {

@@ -302,9 +302,10 @@ function snapshot() {
 }
 function restore(s) {
   $('#g-title').value = s.title || '';
-  setSel($('#g-rotors'), s.g[0]); [$('#g-coax').value, $('#g-gear').value] = [s.g[1], s.g[2]]; setSel($('#g-design'), s.g[3] ?? 'standard');
-  [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value] = s.env;
-  [$('#misc-pct').value, $('#misc-fixed').value] = s.misc || [5, ''];
+  const put = (sel, v) => { if (v != null) $(sel).value = v; }; // a short link keeps the page defaults
+  if (s.g[0] != null) setSel($('#g-rotors'), s.g[0]); put('#g-coax', s.g[1]); put('#g-gear', s.g[2]); setSel($('#g-design'), s.g[3] ?? 'standard');
+  ['#env-elev', '#env-temp', '#env-qnh'].forEach((id, i) => put(id, s.env?.[i]));
+  ['#misc-pct', '#misc-fixed'].forEach((id, i) => put(id, (s.misc || [5, ''])[i]));
   const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
   state.extras = s.extras || []; renderExtras();
   for (const card of $$('.card.part')) { const p = s.parts?.[card.dataset.kind]; if (p) card._set(p.id, p.edits); }
@@ -317,11 +318,14 @@ function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(loc
 function initActions() {
   $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = 'Link kopiert ✓'; setTimeout(() => $('#btn-share').textContent = 'Link zu dieser Konfiguration kopieren', 1500); };
   const fillSaved = () => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); $('#saved-configs').innerHTML = '<option value="">gespeicherte Konfigurationen…</option>' + Object.keys(saved).map(k => `<option>${k}</option>`).join(''); };
-  $('#btn-save').onclick = () => { const name = prompt('Name der Konfiguration?'); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
+  $('#btn-save').onclick = () => { const name = prompt('Name der Konfiguration?', $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
   $('#saved-configs').onchange = e => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); if (saved[e.target.value]) restore(saved[e.target.value]); };
   fillSaved();
   const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
-  window.addEventListener('beforeprint', () => { $('#print-link').textContent = `Stand ${new Date().toLocaleString('de-DE')} · Konfiguration: ${linkNow()}`; });
+  window.addEventListener('beforeprint', () => {
+    const t = $('#g-title').value.trim(), a = Object.assign(document.createElement('a'), { href: linkNow(), textContent: 'Konfiguration im Rechner öffnen' });
+    $('#print-link').replaceChildren(...(t ? [Object.assign(document.createElement('b'), { textContent: t }), ' · '] : []), `Stand ${new Date().toLocaleString('de-DE')} · `, a);
+  });
   $('#btn-print').onclick = () => window.print();
   $('#btn-export').onclick = () => {
     const { items, auw, sim } = last || {};
