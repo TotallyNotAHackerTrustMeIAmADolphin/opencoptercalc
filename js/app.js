@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, toLink, fromLink } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, toLink, fromLink, scalePack } from './config.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
@@ -82,7 +82,7 @@ function initPartCards() {
         const f = inp.dataset.f;
         if (!keepEdits && base[f] != null) inp.value = base[f];
         else if (!keepEdits && inp.tagName === 'INPUT' && f !== 'maxDischarge') inp.value = '';
-        inp.classList.remove('edited');
+        inp.classList.remove('edited'); inp._own = false;
       }
       src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}${kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ' · <span class="tag est">Io/Rm geschätzt</span> aus Kv und Gewicht' : ''}`;
       recompute();
@@ -93,8 +93,19 @@ function initPartCards() {
       if (values) for (const inp of $$('[data-f]', card)) if (values[inp.dataset.f] != null) { if (inp.tagName === 'SELECT') setSel(inp, values[inp.dataset.f]); else inp.value = values[inp.dataset.f]; markEdited(card, inp); }
       recompute();
     };
-    for (const inp of $$('[data-f]', card)) inp.addEventListener('input', () => { markEdited(card, inp); recompute(); });
+    for (const inp of $$('[data-f]', card)) inp.addEventListener('input', () => {
+      if (kind === 'batteries') { if (/^cells_[sp]$/.test(inp.dataset.f)) rescalePack(card); else inp._own = true; }
+      markEdited(card, inp); recompute();
+    });
   }
+}
+// S or P changed: pack capacity and weight follow, unless the user typed their own values there.
+function rescalePack(card) {
+  const base = state.parts.batteries?.base, f = n => $(`[data-f="${n}"]`, card);
+  const S = num(f('cells_s').value), P = num(f('cells_p').value) || 1;
+  if (!base?.capacity_mAh || !base.weight_g || !S) return;
+  const out = scalePack(base, S, P);
+  for (const n of ['capacity_mAh', 'weight_g']) if (!f(n)._own) { f(n).value = out[n]; markEdited(card, f(n)); }
 }
 function markEdited(card, inp) {
   const base = state.parts[card.dataset.kind]?.base || {};

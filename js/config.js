@@ -15,6 +15,13 @@ export const KINDS = {
 export const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
 const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] != null).map(k => [k, o[k]]));
 
+// Same battery with other S/P: capacity grows with P, weight with S x P (per-cell values from the database entry).
+// A single cell (18650, 21700...) is just a 1S1P entry, so cells and packs scale alike.
+export function scalePack(base, S, P) {
+  const s0 = base.cells_s || 1, p0 = base.cells_p || 1;
+  return { capacity_mAh: Math.round(base.capacity_mAh / p0 * P), weight_g: +(base.weight_g / (s0 * p0) * S * P).toFixed(1) };
+}
+
 // Part values with model defaults filled in for what the datasheet does not publish.
 // Estimates (motor Io/Rm, battery and ESC Ri) are not filled in here: evaluate() adds them, so they stay
 // empty fields in the UI (shown as estimated) and never end up in a link as if they were measured.
