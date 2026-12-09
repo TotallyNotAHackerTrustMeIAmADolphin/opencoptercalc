@@ -29,9 +29,8 @@ export const estimateEscRi = cont_A => cont_A ? +(0.25 / cont_A).toFixed(4) : nu
 export const estimateMotorRm = (kv, g) => kv && g ? +(1.108e5 * kv ** -1.263 * g ** -1.340).toFixed(4) : null;
 export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g ** 1.050).toFixed(2) : null;
 
-// Prop power/thrust factors by prop family when the part has none of its own.
+// Prop power/thrust factors when the part has none of its own: one set for all props, carbon slightly stiffer/costlier.
 export function propDefaults(p) {
-  if (p.family === 'fpv') return { pConst: 1.13, tConst: 0.88 };
   if (/carbon/i.test(p.material || '')) return { pConst: 1.15, tConst: 1.0 };
   return { pConst: 1.09, tConst: 1.0 };
 }
