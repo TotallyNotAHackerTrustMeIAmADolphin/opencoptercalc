@@ -84,7 +84,7 @@ function initPartCards() {
         else if (!keepEdits && inp.tagName === 'INPUT' && f !== 'maxDischarge') inp.value = '';
         inp.classList.remove('edited');
       }
-      src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}`;
+      src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}${kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ' · <span class="tag est">Io/Rm geschätzt</span> aus Kv und Gewicht' : ''}`;
       recompute();
     };
     const picker = makePicker($('.picker', card), kind, p => apply(p, !p));
@@ -173,6 +173,8 @@ function recompute() {
   renderDetails(sim);
   drawCharts(sim);
   $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
+  const title = $('#g-title').value.trim();
+  document.title = (title ? title + ' – ' : '') + 'OpenCopterCalc – Multikopter-Konfigurator & Simulator';
   saveHash();
 }
 
@@ -270,7 +272,7 @@ function drawCharts(s) {
 
 // ---------- persistence: share link + local saves ----------
 function snapshot() {
-  const s = { g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
+  const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
     misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: state.extras, parts: {} };
   for (const card of $$('.card.part')) {
     const kind = card.dataset.kind, edits = {};
@@ -282,6 +284,7 @@ function snapshot() {
   return s;
 }
 function restore(s) {
+  $('#g-title').value = s.title || '';
   setSel($('#g-rotors'), s.g[0]); [$('#g-coax').value, $('#g-gear').value] = [s.g[1], s.g[2]]; setSel($('#g-design'), s.g[3] ?? 'standard');
   [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value] = s.env;
   [$('#misc-pct').value, $('#misc-fixed').value] = s.misc || [5, ''];
@@ -310,7 +313,7 @@ function initActions() {
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && drawCharts(last.sim), 120); });
-  for (const id of ['g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed', 'meas-g']) $('#' + id).addEventListener('input', recompute);
+  for (const id of ['g-title', 'g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed', 'meas-g']) $('#' + id).addEventListener('input', recompute);
   $('#meas-incl').addEventListener('change', recompute);
 }
 

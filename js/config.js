@@ -1,7 +1,7 @@
 // DOM-free configuration logic shared by the web app and the MCP server:
 // part defaults, itemized weight, simulate() input and warnings.
 import { simulate } from './physics.js';
-import { DEFAULTS, estimateCellRi, estimateEscRi, propDefaults } from './model-notes.js';
+import { DEFAULTS, estimateCellRi, estimateEscRi, estimateMotorRm, estimateMotorIo, propDefaults } from './model-notes.js';
 
 export const KINDS = {
   frames: { label: 'Rahmen', name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
@@ -26,7 +26,11 @@ export function partDefaults(kind, p) {
     if (v.c_cont == null && p.maxCurrent_A) v.c_cont = +(p.maxCurrent_A / (p.capacity_mAh / 1000)).toFixed(1);
   }
   if (kind === 'escs') { v.motorsPerUnit ??= p.type === '4in1' ? 4 : 1; v.ri_ohm ??= estimateEscRi(p.contCurrent_A); }
-  if (kind === 'motors') v.io_V ??= 10;
+  if (kind === 'motors') {
+    if (v.io_A == null) { v.io_A = estimateMotorIo(p.kv, p.weight_g); v.io_V = 10; }
+    v.io_V ??= 10;
+    v.rm_ohm ??= estimateMotorRm(p.kv, p.weight_g);
+  }
   return v;
 }
 
@@ -113,6 +117,7 @@ const LINK_TOP = [['rotoren', s => s.g, 0], ['anordnung', s => s.g, 1], ['getrie
 
 export function toLink(s) {
   const q = new URLSearchParams();
+  if (s.title) q.set('titel', s.title);
   for (const [k, get, i] of LINK_TOP) { const v = get(s)?.[i]; if (v != null && v !== '') q.set(k, v); }
   if (s.meas?.[0]) q.set('gewogen_mit', s.meas[1].join('+'));
   for (const e of s.extras || []) q.append('extra', [e.qty, e.weight_g, e.current_A ?? '', e.id ?? '', e.name].join(';'));
@@ -121,12 +126,14 @@ export function toLink(s) {
     if (p.id) q.set(k, p.id);
     for (const [f, v] of Object.entries(p.edits || {})) if (v != null && v !== '') q.set(`${k}.${f}`, v);
   }
-  return q.toString().replace(/%2C/g, ',').replace(/%2B/g, '+');
+  // spaces as %20: a literal '+' means '+' in these links (gewogen_mit groups)
+  return q.toString().replace(/\+/g, '%20').replace(/%2C/g, ',').replace(/%2B/g, '+');
 }
 
 export function fromLink(hash) {
   if (/^eyJ/.test(hash)) return JSON.parse(decodeURIComponent(escape(atob(hash))));
   const q = new URLSearchParams(hash.replace(/\+/g, '%2B')), s = { g: [], env: [], misc: [], meas: [], extras: [], parts: {} };
+  s.title = q.get('titel') ?? '';
   for (const [k, get, i] of LINK_TOP) get(s)[i] = q.get(k) ?? '';
   s.meas[1] = q.has('gewogen_mit') ? q.get('gewogen_mit').split('+').filter(Boolean) : null;
   s.extras = q.getAll('extra').map(x => { const [qty, w, a, id, ...n] = x.split(';'), name = n.join(';'); return { ...(id ? { id } : {}), name, qty: +qty, weight_g: +w, ...(a ? { current_A: +a } : {}) }; });

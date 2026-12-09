@@ -12,7 +12,9 @@ test('lesbarer Link: hin und zurück', () => {
   const r = fromLink(link);
   assert.deepEqual(r.g, s.g); assert.deepEqual(r.env, s.env); assert.deepEqual(r.meas, s.meas);
   assert.equal(r.parts.motors.edits.io_A, '1.4'); assert.equal(r.parts.frames.edits.weight_g, '500'); assert.equal(r.parts.frames.id, undefined);
-  assert.equal(r.extras[0].weight_g, 12);
+  assert.equal(fromLink(toLink({ ...s, title: 'Hexa 600 & Co' })).title, 'Hexa 600 & Co');
+  assert.ok(toLink({ ...s, title: 'X' }).startsWith('titel=X&'));
+  assert.equal(r.extras[0].weight_g, 12); assert.equal(r.extras[0].name, 'FC; Empfänger');
 });
 
 test('alter Base64-Link lädt weiter', () => {

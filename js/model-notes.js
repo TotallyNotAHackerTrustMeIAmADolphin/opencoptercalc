@@ -24,6 +24,10 @@ export const DEFAULTS = {
 export const estimateCellRi = (cell_mAh, chem) => cell_mAh ? +((chem === 'Li-Ion' ? 60 : 13.5) / cell_mAh).toFixed(4) : null;
 // ESC on-resistance (FETs + wiring) ≈ 0.25 / continuous current [Ω].
 export const estimateEscRi = cont_A => cont_A ? +(0.25 / cont_A).toFixed(4) : null;
+// Motor Rm and Io (at 10 V): least-squares fit in log space over the motors in data/motors.json that publish them
+// (Rm: 195 motors, typical error ±40 %; Io: 125 motors, ±55 %). Only used when the manufacturer gives no value.
+export const estimateMotorRm = (kv, g) => kv && g ? +(1.108e5 * kv ** -1.263 * g ** -1.340).toFixed(4) : null;
+export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g ** 1.050).toFixed(2) : null;
 
 // Prop power/thrust factors by prop family when the part has none of its own.
 export function propDefaults(p) {
@@ -50,6 +54,8 @@ Gas = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = Gas·I<sub>m</sub>.</p>
 von Motor- und Propellermoment (statische Beiwerte: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
 <p>R = Rm·${K.rmFactor} (Zuleitungen, warmes Kupfer). Leerlaufstrom wächst mit der Drehzahl: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.
+Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g] geschätzt, angepasst an alle Motoren der Datenbank mit Herstellerwerten:
+R<sub>m</sub> ≈ 1,108·10<sup>5</sup> · Kv<sup>−1,263</sup> · m<sup>−1,340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5,805·10<sup>−6</sup> · Kv<sup>1,111</sup> · m<sup>1,050</sup> A (±55 %).
 Temperatur = Luft + Verlustleistung · R<sub>th</sub>, mit R<sub>th</sub> = ${K.rth} K/W · (64 g / Motorgewicht)^${K.rthMassExp} · Kühlfaktor.</p>
 <h3>6. Akku</h3>
 <p>Leerlaufspannung je Zelle: voll ${K.cellOcv.full} V, normal ${K.cellOcv.normal} V, tief ${K.cellOcv.low} V (bezogen auf 3,7 V Nennspannung).
