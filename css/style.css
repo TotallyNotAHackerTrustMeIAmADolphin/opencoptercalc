@@ -101,7 +101,7 @@ table.items { margin-bottom:8px; }
 .details { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px 20px; }
 .details h3 { margin:0 0 6px; }
 .details td { padding:4px 6px; }
-canvas { display:block; width:100%; }
+.chart svg { display:block; width:100%; height:auto; }
 .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .actions select { flex:1; min-width:180px; }
 .print-only { display:none; }

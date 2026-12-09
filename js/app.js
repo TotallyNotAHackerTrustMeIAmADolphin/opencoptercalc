@@ -217,36 +217,35 @@ function renderDetails(s) {
   </div>`;
 }
 
-// ---------- charts (plain canvas) ----------
-function chart(cv, series, xLabel) {
-  // Draw at the canvas' real on-screen size × devicePixelRatio, so lines and text stay sharp.
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 640, H = Math.round(Math.min(320, Math.max(220, W * 0.45)));
-  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px'; }
-  const c = cv.getContext('2d'), L = 52, R = 52, T = 30, B = 40;
-  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
-  c.font = '11.5px "Segoe UI", system-ui, sans-serif'; c.fillStyle = '#6b7686'; c.textBaseline = 'middle';
-  if (!series.length) return;
-  const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
-  const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
-  c.strokeStyle = '#eef1f5'; c.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) { const y = Math.round(T + (H - T - B) * i / 4) + 0.5; c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke(); }
-  c.textAlign = 'center';
-  for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; c.fillText(fmt(x, x1 - x0 < 10 ? 1 : 0), X(x), H - B + 14); }
-  c.fillText(xLabel, (L + W - R) / 2, H - 10);
-  series.forEach((s, si) => {
-    const ys = s.pts.map(p => p[1]).filter(Number.isFinite), lo = s.y0 ?? 0, raw = (Math.max(...ys) - lo) * 1.02 / 4 || 0.25;
-    const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps (span above lo)
-    const Y = y => H - B - (y - lo) / y1 * (H - T - B);
-    c.strokeStyle = s.color; c.lineWidth = 2.25; c.lineJoin = c.lineCap = 'round'; c.beginPath();
-    s.pts.forEach(([x, y], i) => Number.isFinite(y) && (i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)))); c.stroke();
-    c.fillStyle = s.color; c.textAlign = si === 0 ? 'right' : 'left';
-    for (let i = 0; i <= 4; i++) c.fillText(fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), si === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4));
-    // legend: colored dot + label, top-left / top-right
-    c.font = '600 12px "Segoe UI", system-ui, sans-serif'; const tw = c.measureText(s.label).width, lx = si === 0 ? L : W - R - tw - 14;
-    c.beginPath(); c.arc(lx + 4, T - 14, 4, 0, 7); c.fill(); c.textAlign = 'left'; c.fillText(s.label, lx + 14, T - 14);
-    c.font = '11.5px "Segoe UI", system-ui, sans-serif';
-  });
-  c.lineWidth = 1;
+// ---------- charts (SVG: sharp at any zoom and in print) ----------
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function chart(el, series, xLabel) {
+  // viewBox in on-screen pixels so text keeps its size; the SVG stays sharp when zoomed or printed.
+  const W = el.clientWidth || 640, H = Math.round(Math.min(320, Math.max(220, W * 0.45))), L = 52, R = 52, T = 30, B = 40;
+  let o = '';
+  const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
+    o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
+  if (series.length) {
+    const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
+    for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; o += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eef1f5"/>`; }
+    for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; txt(X(x), H - B + 14, fmt(x, x1 - x0 < 10 ? 1 : 0), 'middle'); }
+    txt((L + W - R) / 2, H - 10, xLabel, 'middle');
+    series.forEach((s, si) => {
+      const ys = s.pts.map(p => p[1]).filter(Number.isFinite), lo = s.y0 ?? 0, raw = (Math.max(...ys) - lo) * 1.02 / 4 || 0.25;
+      const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps (span above lo)
+      const Y = y => H - B - (y - lo) / y1 * (H - T - B);
+      let d = '', pen = false;
+      for (const [x, y] of s.pts) { if (Number.isFinite(y)) { d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; } else pen = false; }
+      o += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
+      for (let i = 0; i <= 4; i++) txt(si === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4), fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), si === 0 ? 'end' : 'start', s.color);
+      // legend: colored dot + label, top-left / top-right
+      const dx = si === 0 ? L + 4 : W - R - 4;
+      o += `<circle cx="${dx}" cy="${T - 14}" r="4" fill="${s.color}"/>`;
+      txt(si === 0 ? dx + 10 : dx - 10, T - 14, s.label, si === 0 ? 'start' : 'end', s.color, ' font-weight="600" font-size="12"');
+    });
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(series.map(s => s.label).join(', '))}" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">${o}</svg>`;
 }
 function drawCharts(s) {
   const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cv = $('#chart-volt');
