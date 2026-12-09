@@ -115,6 +115,21 @@ export function evaluate(v, opt = {}) {
   return { items, auw, missing, fields, warn, sim };
 }
 
+// Highest throttle at which no continuous limit is exceeded on the test-stand curve (motor/ESC: phase current, battery: pack current).
+export function throttleLimit(s, v) {
+  const lims = [['Imotor', v.motor.maxCurrent_A, 'Motor'], ['Imotor', v.esc.contCurrent_A, 'Regler'], ['Itotal', v.batt.c_cont * v.batt.capacity_mAh / 1000, 'Akku']];
+  let best = null;
+  for (const [f, lim, who] of lims) {
+    if (!(lim > 0)) continue;
+    const i = s.curve.findIndex(c => c[f] > lim);
+    if (i < 0) continue;
+    const a = s.curve[i - 1], b = s.curve[i];
+    const d = a ? a.throttle + (lim - a[f]) / (b[f] - a[f]) * (b.throttle - a.throttle) : b.throttle;
+    if (!best || d < best.d) best = { d, who };
+  }
+  return best && { pct: Math.floor(+(best.d * 100).toFixed(1)), who: best.who };
+}
+
 function warnings(s, v, w) {
   const m = v.motor;
   if (!s.hover.feasible) w.push(['bad', 'Kann nicht schweben: der Antrieb schafft das Abfluggewicht nicht.']);
@@ -125,6 +140,8 @@ function warnings(s, v, w) {
   if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
   if (v.esc.contCurrent_A && s.max.I > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.I)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
   if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', `Akkulast ${fmt(s.battery.loadC)} C > Dauer-C-Rate ${v.batt.c_cont} C.`]);
+  const tl = throttleLimit(s, v);
+  if (tl) w.push(['warn', `Gasbegrenzung empfohlen: max. ${tl.pct} % (Grenze: ${tl.who}). Betaflight/INAV: throttle_limit_type = SCALE, throttle_limit_percent = ${tl.pct}.`]);
   if (s.max.temp > 80) w.push(['warn', `Motortemperatur bei Dauer-Vollgas ca. ${fmt(s.max.temp, 0)} °C: nur kurz möglich.`]);
   const wb = v.frame.wheelbase_mm, D = v.prop.diameter_in;
   if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', `Propeller ${D}" ist größer als der Rahmen erlaubt (${v.frame.maxProp_in}").`]);

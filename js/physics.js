@@ -129,7 +129,7 @@ export function simulate(cfg, k = K) {
     const Im = rpm => (d * (voc - riPack * iAcc) - rpm / m.kv) / (R + d * d * (riPack * rot + rEsc));
     const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * voc * d);
     const Ibat = d * Im(rpm), pout = propPower(rpm, pc.stat);
-    curve.push({ throttle: d, rpm, thrust_g: propThrust(rpm, pc.stat) / G * 1000, Itotal: Ibat * rot + iAcc, pout });
+    curve.push({ throttle: d, rpm, thrust_g: propThrust(rpm, pc.stat) / G * 1000, Itotal: Ibat * rot + iAcc, Imotor: Im(rpm), pout });
   }
 
   // Hover: momentum theory with the prop's figure of merit.
