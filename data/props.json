@@ -303,7 +303,7 @@
     "blades": 3,
     "weight_g": 8,
     "material": "glass-fiber nylon",
-    "family": "fpv",
+    "family": "multirotor",
     "source": "https://www.readymaderc.com/products/details/86456-hqprop-lr10x5x3-2ccw-2cw-black-glass-fiber-reinforced-nylon"
   },
   {
@@ -422,7 +422,7 @@
     "blades": 3,
     "weight_g": 10.51,
     "material": "PC",
-    "family": "fpv",
+    "family": "multirotor",
     "source": "https://www.myfpvstore.com/drone-propellers/gemfan-8040-3-8-props-for-cinelifter-macro-quad/"
   },
   {
@@ -5993,7 +5993,7 @@
     "blades": 2,
     "weight_g": 10,
     "material": "PC",
-    "family": "fpv",
+    "family": "multirotor",
     "source": "https://rotorvillage.ca/hq-prop-8x5-light-grey-bi-blade-8-2cw-2ccw",
     "note": "Händlerangaben (Rotor Village, UPC 760625796626). Nabe 17,4 mm Durchmesser, 8,4 mm dick, Welle 5 mm. Gewicht ohne Angabe, ob pro Propeller; 10 g passt zu einem einzelnen 8-Zoll-PC-Propeller."
   }
