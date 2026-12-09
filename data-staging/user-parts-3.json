@@ -1,0 +1,48 @@
+{
+  "props": [
+    {
+      "id": "hqprop-8x5x2-light-grey-pc",
+      "brand": "HQProp",
+      "model": "8x5x2 Light Grey (DP8X5GR-PC)",
+      "diameter_in": 8,
+      "pitch_in": 5,
+      "blades": 2,
+      "weight_g": 10,
+      "material": "PC",
+      "family": "fpv",
+      "source": "https://rotorvillage.ca/hq-prop-8x5-light-grey-bi-blade-8-2cw-2ccw",
+      "note": "Händlerangaben (Rotor Village, UPC 760625796626). Nabe 17,4 mm Durchmesser, 8,4 mm dick, Welle 5 mm. Gewicht ohne Angabe, ob pro Propeller; 10 g passt zu einem einzelnen 8-Zoll-PC-Propeller."
+    }
+  ],
+  "batteries_pending_weight": [
+    {
+      "id": "racepow-ultra-powercore-10000mah-6s2p-21700",
+      "brand": "Racepow",
+      "model": "Ultra PowerCore 21700 10000mAh 6S2P 10C",
+      "chemistry": "Li-Ion",
+      "cells_s": 6,
+      "cells_p": 2,
+      "capacity_mAh": 10000,
+      "c_cont": 10,
+      "cellVoltage_nom": 3.7,
+      "source": "https://rotorama.com/product/liion-10000mah-6s2p-samsung-50s",
+      "note": "Werte laut Akku-Etikett (22,2 V, 222 Wh, 10C). Den Namen \"Ultra PowerCore\" führt kein gefundener Shop. Rotorama verkauft Racepow 10000mAh 6S2P in zwei Varianten: Samsung INR21700-50S (899 g, XT60, 43x77x130 mm, 50-90 A) und Reliance INR21700-RS50 (830 g, XT60, 43x77x130 mm, bis 140 A; https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p). Zellen am eigenen Akku prüfen und Gewicht wiegen."
+    }
+  ],
+  "escs": [
+    {
+      "id": "tbs-lucid-8s-60a-4in1",
+      "brand": "TBS",
+      "model": "Lucid 4in1 8S 60A ESC",
+      "type": "4in1",
+      "motorsPerUnit": 4,
+      "contCurrent_A": 60,
+      "burstCurrent_A": 85,
+      "cells": "3-8S",
+      "weight_g": 17.58,
+      "mounting": "Gorilla 39.5x16 / 30.5x30.5 (Adapter)",
+      "source": "https://www.readymaderc.com/products/details/86468-tbs-lucid-4in1-8s-60a-esc",
+      "note": "60 A je Kanal für 60 s, Spitze 85 A für 10 s. 22 g mit Montagewinkeln, 50 x 42 mm, AM32-Firmware, kein BEC."
+    }
+  ]
+}

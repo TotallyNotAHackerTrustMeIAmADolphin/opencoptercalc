@@ -5983,5 +5983,18 @@
     "family": "multirotor",
     "note": "Page lists 38x12.7 cm and 24 g without saying per prop or pair (Digitec lists 10 g) â€” unsure",
     "source": "https://core-electronics.com.au/dji-inspire-2-quick-release-propellers.html"
+  },
+  {
+    "id": "hqprop-8x5x2-light-grey-pc",
+    "brand": "HQProp",
+    "model": "8x5x2 Light Grey (DP8X5GR-PC)",
+    "diameter_in": 8,
+    "pitch_in": 5,
+    "blades": 2,
+    "weight_g": 10,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://rotorvillage.ca/hq-prop-8x5-light-grey-bi-blade-8-2cw-2ccw",
+    "note": "Händlerangaben (Rotor Village, UPC 760625796626). Nabe 17,4 mm Durchmesser, 8,4 mm dick, Welle 5 mm. Gewicht ohne Angabe, ob pro Propeller; 10 g passt zu einem einzelnen 8-Zoll-PC-Propeller."
   }
 ]
