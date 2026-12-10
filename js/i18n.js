@@ -70,6 +70,13 @@ const EN = {
   'Flugzeit über Zuladung': 'Flight time over payload', 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)': 'additional payload [g] (up to 80 % hover throttle)', 'Schon ohne Zuladung über 80 % Schwebegas': 'Above 80 % hover throttle even without payload',
   'Schwebeflugzeit [min]': 'Hover flight time [min]', 'Reiseflug: Strom & Flugzeit über Geschwindigkeit': 'Cruise: current & flight time over speed',
   'Geschwindigkeit [km/h]': 'Speed [km/h]', 'Flugzeit [min]': 'Flight time [min]',
+  'Reichweite: Flugzeit & Strecke über Geschwindigkeit': 'Range: flight time & distance over speed', 'Reichweite [km]': 'Range [km]', 'Kein Vorwärtsflug möglich': 'No forward flight possible',
+  'beste Reichweite': 'best range', 'längste Flugzeit': 'longest flight time',
+  'Geradeausflug in gleicher Höhe bei Windstille; grün hinterlegt: Geschwindigkeiten mit mindestens 95 % der besten Reichweite.': 'Level straight flight in still air; green band: speeds with at least 95 % of the best range.',
+  'Motor bei Volllast über Strom': 'Motor at full load over current', 'el. Leistung [W]': 'el. power [W]', 'Wellenleistung [W]': 'shaft power [W]', 'Verlustleistung [W]': 'power loss [W]',
+  'Wirkungsgrad [%]': 'efficiency [%]', 'Gehäusetemp. [°C]': 'case temp. [°C]', 'kritische Temp. 80 °C': 'critical temp. 80 °C', 'Motorstrom [A]': 'Motor current [A]',
+  'Volllast': 'full load', 'bester Wirkungsgrad': 'best efficiency', 'max. Strom': 'max. current',
+  'Spannung am Motor wie bei Vollgas, Strom durchgestimmt (wie mit größerem oder kleinerem Prop). Temperatur im Dauerbetrieb.': 'Motor voltage as at full throttle, current swept (as with a larger or smaller prop). Temperature in continuous operation.',
   // actions
   'Link zu dieser Konfiguration kopieren': 'Copy link to this configuration', 'Link kopiert ✓': 'Link copied ✓', 'PDF exportieren': 'Export PDF',
   'Öffnet den Druckdialog, dort „Als PDF speichern“ wählen': 'Opens the print dialog; choose "Save as PDF" there',

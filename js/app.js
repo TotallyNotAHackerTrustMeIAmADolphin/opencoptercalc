@@ -315,9 +315,11 @@ function renderDetails(s) {
 
 // ---------- charts (SVG: sharp at any zoom and in print) ----------
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-function chart(el, series, xLabel, emptyNote) {
+// series: { label, color, pts: [[x, y]], axis (0 left, 1 right; default: first series left, others right), y0, dash }
+// opt: { marks: [{ x, label, color }] vertical lines, band: [x0, x1] shaded range }
+function chart(el, series, xLabel, emptyNote, opt = {}) {
   // viewBox in on-screen pixels so text keeps its size; the SVG stays sharp when zoomed or printed.
-  const W = el.clientWidth || 640, H = Math.round(Math.min(320, Math.max(220, W * 0.45))), L = 52, R = 52, T = 30, B = 40;
+  const W = el.clientWidth || 640, H = Math.round(Math.min(340, Math.max(230, W * 0.47))), L = 52, R = 52, T = 22, B = 40;
   let o = '';
   const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
     o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
@@ -326,34 +328,60 @@ function chart(el, series, xLabel, emptyNote) {
   if (series.length) {
     const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
     const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
+    if (opt.band) o += `<rect x="${X(opt.band[0])}" y="${T}" width="${Math.max(1, X(opt.band[1]) - X(opt.band[0]))}" height="${H - T - B}" fill="#16a34a" fill-opacity=".1"/>`;
     for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; o += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eef1f5"/>`; }
     for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; txt(X(x), H - B + 14, fmt(x, x1 - x0 < 10 ? 1 : 0), 'middle'); }
     txt((L + W - R) / 2, H - 10, xLabel, 'middle');
-    series.forEach((s, si) => {
-      const ys = s.pts.map(p => p[1]).filter(Number.isFinite), lo = s.y0 ?? 0, raw = (Math.max(...ys) - lo) * 1.02 / 4 || 0.25;
+    const axisOf = (s, i) => s.axis ?? Math.min(i, 1);
+    [0, 1].forEach(ax => {
+      const group = series.filter((s, i) => axisOf(s, i) === ax);
+      if (!group.length) return;
+      const ys = group.flatMap(s => s.pts.map(p => p[1])).filter(Number.isFinite), lo = Math.min(...group.map(s => s.y0 ?? 0));
+      const raw = (Math.max(...ys) - lo) * 1.02 / 4 || 0.25;
       const e = 10 ** Math.floor(Math.log10(raw)), y1 = 4 * [1, 2, 2.5, 5, 10].map(m => m * e).find(st => st >= raw); // round axis steps (span above lo)
       const Y = y => H - B - (y - lo) / y1 * (H - T - B);
-      let d = '', pen = false;
-      for (const [x, y] of s.pts) { if (Number.isFinite(y)) { d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; } else pen = false; }
-      o += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
-      for (let i = 0; i <= 4; i++) txt(si === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4), fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), si === 0 ? 'end' : 'start', s.color);
-      // legend: colored dot + label, top-left / top-right
-      const dx = si === 0 ? L + 4 : W - R - 4;
-      o += `<circle cx="${dx}" cy="${T - 14}" r="4" fill="${s.color}"/>`;
-      txt(si === 0 ? dx + 10 : dx - 10, T - 14, s.label, si === 0 ? 'start' : 'end', s.color, ' font-weight="600" font-size="12"');
+      for (const s of group) {
+        let d = '', pen = false;
+        for (const [x, y] of s.pts) { if (Number.isFinite(y)) { d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); pen = true; } else pen = false; }
+        o += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`;
+      }
+      const tickColor = group.length === 1 ? group[0].color : '#6b7686';
+      for (let i = 0; i <= 4; i++) txt(ax === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4), fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), ax === 0 ? 'end' : 'start', tickColor);
+    });
+    (opt.marks || []).filter(m => m.x >= x0 && m.x <= x1).forEach((m, i) => {
+      const x = X(m.x), right = x > (L + W - R) / 2;
+      o += `<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="${m.color}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+      txt(right ? x - 5 : x + 5, T + 8 + i * 15, m.label, right ? 'end' : 'start', m.color, ' font-weight="600" font-size="11"'); // one row per mark: close marks would overlap
     });
   }
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(series.map(s => s.label).join(', '))}" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">${o}</svg>`;
+  const legend = series.map(s => `<span><i style="background:${s.color}${s.dash ? ';opacity:.6' : ''}"></i>${esc(s.label)}</span>`).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(series.map(s => s.label).join(', '))}" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5">${o}</svg>` +
+    (legend ? `<div class="legend">${legend}</div>` : '');
 }
 function drawCharts(s) {
-  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cv = $('#chart-volt');
-  if (!s) { chart(ct, []); chart(cp, []); chart(cc, []); chart(cv, []); return; }
+  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cv = $('#chart-volt'), cm = $('#chart-motor');
+  if (!s) { [ct, cp, cc, cv, cm].forEach(c => chart(c, [])); return; }
   const tr = s.battery.hoverDischarge.trace;
   chart(cv, [{ label: 'Zellspannung unter Last [V]', color: '#2e7d32', y0: 3, pts: tr.map(p => [p.min, p.cellV]) },
              { label: 'Strom gesamt [A]', color: '#2563eb', pts: tr.map(p => [p.min, p.I]) }], 'Flugzeit im Schwebeflug [min]');
-  const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000;
-  chart(cc, [{ label: 'Strom gesamt [A]', color: '#2563eb', pts: pc.map(p => [p.V * 3.6, p.I]) },
-             { label: 'Flugzeit [min]', color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) }], 'Geschwindigkeit [km/h]');
+  // Range: flight time and distance over cruise speed; the band marks speeds within 5 % of the best range.
+  const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000, f = s.flight;
+  const km = pc.map(p => p.V * 3.6 * usable / p.I), best = Math.max(...km), inBand = pc.filter((p, i) => km[i] >= best * 0.95).map(p => p.V * 3.6);
+  chart(cc, [{ label: 'Flugzeit [min]', color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) },
+             { label: 'Reichweite [km]', color: '#d97706', pts: pc.map((p, i) => [p.V * 3.6, km[i]]) }], 'Geschwindigkeit [km/h]', 'Kein Vorwärtsflug möglich',
+        { band: inBand.length ? [Math.min(...inBand), Math.max(...inBand)] : null,
+          marks: [{ x: f.rangeSpeedKmh, label: 'beste Reichweite', color: '#d97706' }, { x: f.enduranceKmh, label: 'längste Flugzeit', color: '#16a34a' },
+                  { x: f.vmaxKmh, label: 'max. Geschwindigkeit', color: '#64748b' }] });
+  // Motor at full-throttle voltage over current, like a motor test bench sweep.
+  const mc = s.motorCurve, mm = s.input.motor, peak = mc.reduce((a, b) => (b.eff > a.eff ? b : a));
+  chart(cm, [{ label: 'el. Leistung [W]', color: '#2563eb', axis: 0, pts: mc.map(p => [p.I, p.pin]) },
+             { label: 'Wellenleistung [W]', color: '#0891b2', axis: 0, pts: mc.map(p => [p.I, p.pout]) },
+             { label: 'Verlustleistung [W]', color: '#ea580c', axis: 0, pts: mc.map(p => [p.I, p.loss]) },
+             { label: 'Wirkungsgrad [%]', color: '#16a34a', axis: 1, pts: mc.map(p => [p.I, p.eff * 100]) },
+             { label: 'Gehäusetemp. [°C]', color: '#9333ea', axis: 1, pts: mc.map(p => [p.I, p.temp]) },
+             { label: 'kritische Temp. 80 °C', color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], 'Motorstrom [A]', '',
+        { marks: [{ x: s.max.Imotor, label: 'Volllast', color: '#2563eb' }, { x: peak.I, label: 'bester Wirkungsgrad', color: '#16a34a' },
+                  { x: mm.maxCurrent_A, label: 'max. Strom', color: '#dc2626' }] });
   const tc = s.curve;
   chart(ct, [{ label: 'Schub gesamt [g]', color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
              { label: 'Strom gesamt [A]', color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]');

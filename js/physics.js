@@ -166,6 +166,16 @@ export function simulate(cfg, k = K) {
   opt.pout = (opt.I - io(opt.rpm)) * (opt.rpm / m.kv);
   opt.eff = opt.pout / opt.pin;
 
+  // Motor at the full-throttle motor voltage, swept over current (the stall line of a DC motor): what the motor
+  // would do with a heavier or lighter prop at full throttle.
+  const vmFull = max.rpm / m.kv + max.Imotor * R, iTop = Math.max(m.maxCurrent_A || 0, max.Imotor) * 1.25;
+  const motorCurve = [];
+  const i0 = io(m.kv * vmFull); // starts at no load: below it the motor does not turn freely
+  for (let i = 0; i <= 50; i++) {
+    const I = i0 + (iTop - i0) * i / 50, rpm = Math.max(0, m.kv * (vmFull - I * R)), pin = vmFull * I, pout = Math.max(0, (I - io(rpm)) * rpm / m.kv);
+    motorCurve.push({ I, rpm, pin, pout, loss: pin - pout, eff: pin ? pout / pin : 0, temp: temp(pin - pout) });
+  }
+
   const totMaxI = max.I * rot + iAcc;
   const totHoverI = hover.I * rot + iAcc;
   const maxThrustTotal_g = max.thrust_g * rot;
@@ -239,7 +249,7 @@ export function simulate(cfg, k = K) {
       rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? usableAh / best.range.I * 60 : 0,
       rangeKm: best ? best.range.V * 3.6 * usableAh / best.range.I : 0,
     },
-    max, hover, opt, curve,
+    max, hover, opt, curve, motorCurve,
     total: {
       hoverI: totHoverI, hoverPin: hover.pin * rot, hoverPout: hover.pout * rot,
       maxI: totMaxI, maxPin: max.pin * rot, maxPout: max.pout * rot,
