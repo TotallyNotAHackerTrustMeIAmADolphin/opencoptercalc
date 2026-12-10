@@ -4,11 +4,17 @@ import { locale } from './i18n.js';
 import { simulate } from './physics.js';
 import { DEFAULTS, estimateCellRi, estimateEscRi, estimateMotorRm, estimateMotorIo, propDefaults } from './model-notes.js';
 
+// Capacity and C rating in the name when the model name lacks them (single cells, many Li-ion packs).
+function battName(p) {
+  const c = p.c_cont ?? (p.maxCurrent_A && p.capacity_mAh ? p.maxCurrent_A / (p.capacity_mAh / 1000) : null);
+  return [`${p.brand} ${p.model}`, !/\d\s*m?Ah\b/i.test(p.model) && p.capacity_mAh && `${p.capacity_mAh} mAh`,
+    !/\dC\b/i.test(p.model) && c && `${+c.toFixed(c < 10 ? 1 : 0)}C`].filter(Boolean).join(' · ');
+}
 export const KINDS = {
   frames: { label: 'Rahmen', name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
   motors: { label: 'Motoren', name: p => `${p.brand} ${p.model} ${p.kv}Kv`, range: ['kv', 'Kv'], cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
   props: { label: 'Propeller', name: p => `${p.brand} ${p.model}`, range: ['diameter_in', 'Zoll'], cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
-  batteries: { label: 'Akkus', name: p => `${p.brand} ${p.model}`, range: ['capacity_mAh', 'mAh'], cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
+  batteries: { label: 'Akkus', name: battName, range: ['capacity_mAh', 'mAh'], cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
   escs: { label: 'Regler', name: p => `${p.brand} ${p.model}`, cols: ['type', 'motorsPerUnit', 'contCurrent_A', 'burstCurrent_A', 'cells', 'weight_g'] },
   electronics: { label: 'Elektronik', name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
 };
