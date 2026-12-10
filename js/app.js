@@ -436,6 +436,13 @@ function initActions() {
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: `opencoptercalc-${new Date().toISOString().slice(0, 10)}.json` });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  $('#btn-import').onclick = () => $('#import-file').click();
+  $('#import-file').onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    // accepts the export above ({config}) or a bare snapshot
+    try { const d = JSON.parse(await f.text()), s = d.config || d; if (!Array.isArray(s?.g)) throw 0; restore(s); }
+    catch { alert(tr('Datei ist kein gültiger OpenCopterCalc-Export.')); }
+  };
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && drawCharts(last.sim), 120); });
   applyFieldHelp();
   for (const id of ['g-title', 'g-rotors', 'g-design', 'g-coax', 'g-gear', 'env-elev', 'env-temp', 'env-qnh', 'misc-pct', 'misc-fixed', 'meas-g']) $('#' + id).addEventListener('input', recompute);

@@ -73,7 +73,7 @@ const EN = {
   // actions
   'Link zu dieser Konfiguration kopieren': 'Copy link to this configuration', 'Link kopiert ✓': 'Link copied ✓', 'PDF exportieren': 'Export PDF',
   'Öffnet den Druckdialog, dort „Als PDF speichern“ wählen': 'Opens the print dialog; choose "Save as PDF" there',
-  'Konfiguration lokal speichern': 'Save configuration locally', 'gespeicherte Konfigurationen…': 'saved configurations…',
+  'Konfiguration lokal speichern': 'Save configuration locally', 'Datei ist kein gültiger OpenCopterCalc-Export.': 'File is not a valid OpenCopterCalc export.', 'gespeicherte Konfigurationen…': 'saved configurations…',
   'Name der Konfiguration?': 'Name of the configuration?', 'Konfiguration im Rechner öffnen': 'Open configuration in the calculator',
   'OpenCopterCalc – Multikopter-Konfigurator & Simulator': 'OpenCopterCalc – Multicopter configurator & simulator',
   // library
