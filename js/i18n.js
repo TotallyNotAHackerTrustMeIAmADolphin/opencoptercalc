@@ -73,6 +73,7 @@ const EN = {
   'Motor bei Volllast über Strom': 'Motor at full load over current', 'el. Leistung [W]': 'el. power [W]', 'Wellenleistung [W]': 'shaft power [W]', 'Verlustleistung [W]': 'power loss [W]',
   'Wirkungsgrad [%]': 'efficiency [%]', 'Gehäusetemp. [°C]': 'case temp. [°C]', 'kritische Temp. 80 °C': 'critical temp. 80 °C', 'Motorstrom [A]': 'Motor current [A]',
   'Schweben': 'hover', 'Schwebegas [%]': 'Hover throttle [%]', 'Dauerlimit Motor': 'continuous limit motor', 'Dauerlimit Regler': 'continuous limit ESC', 'Dauerlimit Akku': 'continuous limit battery',
+  'Leistung [W]': 'Power [W]', 'Wirkungsgrad [%] · Temp. [°C]': 'Efficiency [%] · temp. [°C]',
   'Volllast': 'full load', 'bester Wirkungsgrad': 'best efficiency', 'max. Strom': 'max. current',
   'Spannung am Motor wie bei Vollgas, Strom durchgestimmt (wie mit größerem oder kleinerem Prop). Temperatur im Dauerbetrieb.': 'Motor voltage as at full throttle, current swept (as with a larger or smaller prop). Temperature in continuous operation.',
   // actions

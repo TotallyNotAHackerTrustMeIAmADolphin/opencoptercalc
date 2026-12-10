@@ -316,10 +316,10 @@ function renderDetails(s) {
 // ---------- charts (SVG: sharp at any zoom and in print) ----------
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // series: { label, color, pts: [[x, y]], axis (0 left, 1 right; default: first series left, others right), y0, dash }
-// opt: { marks: [{ x, label, color }] vertical lines, band: [x0, x1] shaded range }
+// opt: { marks: [{ x, label, color }] vertical lines, band: [x0, x1] shaded range, yLabels: [left, right] axis titles (default: the axis' only series) }
 function chart(el, series, xLabel, emptyNote, opt = {}) {
   // viewBox in on-screen pixels so text keeps its size; the SVG stays sharp when zoomed or printed.
-  const W = el.clientWidth || 640, H = Math.round(Math.min(340, Math.max(230, W * 0.47))), L = 52, R = 52, T = 22, B = 40;
+  const W = el.clientWidth || 640, H = Math.round(Math.min(340, Math.max(230, W * 0.47))), L = 70, R = 70, T = 22, B = 40;
   let o = '';
   const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
     o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
@@ -346,6 +346,8 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
         o += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`;
       }
       const tickColor = group.length === 1 ? group[0].color : '#6b7686';
+      const title = opt.yLabels?.[ax] ?? (group.length === 1 ? group[0].label : ''), tx = ax === 0 ? 12 : W - 12, ty = (T + H - B) / 2;
+      if (title) txt(tx, ty, title, 'middle', tickColor, ` font-weight="600" transform="rotate(${ax === 0 ? -90 : 90} ${tx} ${ty})"`);
       for (let i = 0; i <= 4; i++) txt(ax === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4), fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), ax === 0 ? 'end' : 'start', tickColor);
     });
     (opt.marks || []).filter(m => m.x >= x0 && m.x <= x1).forEach((m, i) => {
@@ -377,7 +379,7 @@ function drawCharts(s) {
              { label: 'Wirkungsgrad [%]', color: '#16a34a', axis: 1, pts: mc.map(p => [p.I, p.eff * 100]) },
              { label: 'Gehäusetemp. [°C]', color: '#9333ea', axis: 1, pts: mc.map(p => [p.I, p.temp]) },
              { label: 'kritische Temp. 80 °C', color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], 'Motorstrom [A]', '',
-        { marks: [{ x: s.max.Imotor, label: 'Volllast', color: '#2563eb' }, { x: peak.I, label: 'bester Wirkungsgrad', color: '#16a34a' },
+        { yLabels: ['Leistung [W]', 'Wirkungsgrad [%] · Temp. [°C]'], marks: [{ x: s.max.Imotor, label: 'Volllast', color: '#2563eb' }, { x: peak.I, label: 'bester Wirkungsgrad', color: '#16a34a' },
                   { x: mm.maxCurrent_A, label: 'max. Strom', color: '#dc2626' }] });
   const tc = s.curve, lim = throttleLimit(s, last.v);
   chart(ct, [{ label: 'Schub gesamt [g]', color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
