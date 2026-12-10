@@ -47,6 +47,7 @@ const aboutHtmlDe = `
 Gütegrad FM = ${K.fm0}·TConst^1,5 / PConst. Schub T = C<sub>t</sub>·ρ·n²·D⁴.</p>
 <h3>3. Schwebeflug</h3>
 <p>Schub je Rotor = Abfluggewicht / Rotoren. Wellenleistung nach Strahltheorie P = T^1,5 / √(2ρA) / FM.
+Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert. Referenzrechner rechnet im Schwebeflug mit 25 % mehr Schub je Drehzahl.
 Der Regler arbeitet mit PWM: Motorstrom I<sub>m</sub> = Drehmoment/K<sub>t</sub> + I<sub>0</sub>, Motorspannung U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
 effektiver Tastgrad d<sub>eff</sub> = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = d<sub>eff</sub>·I<sub>m</sub>.
 Gas d folgt aus d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), angepasst an Hersteller-Prüfstände, die bei Vollgas rund 17 % weniger Drehzahl messen als Gas·U·Kv.</p>
@@ -96,6 +97,7 @@ const aboutHtmlEn = `
 Figure of merit FM = ${K.fm0}·TConst^1.5 / PConst. Thrust T = C<sub>t</sub>·ρ·n²·D⁴.</p>
 <h3>3. Hover</h3>
 <p>Thrust per rotor = takeoff weight / rotors. Shaft power from momentum theory P = T^1.5 / √(2ρA) / FM.
+The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle. Referenzrechner uses 25 % more thrust per rpm in hover.
 The ESC works with PWM: motor current I<sub>m</sub> = torque/K<sub>t</sub> + I<sub>0</sub>, motor voltage U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
 effective duty d<sub>eff</sub> = U<sub>m</sub>/U<sub>battery</sub>, battery current = d<sub>eff</sub>·I<sub>m</sub>.
 Throttle d follows from d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), fitted to manufacturer test stands, which measure about 17 % less rpm at full throttle than throttle·U·Kv.</p>

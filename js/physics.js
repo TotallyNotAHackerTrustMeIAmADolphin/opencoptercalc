@@ -11,6 +11,8 @@ export const K = {
   bladeExpCt: 0.53,   // Ct grows with (blades/2)^bladeExpCt
   staticCt: 0.80,     // Ct at full-throttle operating points relative to hover Ct
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
+  hoverCt: 1,         // hover Ct / full-throttle Ct: test stands measure one Ct at part and full throttle (tests/thrust-tests.json,
+                      // median 0.98 over 30 pairs); Referenzrechner uses 1/staticCt, i.e. 25 % more thrust per rpm in hover
   rmFactor: 1.086,    // effective winding resistance / datasheet Rm (wires, contacts, warm copper)
   dutyLoss: 0.17,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: fitted to 124 manufacturer
   dutyExp: 1.4,      // test-stand rows (tests/thrust-tests.json, rpm at full throttle ~17 % below d*V*Kv); Referenzrechner has no such term
@@ -46,7 +48,7 @@ export function propCoefficients(prop, k = K) {
   const ct = k.ct0 * prop.tConst * Math.pow(pd, 2 / 3) * Math.pow(prop.blades / 2, k.bladeExpCt);
   const fm = k.fm0 * Math.pow(prop.tConst, 1.5) / prop.pConst;
   const cp = Math.pow(ct, 1.5) / (fm * Math.sqrt(Math.PI / 2));
-  return { pd, fm, hover: { ct, cp }, stat: { ct: ct * k.staticCt, cp: cp * k.staticCp } };
+  return { pd, fm, hover: { ct: ct * k.staticCt * k.hoverCt, cp }, stat: { ct: ct * k.staticCt, cp: cp * k.staticCp } };
 }
 
 // Bisection on a monotone function; returns x with f(x) ~ 0 inside [lo, hi].
