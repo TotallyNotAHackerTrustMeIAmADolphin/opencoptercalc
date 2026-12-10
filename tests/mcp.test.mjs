@@ -42,4 +42,17 @@ test('MCP: Koax-Hexa prüft den Propabstand je Arm, nicht je Motor', async () =>
   assert.equal(await touch(false), true); // 12 arms: 958 mm spacing
 });
 
+test('MCP: gewogenes Gewicht, Akku über Wh/kg und App-Link', async () => {
+  const r = (await call('simulate_build', { title: 'Test', rotors: 12, coax: true, measured_weight_g: 300000, extras: [{ name: 'Nutzlast', weight_g: 200000 }],
+    frame: { overrides: { wheelbase_mm: 3700 } }, motor: { id: 'hobbywing-h15md-45kv' }, prop: { id: 'hobbywing-msc-64x23' }, esc: { id: 'hobbywing-h15md-18s-esc' },
+    battery: { overrides: { cells_s: 18, capacity_mAh: 200000, wh_per_kg: 400 } } })).data;
+  assert.equal(r.auw_g, 300000);
+  assert.ok(Math.abs(r.battery.energy_density_Wh_kg - 400) < 1, r.battery.energy_density_Wh_kg);
+  const q = new URLSearchParams(r.app_link.split('#')[1]);
+  assert.equal(q.get('gewogen_g'), '300000');
+  assert.equal(q.get('anordnung'), 'coax');
+  assert.equal(q.get('motor'), 'hobbywing-h15md-45kv');
+  assert.ok(q.get('akku.weight_g') && !q.has('akku.wh_per_kg'));
+});
+
 test.after(() => client.close());

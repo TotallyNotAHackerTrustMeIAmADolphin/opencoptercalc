@@ -6,7 +6,10 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 
 ## Funktionen
 
-- Konfigurator für Rahmen, Motor, Propeller, Akku, Regler und Elektronik, mit Suche in der Bibliothek. Jeder Wert ist überschreibbar.
+- Konfigurator für Rahmen, Motor, Propeller, Akku, Regler und Elektronik, mit Suche in der Bibliothek. Jeder Wert ist überschreibbar, geänderte Werte sind gelb markiert.
+- Flach oder koaxial (zwei Motoren je Arm), beliebige Rotorzahl, Getriebe, Bauform, Flugplatzhöhe und Temperatur.
+- Akku über die Energiedichte: Das Feld „Energiedichte [Wh/kg]“ zeigt Kapazität × Spannung / Gewicht. Ein eingetragener Wert setzt das Packgewicht, praktisch für Akkus, die es so noch nicht gibt.
+- Gewogenes Abfluggewicht: Was die Waage mehr zeigt als die bekannten Teile, wird eine eigene Zeile „Rest der Messung“. Ankreuzen, was beim Wiegen dran war.
 - Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben, Entladesimulation), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung, Reiseflug-Leistungskurve mit bester Ausdauer- und Reichweiten-Geschwindigkeit.
 - Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
 - Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
@@ -22,23 +25,78 @@ Läuft komplett statisch, ohne Build-Schritt und ohne Server. Lokal starten mit 
 
 ## MCP-Server (für Claude & andere KI-Assistenten)
 
-Dieselbe Teile-Bibliothek und dasselbe Rechenmodell gibt es als [MCP](https://modelcontextprotocol.io)-Server. Damit kann ein Assistent Teile suchen und Antriebe durchrechnen („Finde mir einen 7"-Long-Range-Antrieb mit > 20 min Flugzeit“).
+Dieselbe Teile-Bibliothek und dasselbe Rechenmodell gibt es als [MCP](https://modelcontextprotocol.io)-Server. Damit sucht ein Assistent Teile, rechnet Antriebe durch und gibt dir einen Link, der die Konfiguration in der Web-App öffnet. Gleiche Eingaben liefern in Server und App dieselben Zahlen.
 
-| Tool | Zweck |
-|---|---|
-| `search_parts` | Bibliothek durchsuchen: Text plus numerische Min-/Max-Filter (z. B. `kv`, `cells_s`, `weight_g`) |
-| `get_part` | Datenblattwerte und Quelle eines Teils, dazu die Werte, die das Modell schätzt |
-| `simulate_build` | ganze Konfiguration rechnen: Gewicht je Posten, Flugzeiten, Schub/Gewicht, Ströme, Temperaturen, Warnungen |
+### Einrichten
 
-Einrichtung, z. B. in Claude Code:
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 20 und git.
 
 ```
 git clone https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc
-cd opencoptercalc && npm install
+cd opencoptercalc
+npm install
+```
+
+**Claude Code:**
+
+```
 claude mcp add opencoptercalc -- node /pfad/zu/opencoptercalc/mcp/stdio.mjs
 ```
 
-Für Claude Desktop und andere Clients in der MCP-Konfiguration eintragen: `"opencoptercalc": { "command": "node", "args": ["/pfad/zu/opencoptercalc/mcp/stdio.mjs"] }`. Eigene Teile (Export aus der Web-App) lädt der Server über die Umgebungsvariable `OCC_CUSTOM_PARTS=/pfad/teile.json`.
+**Claude Desktop und andere Clients:** in die MCP-Konfiguration eintragen (bei Claude Desktop: Einstellungen → Entwickler → Konfiguration bearbeiten), danach den Client neu starten:
+
+```json
+{
+  "mcpServers": {
+    "opencoptercalc": { "command": "node", "args": ["/pfad/zu/opencoptercalc/mcp/stdio.mjs"] }
+  }
+}
+```
+
+Unter Windows den Pfad mit `/` oder doppeltem `\\` schreiben, z. B. `C:/Users/du/opencoptercalc/mcp/stdio.mjs`.
+
+**Eigene Teile:** Die Datei aus „Eigene Teile exportieren“ in der Web-App lädt der Server über die Umgebungsvariable `OCC_CUSTOM_PARTS=/pfad/teile.json` (bei Claude Desktop als `"env": { "OCC_CUSTOM_PARTS": "…" }` neben `args`).
+
+Nach `git pull` hat der Server die neuen Teile beim nächsten Start.
+
+### Benutzen
+
+Einfach in normaler Sprache fragen. Der Assistent wählt die Tools selbst, zum Beispiel:
+
+- „Finde mir einen 7"-Long-Range-Antrieb mit über 20 min Flugzeit und gib mir den Link.“
+- „Rechne meinen Quad mit T-Motor F60 Pro V, 5x4.3x3 und 6S 1300 mAh durch. Gewogen wiegt er 680 g.“
+- „Koax-Hexa für 200 kg Nutzlast, Akku mit 400 Wh/kg. Wie lange fliegt er?“
+- „Welche Motoren mit 900–1100 KV und unter 60 g gibt es?“
+
+| Tool | Zweck |
+|---|---|
+| `search_parts` | Bibliothek durchsuchen: Suchwörter (alle müssen vorkommen) plus Min-/Max-Filter je Feld, z. B. `{"kind":"motors","query":"t-motor","min":{"kv":1700},"max":{"weight_g":35}}` |
+| `get_part` | alle Datenblattwerte und die Quelle eines Teils, dazu die Werte, die das Modell schätzt |
+| `simulate_build` | ganze Konfiguration rechnen: Gewicht je Posten, Flugzeiten, Schub/Gewicht, Ströme, Temperaturen, Warnungen und `app_link` |
+
+Wichtige Felder von `simulate_build`:
+
+| Feld | Bedeutung |
+|---|---|
+| `frame`, `motor`, `prop`, `battery`, `esc` | je `{ "id": "…", "overrides": { … } }`. Die `id` kommt aus `search_parts`. `overrides` ersetzen Datenblattwerte oder ersetzen das Teil ganz, z. B. `{"cells_s":18,"capacity_mAh":200000}` |
+| `battery.overrides.wh_per_kg` | Packgewicht aus Kapazität × Spannung / Energiedichte berechnen |
+| `rotors` | Anzahl **Motoren** insgesamt. Ein Koax-Hexa hat 12. |
+| `coax` | zwei Motoren je Arm übereinander |
+| `extras` | Elektronik (`id` aus `search_parts` mit `kind: "electronics"`) oder freie Nutzlast `{ "name": "Nutzlast", "weight_g": 500 }` |
+| `measured_weight_g`, `measured_groups` | gewogenes Abfluggewicht und was beim Wiegen dran war (Standard: alles) |
+| `misc_pct` / `misc_fixed_g` | Kabel, Stecker, Schrauben: % der Teile (Standard 5) oder fester Wert |
+| `env` | Höhe, Temperatur, Luftdruck. Standard wie in der App: 500 m, 25 °C, 1013 hPa |
+| `title` | Titel für den Link |
+
+In der Antwort stehen `summary` (Flugzeiten, Schub/Gewicht, Schwebegas, Ströme …), `weight` (jedes Gramm mit Posten), `motor` (Schweben, Vollgas, bester Wirkungsgrad), `battery` (Energie, Wh/kg, Spannung unter Last), `warnings` und `estimated_fields`. `estimated_fields` sind die Werte, die nicht im Datenblatt stehen und geschätzt wurden. Vor allem Vollgaswerte sind dann unsicher. `app_link` öffnet dieselbe Konfiguration in der Web-App. Teile, die erst lokal eingetragen und noch nicht auf `main` veröffentlicht sind, kennt die Web-App noch nicht.
+
+Direkt aus JavaScript geht es auch ohne MCP-Client:
+
+```js
+import { searchParts, simulateBuild } from './mcp/server.mjs';
+const r = simulateBuild({ rotors: 4, motor: { id: '…' }, prop: { id: '…' }, battery: { id: '…' }, esc: { id: '…' } });
+console.log(r.summary, r.app_link);
+```
 
 ## Genauigkeit gegenüber Referenzrechner
 
