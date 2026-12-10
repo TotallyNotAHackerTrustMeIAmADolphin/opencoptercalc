@@ -198,7 +198,7 @@ function warnings(s, v, w) {
   const wb = v.frame.wheelbase_mm, D = v.prop.diameter_in;
   if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', `Propeller ${D}" ist größer als der Rahmen erlaubt (${v.frame.maxProp_in}").`]);
   else if (wb && D) {
-    const arm = wb / 2 * Math.sin(Math.PI / v.rotors) * 2; // spacing between neighbouring motors
+    const arm = wb / 2 * Math.sin(Math.PI / (v.coax ? v.rotors / 2 : v.rotors)) * 2; // spacing between neighbouring arms (coax: two motors per arm)
     if (D * 25.4 > arm) w.push(['bad', `Props berühren sich: Ø ${fmt(D * 25.4, 0)} mm > Motorabstand ${fmt(arm, 0)} mm.`]);
   }
 }

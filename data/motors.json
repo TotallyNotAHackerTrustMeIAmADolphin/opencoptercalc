@@ -4080,5 +4080,55 @@
     "shaft_mm": 1,
     "note": "Messing-Gleitlager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
     "source": "https://betafpv.com/products/0702-brushless-motors-2026"
+  },
+  {
+    "id": "hobbywing-h15md-plus-31kv",
+    "brand": "Hobbywing",
+    "model": "H15MD Plus motor (Koax-Antrieb, je Motor)",
+    "kv": 31,
+    "weight_g": 4100,
+    "maxPower_W": 15200,
+    "stator": "155.6x35",
+    "poles": "36N42P",
+    "cells": "24-28S",
+    "note": "weight_g = motor with cables; ESC listed separately. Coaxial system: 195 kg max / 80 kg recommended takeoff weight per axis (= coax pair), 110 kg continuous rated thrust per axis; maxPower_W = rated output power (max continuous), page does not say per motor or per axis. Props MSC 73x21 / MFC 73x23.",
+    "source": "https://www.hobbywing.com/en/products/h15-plus"
+  },
+  {
+    "id": "hobbywing-h15md-45kv",
+    "brand": "Hobbywing",
+    "model": "H15MD motor 15623-45KV (Koax-Antrieb, je Motor)",
+    "kv": 45,
+    "weight_g": 2800,
+    "maxPower_W": 7000,
+    "stator": "155.6x23",
+    "poles": "36N44P",
+    "note": "weight_g = motor with cables. Coaxial system: 145 kg max / 60 kg recommended takeoff weight per axis; offered as 18S and 24S-28S variant, page does not say which KV goes with which. Props MSC 64x23 / MFC 63x24.",
+    "source": "https://www.hobbywing.com/en/products/h15md"
+  },
+  {
+    "id": "hobbywing-h15md-35kv",
+    "brand": "Hobbywing",
+    "model": "H15MD motor 15623-35KV (Koax-Antrieb, je Motor)",
+    "kv": 35,
+    "weight_g": 2800,
+    "maxPower_W": 7000,
+    "stator": "155.6x23",
+    "poles": "36N44P",
+    "note": "weight_g = motor with cables. Coaxial system: 145 kg max / 60 kg recommended takeoff weight per axis; offered as 18S and 24S-28S variant, page does not say which KV goes with which. Props MSC 64x23 / MFC 63x24.",
+    "source": "https://www.hobbywing.com/en/products/h15md"
+  },
+  {
+    "id": "hobbywing-xrotor-x15-18s-45kv",
+    "brand": "Hobbywing",
+    "model": "XRotor X15 power system (18S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "kv": 45,
+    "weight_g": 5908,
+    "maxCurrent_A": 300,
+    "maxPower_W": 4400,
+    "stator": "156x23",
+    "cells": "18S",
+    "note": "weight_g is whole power system incl. prop (MFP 63x24). Max thrust 72 kg/rotor at 69 V; recommended 32.5-37.5 kg/rotor. Load table 100 %: 197.1 A, 13608 W in, 2358 rpm. maxCurrent_A = max allowable current, maxPower_W = rated output (max continuous).",
+    "source": "https://www.hobbywing.com/en/products/xrotorx15"
   }
 ]

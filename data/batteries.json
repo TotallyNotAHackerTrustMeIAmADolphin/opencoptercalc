@@ -2193,5 +2193,44 @@
     "cellVoltage_nom": 3.8,
     "connector": "BT2.0",
     "source": "https://betafpv.com/products/lava-1s-260mah-80c-battery-5pcs"
+  },
+  {
+    "id": "herewin-18s-30000mah-25c-lihv",
+    "brand": "Herewin",
+    "model": "18S 30000mAh 25C LiHV Drone Battery",
+    "chemistry": "LiHV",
+    "cells_s": 18,
+    "cells_p": 1,
+    "capacity_mAh": 30000,
+    "weight_g": 10200,
+    "c_cont": 25,
+    "note": "values from category listing; 68.4 V",
+    "source": "https://www.herewinpower.com/product/18s-30000mah-25c-lihv-drone-battery/"
+  },
+  {
+    "id": "herewin-18s-30000mah-15c-lihv",
+    "brand": "Herewin",
+    "model": "18S 30000mAh 15C LiHV Drone Battery",
+    "chemistry": "LiHV",
+    "cells_s": 18,
+    "cells_p": 1,
+    "capacity_mAh": 30000,
+    "weight_g": 10200,
+    "c_cont": 15,
+    "note": "values from category listing; 68.4 V",
+    "source": "https://www.herewinpower.com/product/18s-30000mah-15c-lihv-drone-battery/"
+  },
+  {
+    "id": "herewin-14s-47000mah-20c-lihv",
+    "brand": "Herewin",
+    "model": "14S 47000mAh 20C LiHV Drone Battery",
+    "chemistry": "LiHV",
+    "cells_s": 14,
+    "cells_p": 1,
+    "capacity_mAh": 47000,
+    "weight_g": 12500,
+    "c_cont": 20,
+    "note": "values from category listing; 53.2 V, 2500.4 Wh",
+    "source": "https://www.herewinpower.com/product/14s-47000mah-20c-lihv-drone-battery/"
   }
 ]

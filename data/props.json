@@ -6214,5 +6214,61 @@
     "family": "fpv",
     "source": "https://betafpv.com/products/gemfan-1219s-3-blade-propellers-1-0mm-shaft",
     "note": "0,74 g je Satz (4 Stück). Steigung nicht auf der Seite, aus dem Typnamen 1219 (wie gemfan-1219-31mm)."
+  },
+  {
+    "id": "hobbywing-msc-73x21",
+    "brand": "Hobbywing",
+    "model": "MSC 73x21",
+    "diameter_in": 73,
+    "pitch_in": 21,
+    "blades": 2,
+    "weight_g": 1315,
+    "material": "carbon fiber",
+    "family": "multirotor",
+    "foldable": false,
+    "note": "H15MD Plus prop; page gives propeller radius 927.1 mm, blade count not stated (2-blade like other MSC props)",
+    "source": "https://www.hobbywing.com/en/products/h15-plus"
+  },
+  {
+    "id": "hobbywing-mfc-73x23-folding",
+    "brand": "Hobbywing",
+    "model": "MFC 73x23 folding",
+    "diameter_in": 73,
+    "pitch_in": 23,
+    "blades": 2,
+    "weight_g": 1839.8,
+    "material": "carbon fiber",
+    "family": "multirotor",
+    "foldable": true,
+    "note": "H15MD Plus prop; blade length 903.3 mm, blade count not stated (2-blade like other MFC props)",
+    "source": "https://www.hobbywing.com/en/products/h15-plus"
+  },
+  {
+    "id": "hobbywing-msc-64x23",
+    "brand": "Hobbywing",
+    "model": "MSC 64x23",
+    "diameter_in": 64,
+    "pitch_in": 23,
+    "blades": 2,
+    "weight_g": 1034,
+    "material": "carbon fiber",
+    "family": "multirotor",
+    "foldable": false,
+    "note": "H15MD prop; blade count not stated (2-blade like other MSC props)",
+    "source": "https://www.hobbywing.com/en/products/h15md"
+  },
+  {
+    "id": "hobbywing-mfc-63x24-folding",
+    "brand": "Hobbywing",
+    "model": "MFC 63x24 folding",
+    "diameter_in": 63,
+    "pitch_in": 24,
+    "blades": 2,
+    "weight_g": 956,
+    "material": "carbon fiber",
+    "family": "multirotor",
+    "foldable": true,
+    "note": "H15MD prop; blade count not stated (2-blade like other MFC props)",
+    "source": "https://www.hobbywing.com/en/products/h15md"
   }
 ]

@@ -772,5 +772,44 @@
     "mounting": "26x26",
     "note": "All-in-one-Board: Gewicht enthält FC, Empfänger und VTX. 4,1 g lötfrei (JST1.25), 3,76 g zum Löten.",
     "source": "https://betafpv.com/products/matrix-1s-5in1-ii-brushless-flight-controller"
+  },
+  {
+    "id": "hobbywing-h15md-24s-esc",
+    "brand": "Hobbywing",
+    "model": "H15MD / H15MD Plus ESC 24S",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 110,
+    "burstCurrent_A": 300,
+    "cells": "24-28S",
+    "weight_g": 616,
+    "note": "weight without cables; peak 300 A for 3 s",
+    "source": "https://www.hobbywing.com/en/products/h15-plus"
+  },
+  {
+    "id": "hobbywing-xrotor-pro-h300a-24s-foc-g2",
+    "brand": "Hobbywing",
+    "model": "XRotor Pro H300A 24S FOC G2",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 140,
+    "burstCurrent_A": 300,
+    "cells": "12-28S",
+    "weight_g": 800,
+    "note": "weight without cables; peak 300 A for 3 s; continuous current depends on motor and prop",
+    "source": "https://www.hobbywing.com/en/products/xrotorproh300a24sfocv2"
+  },
+  {
+    "id": "t-motor-thunder-300a-24s",
+    "brand": "T-Motor",
+    "model": "THUNDER 300A 24S",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 240,
+    "burstCurrent_A": 300,
+    "cells": "14-24S",
+    "weight_g": 870,
+    "note": "weight incl. cables; peak 300 A for 10 s; retailer values, not on T-Motor site",
+    "source": "https://www.ligpower.com/product/thunder-300A-24s-manned-aircraft-esc.html"
   }
 ]

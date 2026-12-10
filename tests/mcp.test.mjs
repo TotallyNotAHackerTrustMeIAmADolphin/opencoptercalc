@@ -35,4 +35,11 @@ test('MCP: unbekannte id gibt Fehler', async () => {
   assert.ok(r.isError && /unbekannte id/.test(r.data.errors[0]));
 });
 
+test('MCP: Koax-Hexa prüft den Propabstand je Arm, nicht je Motor', async () => {
+  const a = { rotors: 12, frame: { overrides: { wheelbase_mm: 3700, weight_g: 50000 } }, motor: { id: 'hobbywing-h15md-45kv' }, prop: { id: 'hobbywing-msc-64x23' }, battery: { id: 'herewin-18s-30000mah-25c-lihv', overrides: { cells_p: 4, capacity_mAh: 120000, weight_g: 40800 } }, esc: { id: 'hobbywing-h15md-24s-esc' } };
+  const touch = async coax => (await call('simulate_build', { ...a, coax })).data.warnings.some(w => w.text.startsWith('Props berühren'));
+  assert.equal(await touch(true), false); // 6 arms: 1850 mm spacing > 1626 mm prop
+  assert.equal(await touch(false), true); // 12 arms: 958 mm spacing
+});
+
 test.after(() => client.close());
