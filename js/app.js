@@ -330,7 +330,9 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
     const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
     if (opt.band) o += `<rect x="${X(opt.band[0])}" y="${T}" width="${Math.max(1, X(opt.band[1]) - X(opt.band[0]))}" height="${H - T - B}" fill="#16a34a" fill-opacity=".1"/>`;
     for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; o += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eef1f5"/>`; }
-    for (let i = 0; i <= 5; i++) { const x = x0 + (x1 - x0) * i / 5; txt(X(x), H - B + 14, fmt(x, x1 - x0 < 10 ? 1 : 0), 'middle'); }
+    // x ticks on round numbers (1, 2, 2.5, 5 × 10^n), about 5 of them
+    const rx = (x1 - x0) / 5 || 1, ex = 10 ** Math.floor(Math.log10(rx)), sx = [1, 2, 2.5, 5, 10].map(m => m * ex).find(st => st >= rx * 0.8);
+    for (let x = Math.ceil(x0 / sx - 1e-9) * sx; x <= x1 + 1e-9; x += sx) txt(X(x), H - B + 14, fmt(x, sx < 1 ? (sx < 0.1 ? 2 : 1) : 0), 'middle');
     txt((L + W - R) / 2, H - 10, xLabel, 'middle');
     const axisOf = (s, i) => s.axis ?? Math.min(i, 1);
     [0, 1].forEach(ax => {
