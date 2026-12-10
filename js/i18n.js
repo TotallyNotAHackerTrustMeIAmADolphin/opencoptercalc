@@ -37,7 +37,7 @@ const EN = {
   'Regler (ESC)': 'ESC', 'Dauerstrom [A]': 'Continuous current [A]', 'Motoren je Einheit': 'Motors per unit', 'Gewicht/Einheit [g]': 'Weight/unit [g]', 'Widerstand [Ω]': 'Resistance [Ω]',
   'nur passende zu den anderen Teilen, nach Flugzeit sortiert': 'only parts matching the others, sorted by flight time', 'kein Treffer': 'no match',
   // extras, misc, measured weight
-  'Elektronik, Nutzlast & Kleinteile': 'Electronics, payload & small parts', 'Teil': 'Part', 'Anz.': 'Qty', 'g/Stück': 'g/piece', 'Strom [A]': 'Current [A]',
+  'Elektronik, Nutzlast & Kleinteile': 'Electronics, payload & small parts', 'Teil': 'Part', 'Anz.': 'Qty', 'g/Stück': 'g/piece', 'Strom [A]': 'Current [A]', 'Leistung [W]': 'Power [W]',
   '+ freie Zeile (z. B. Nutzlast)': '+ free row (e.g. payload)', 'Nutzlast': 'Payload', 'Kabel, Stecker, Schrauben': 'Wires, connectors, screws',
   'Pauschale [% der Teile]': 'Lump sum [% of parts]', 'oder fix [g]': 'or fixed [g]', 'leer = Pauschale': 'empty = lump sum',
   'Gewogenes Gewicht (optional)': 'Measured weight (optional)',

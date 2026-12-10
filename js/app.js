@@ -152,10 +152,14 @@ function renderExtras() {
     <td>${e.id ? e.name + (e.source ? ` <a href="${e.source}" target="_blank" rel="noopener">↗</a>` : '') : `<input data-i="${i}" data-k="name" value="${e.name}" style="width:140px">`}</td>
     <td><input type="number" min="0" data-i="${i}" data-k="qty" value="${e.qty}"></td>
     <td><input type="number" step="0.1" data-i="${i}" data-k="weight_g" value="${e.weight_g}"></td>
-    <td><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}" placeholder="${e.power_W ? e.power_W + ' W' : ''}"></td>
+    <td><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}"></td>
+    <td><input type="number" step="0.1" data-i="${i}" data-k="power_W" value="${e.power_W ?? ''}"></td>
     <td><button class="small" data-del="${i}">✕</button></td></tr>`).join('');
   for (const inp of $$('#extras-table input')) inp.oninput = () => {
-    const e = state.extras[inp.dataset.i]; e[inp.dataset.k] = inp.dataset.k === 'name' ? inp.value : num(inp.value); recompute();
+    const e = state.extras[inp.dataset.i], k = inp.dataset.k; e[k] = k === 'name' ? inp.value : num(inp.value);
+    const other = { power_W: 'current_A', current_A: 'power_W' }[k]; // enter one of A / W, the other follows from the pack voltage
+    if (other && e[k] != null) { e[other] = null; $(`#extras-table [data-i="${inp.dataset.i}"][data-k="${other}"]`).value = ''; }
+    recompute();
   };
   for (const b of $$('#extras-table [data-del]')) b.onclick = () => { state.extras.splice(+b.dataset.del, 1); renderExtras(); recompute(); };
 }
@@ -214,6 +218,11 @@ function recompute() {
     inp.classList.toggle('missing', fields.missing.includes(key));
     inp.classList.toggle('estimated', est);
     inp.placeholder = est ? `≈ ${v[vKey[card.dataset.kind]][inp.dataset.f]} (geschätzt)` : '';
+  }
+  const packV = v.batt?.cells_s ? (v.batt.cellVoltage_nom || 3.7) * v.batt.cells_s : null; // amps from watts, as config.js does
+  for (const inp of $$('#extras-table [data-k="current_A"], #extras-table [data-k="power_W"]')) {
+    const e = state.extras[inp.dataset.i], w = inp.dataset.k === 'power_W';
+    inp.placeholder = !packV || e[inp.dataset.k] != null ? '' : w ? (e.current_A ? `≈ ${fmt(e.current_A * packV, 1)}` : '') : (e.power_W ? `≈ ${fmt(e.power_W / packV, 2)}` : '');
   }
   renderWeight(items, auw, sim);
   renderKpis(sim, auw);

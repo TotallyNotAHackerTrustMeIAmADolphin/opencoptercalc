@@ -4,7 +4,7 @@ import { toLink, fromLink } from '../js/config.js';
 
 test('lesbarer Link: hin und zurück', () => {
   const s = { g: ['6', 'flat', '1', 'standard'], env: ['500', '25', '1013'], misc: ['5', ''], meas: ['600', ['frame', 'escs,extras']],
-    extras: [{ name: 'FC; Empfänger', qty: 1, weight_g: 12 }],
+    extras: [{ name: 'FC; Empfänger', qty: 1, weight_g: 12 }, { id: 'dji-o4-air-unit-pro', name: 'O4', qty: 1, weight_g: 32, current_A: null, power_W: 10.5 }, { name: 'LED', qty: 2, weight_g: 1, current_A: 0.2 }],
     parts: { frames: { id: undefined, edits: { weight_g: '500' } }, motors: { id: 'crazepony-dx2205-2300kv', edits: { kv: '2300', io_A: '1.4' } } } };
   const link = toLink(s);
   assert.match(link, /rotoren=6&/);
@@ -15,6 +15,7 @@ test('lesbarer Link: hin und zurück', () => {
   assert.equal(fromLink(toLink({ ...s, title: 'Hexa 600 & Co' })).title, 'Hexa 600 & Co');
   assert.ok(toLink({ ...s, title: 'X' }).startsWith('titel=X&'));
   assert.equal(r.extras[0].weight_g, 12); assert.equal(r.extras[0].name, 'FC; Empfänger');
+  assert.equal(r.extras[1].power_W, 10.5); assert.equal(r.extras[1].current_A, undefined); assert.equal(r.extras[2].current_A, 0.2);
 });
 
 test('alter Base64-Link lädt weiter', () => {
