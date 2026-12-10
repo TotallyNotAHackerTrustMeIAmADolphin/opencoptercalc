@@ -31,9 +31,15 @@ export const estimateMotorRm = (kv, g) => kv && g ? +(1.108e5 * kv ** -1.263 * g
 export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g ** 1.050).toFixed(2) : null;
 
 // Prop power/thrust factors when the part has none of its own: one set for all props, carbon slightly stiffer/costlier.
+// Regression over 212 props measured on test stands (leave-one-prop-out CV:
+// tConst error 17.6 % -> 14.5 %, pConst 19.9 % -> 16.3 %); D clamped to the measured range.
 export function propDefaults(p) {
-  if (/carbon/i.test(p.material || '')) return { pConst: 1.15, tConst: 1.0 };
-  return { pConst: 1.09, tConst: 1.0 };
+  const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
+  const cf = /carbon/i.test(p.material || '') ? 1 : 0;
+  return {
+    tConst: +(1.487 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
+    pConst: +(2.440 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf)).toFixed(3),
+  };
 }
 
 const aboutHtmlDe = `
@@ -50,12 +56,13 @@ Gütegrad FM = ${K.fm0}·TConst^1,5 / PConst. Schub T = C<sub>t</sub>·ρ·n²·
 Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert. Referenzrechner rechnet im Schwebeflug mit 25 % mehr Schub je Drehzahl.
 Der Regler arbeitet mit PWM: Motorstrom I<sub>m</sub> = Drehmoment/K<sub>t</sub> + I<sub>0</sub>, Motorspannung U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
 effektiver Tastgrad d<sub>eff</sub> = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = d<sub>eff</sub>·I<sub>m</sub>.
-Gas d folgt aus d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), angepasst an Hersteller-Prüfstände, die bei Vollgas rund 17 % weniger Drehzahl messen als Gas·U·Kv.</p>
+Gas d folgt aus d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), ein kleiner Restverlust des Reglers bei Vollgas.</p>
 <h3>4. Vollgas</h3>
 <p>Akkuspannung minus Spannungsabfall in Akku (R<sub>i</sub>) und Regler, davon wirksam (1 − ${K.dutyLoss}). Die Drehzahl ergibt sich aus dem Gleichgewicht
 von Motor- und Propellermoment (statische Beiwerte: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
-<p>R = Rm·${K.rmFactor} (Zuleitungen, warmes Kupfer). Leerlaufstrom wächst mit der Drehzahl: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.
+<p>R = Rm·${K.rmFactor} (Regler, Zuleitungen, warmes Kupfer), Leerlaufverlust I<sub>0</sub>·${K.ioFactor}, unabhängig von der Drehzahl.
+Beide Faktoren sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Drehzahl und Strom bei Voll- und Halbgas): Reale Antriebe verlieren rund 1,6-mal so viel, wie die Datenblattwerte erwarten lassen.
 Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g] geschätzt, angepasst an alle Motoren der Datenbank mit Herstellerwerten:
 R<sub>m</sub> ≈ 1,108·10<sup>5</sup> · Kv<sup>−1,263</sup> · m<sup>−1,340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5,805·10<sup>−6</sup> · Kv<sup>1,111</sup> · m<sup>1,050</sup> A (±55 %).
 Temperatur = Luft + Verlustleistung · R<sub>th</sub>, mit R<sub>th</sub> = ${K.rth} K/W · (64 g / Motorgewicht)^${K.rthMassExp} · Kühlfaktor.</p>
@@ -100,12 +107,13 @@ Figure of merit FM = ${K.fm0}·TConst^1.5 / PConst. Thrust T = C<sub>t</sub>·ρ
 The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle. Referenzrechner uses 25 % more thrust per rpm in hover.
 The ESC works with PWM: motor current I<sub>m</sub> = torque/K<sub>t</sub> + I<sub>0</sub>, motor voltage U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
 effective duty d<sub>eff</sub> = U<sub>m</sub>/U<sub>battery</sub>, battery current = d<sub>eff</sub>·I<sub>m</sub>.
-Throttle d follows from d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), fitted to manufacturer test stands, which measure about 17 % less rpm at full throttle than throttle·U·Kv.</p>
+Throttle d follows from d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), a small remaining ESC loss at full throttle.</p>
 <h3>4. Full throttle</h3>
 <p>Battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC, of which (1 − ${K.dutyLoss}) is effective. The speed follows from the balance
 of motor and prop torque (static coefficients: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
-<p>R = Rm·${K.rmFactor} (leads, warm copper). No-load current grows with speed: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.
+<p>R = Rm·${K.rmFactor} (ESC, leads, warm copper), no-load loss I<sub>0</sub>·${K.ioFactor}, independent of speed.
+Both factors are fitted to 210 test-stand runs from a test-stand database (rpm and current at full and half throttle): real drives lose about 1.6 times what the datasheet values suggest.
 If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and motor weight m [g], fitted to all motors in the database with manufacturer values:
 R<sub>m</sub> ≈ 1.108·10<sup>5</sup> · Kv<sup>−1.263</sup> · m<sup>−1.340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5.805·10<sup>−6</sup> · Kv<sup>1.111</sup> · m<sup>1.050</sup> A (±55 %).
 Temperature = air + power loss · R<sub>th</sub>, with R<sub>th</sub> = ${K.rth} K/W · (64 g / motor weight)^${K.rthMassExp} · cooling factor.</p>

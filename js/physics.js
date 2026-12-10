@@ -13,10 +13,13 @@ export const K = {
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
   hoverCt: 1,         // hover Ct / full-throttle Ct: test stands measure one Ct at part and full throttle (tests/thrust-tests.json,
                       // median 0.98 over 30 pairs); Referenzrechner uses 1/staticCt, i.e. 25 % more thrust per rpm in hover
-  rmFactor: 1.086,    // effective winding resistance / datasheet Rm (wires, contacts, warm copper)
-  dutyLoss: 0.17,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: fitted to 124 manufacturer
-  dutyExp: 1.4,      // test-stand rows (tests/thrust-tests.json, rpm at full throttle ~17 % below d*V*Kv); Referenzrechner has no such term
-  ioExp: 0.3,         // Io(rpm) = io * (rpm / (kv*ioV))^ioExp
+  // Loss constants fitted end-to-end to 210 test-stand runs of a test-stand database (rpm and current at full and
+  // half throttle, measured prop): measured losses are ~1.6x what datasheet Rm/Io predict (ESC, wiring, warm copper, load).
+  rmFactor: 1.90,     // effective resistance (motor + ESC + leads) / datasheet Rm; Referenzrechner: 1.086
+  ioFactor: 2.0,      // loaded no-load loss / datasheet Io (14 matched motors: 2.4x)
+  ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm; Referenzrechner: 0.3
+  dutyLoss: 0.1,      // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (0.075 fits the
+  dutyExp: 3,         // stand runs best, 0.1 also keeps the manufacturer tables of tests/thrust-tests.json close); Referenzrechner has none
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
@@ -91,7 +94,7 @@ export function simulate(cfg, k = K) {
   const R = m.rm * k.rmFactor;
   const kt = 60 / (2 * Math.PI * m.kv);
   const rpmRef = m.kv * (m.ioV || 10);
-  const io = rpm => m.io * Math.pow(Math.max(rpm, 1) / rpmRef, k.ioExp);
+  const io = rpm => m.io * k.ioFactor * Math.pow(Math.max(rpm, 1) / rpmRef, k.ioExp);
   const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'gut'] ?? 1);
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
@@ -150,7 +153,7 @@ export function simulate(cfg, k = K) {
   hover.feasible = hover.throttle <= 1 && hoverRpm < max.rpm;
 
   // Best-efficiency point at full voltage: I_opt = sqrt(V*Io/R).
-  let opt = { I: Math.sqrt(voc * m.io / R) };
+  let opt = { I: Math.sqrt(voc * m.io * k.ioFactor / R) };
   for (let i = 0; i < 30; i++) {
     const v = voc - riPack * (rot * opt.I + iAcc) - rEsc * opt.I;
     const rpm = m.kv * (v - opt.I * R);

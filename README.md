@@ -55,7 +55,7 @@ Abweichung in % (Temperatur in K), Stand der Testfälle:
 
 Bewusste Unterschiede:
 - **Gewicht:** Referenzrechner rechnet pro Rotor ein verstecktes Zusatzgewicht ein (in unseren Fällen 11–92 g). Hier steht stattdessen jedes Teil einzeln da, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
-- **Vollgas:** Drehzahl, Schub und Strom bei Vollgas liegen bewusst unter Referenzrechner (Drehzahl etwa 15 % tiefer), weil Hersteller-Prüfstände das so messen (siehe unten). Der Referenzrechner-Abgleich rechnet ohne diesen Term (`dutyLoss: 0`).
+- **Verluste:** Motor- und Reglerverluste sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst und liegen rund 1,6-mal über Referenzrechner (Widerstand ×1,9, Leerlaufstrom ×2, kleiner Vollgas-Abschlag). Drehzahl und Schub bei Vollgas liegen deshalb unter Referenzrechner, der Strom im Schwebeflug darüber. Der Referenzrechner-Abgleich rechnet mit Referenzrechners Verlustmodell (`REF_K` in `tests/compare.mjs`).
 - **„Gemischte“ Flugzeit:** eigene, offen dokumentierte Definition, siehe Tab „Rechenmodell“.
 - **Über Referenzrechner hinaus, aus der Literatur:**
   - Reiseflug-Leistungskurve nach Glauert-Strahltheorie mit Profilleistung. Sie liefert die beste Ausdauer- und Reichweiten-Geschwindigkeit.
@@ -67,7 +67,7 @@ Bewusste Unterschiede:
 
 Tests: `npm test`. Er prüft die Referenzfälle mit Toleranzen sowie Schema und Plausibilität der Teile-Daten.
 
-Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 6 %, Strom 15 % (vorher 14 / 13 / 54 %). Die gemessenen Drehzahlen liegen bei Vollgas nur bei 75–90 % dessen, was Gas × Spannung × Kv erwarten lässt. Das Modell rechnet deshalb mit einer effektiven Motorspannung d·(1 − 0,17·d^1,4)·U, an diese Messreihen angepasst (`dutyLoss` in `js/physics.js`).
+Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 7 %, Strom 15 %. Die gemessenen Drehzahlen liegen bei Vollgas nur bei 75–90 % dessen, was Gas × Spannung × Kv erwarten lässt. Den größten Teil davon erklären Kupfer- und Leerlaufverluste, die real deutlich größer sind als die Datenblattwerte (Fit an der Prüfstandsdatenbank, siehe `docs/rechenmodell-research.md`).
 
 ## Teile beitragen
 

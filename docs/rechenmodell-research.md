@@ -104,11 +104,25 @@ Folgendes ist nach diesem Bericht in `js/physics.js` eingebaut (die Tabelle oben
 
 Noch offen:
 - linearer Widerstandsterm k·V (Hattenberger)
-- temperaturabhängiges R(T) statt Rm × 1,086
+- temperaturabhängiges R(T) statt eines festen Rm-Faktors
 - mixFactor durch ein Flugprofil auf der P(V)-Kurve ersetzen
-- ein unabhängiges Testset aus Prüfstands- oder Beihang-Prüfstandsdaten
+- ein Testset aus Beihang-Prüfstandsdaten (Prüfstand: siehe nächster Abschnitt)
 
 Die Rohnotizen mit allen Zitaten liegen in [`docs/research-notes/`](research-notes/).
+
+## Fit an der Prüfstandsdatenbank (10. Dezember 2026)
+
+Alle 1518 Prüfstandsläufe der [Prüfstandsdatenbank]() wurden lokal geladen (`stand-data/`, nicht im Repository) und ausgewertet. Ins Projekt übernommen werden **nur abgeleitete Fit-Ergebnisse**, keine Teile oder Messkurven. Fehlende Motor- und Propellerangaben wurden aus den Teilenamen ergänzt (Kv, Statorgröße → Gewicht über 446 Motoren mit Angabe, eigene Datenbank, Herstellerseiten): Kv + Gewicht für 1038 Läufe, Durchmesser + Steigung für 999.
+
+| Größe | Befund | Konsequenz |
+|---|---|---|
+| Ct/Cp über der Drehzahl (1000 Läufe) | bei 50–70 % der Höchstdrehzahl Ct 0,96 und Cp 1,00 relativ zum Vollgaswert | bestätigt `hoverCt = 1` |
+| tConst/pConst je Propeller (212 Propeller) | Pauschale 1,0/1,09 (Carbon 1,15) trifft tConst auf ±17,6 %, pConst auf ±19,9 %. Regression über log(P/D), log D und Material: ±14,5 % bzw. ±16,3 % (Leave-one-prop-out) | `propDefaults` nutzt die Regression. Kleine Propeller haben höhere Beiwerte (Reynoldszahl) |
+| Verlustzerlegung P_el − Q·ω (557 Läufe, 140 Motoren) | Leerlaufverlust wächst nicht mit der Drehzahl (Exponent −0,00 statt 0,3); Io 1,8× Schätzformel, R gesamt 2,9× Modell. 14 Motoren mit Datenblatt: Io 2,4×, R 1,8× | `ioExp = 0` |
+| Wirkungsgrad Motor + Regler | gemessen Median 77,0 %, altes Modell 82,3 % (632 Läufe) | Verluste waren um Faktor ~1,6 zu klein |
+| Ende-zu-Ende über `simulate()` (210 Läufe, gemessener Propeller) | altes Modell: Strom Vollgas −14,5 % (±26), Halbgas −19,6 % (±29). Fast der ganze 17-%-Abschlag waren in Wahrheit Kupfer- und Leerlaufverluste | `rmFactor 1,90`, `ioFactor 2,0`, `dutyLoss 0,1`, `dutyExp 3`: Strom Vollgas −2,1 % (±16,5), Halbgas −5,7 % (±20,4), Drehzahl −1,4 % (±8) |
+
+Zielkonflikt: Mit `dutyLoss 0,075` trifft das Modell die Prüfstandsläufe am besten. 0,1 hält zusätzlich die Herstellertabellen in `tests/thrust-tests.json` nahe, an die die alten Konstanten angepasst waren (Schub 12,0 → 13,7 %, Strom 15,7 → 15,1 %, Drehzahl 6,0 → 7,2 %). Der Referenzrechner-Abgleich rechnet weiter mit Referenzrechners Verlustmodell (`REF_K` in `tests/compare.mjs`). Kv lässt sich aus den Prüfstandsdaten nicht prüfen: Die Spannung wird vor dem Regler gemessen, ein Kv-Fehler ist von Reglerverlusten nicht zu trennen.
 
 ## Fazit
 
