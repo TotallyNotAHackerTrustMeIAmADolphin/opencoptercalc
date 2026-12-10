@@ -154,6 +154,7 @@ table.items .ml { display:none; }
 table.lib td a { color:var(--accent-ink); }
 .prose { max-width:900px; line-height:1.6; } .prose code { background:var(--soft); border:1px solid var(--line); padding:0 4px; border-radius:4px; }
 .prose h2::before { display:none; }
+.prose math[display=block] { width:fit-content; margin:6px 0 12px 18px; font-size:1.15em; max-width:calc(100% - 18px); overflow-x:auto; overflow-y:hidden; padding:2px 0; }
 footer { text-align:center; color:var(--muted); font-size:12px; padding:24px; }
 
 /* print: one clean report — header, parts as plain values, results, charts; no controls */

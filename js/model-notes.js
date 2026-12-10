@@ -42,6 +42,46 @@ export function propDefaults(p) {
   };
 }
 
+// Formulas for the Rechenmodell tab as native MathML (rendered by all current browsers), numbers with the page's decimal separator.
+const F = (() => {
+  const en = lang === 'en', t = en ? { batt: 'batt', u: 'usable', climb: 'climb', W: 'D', cw: 'd', cool: 'c', cell: 'cell', air: 'air', coax: 'coax' }
+    : { batt: 'Akku', u: 'nutz', climb: 'steig', W: 'W', cw: 'w', cool: 'K', cell: 'Zelle', air: 'Luft', coax: 'koax' };
+  const n = x => { const s = String(x).replace('.', en ? '.' : ','); return s[0] === '-' ? `<mrow><mo>−</mo><mn>${s.slice(1)}</mn></mrow>` : `<mn>${s}</mn>`; };
+  const i = (s, sub) => sub == null ? `<mi>${s}</mi>` : `<msub><mi>${s}</mi>${typeof sub === 'number' ? `<mn>${sub}</mn>` : `<mi>${sub}</mi>`}</msub>`;
+  const o = s => `<mo>${s}</mo>`, r = (...a) => `<mrow>${a.join('')}</mrow>`, u = s => `<mspace width=".25em"/><mi mathvariant="normal">${s}</mi>`;
+  const fr = (a, b) => `<mfrac>${r(a)}${r(b)}</mfrac>`, sup = (a, b) => `<msup>${r(a)}${r(b)}</msup>`, sq = a => `<msqrt>${a}</msqrt>`;
+  const p = a => r(o('('), a, o(')')), dot = o('·'), eq = o('='), ap = o('≈'), sp = `${o(',')}<mspace width="1.5em"/>`, mg = r(i('m'), dot, i('g'));
+  const fn = f => `<mi>${f}</mi><mo>&#x2061;</mo><mspace width=".17em"/>`; // Chrome adds no space after cos/sin/tan by itself
+  const m = (...rows) => rows.map(x => `<math display="block">${x}</math>`).join('\n');
+  return {
+    air: m(r(i('p'), eq, i('QNH'), dot, sup(p(r(n(1), o('−'), n(2.256), dot, sup(n(10), n(-5)), dot, i('h'))), n(5.256))),
+      r(i('ρ'), eq, fr(i('p'), r(n(287.05), dot, i('T'))))),
+    prop: m(r(i('C', 't'), eq, n(K.ct0), dot, i('TConst'), dot, sup(p(fr(i('H'), i('D'))), fr(n(2), n(3))), dot, sup(p(fr(i('B'), n(2))), n(K.bladeExpCt))),
+      r(i('FM'), eq, fr(r(n(K.fm0), dot, sup(i('TConst'), n(1.5))), i('PConst'))),
+      r(i('T'), eq, i('C', 't'), dot, i('ρ'), dot, sup(i('n'), n(2)), dot, sup(i('D'), n(4)))),
+    hover: m(r(i('T'), eq, fr(mg, i('N')), sp, i('P'), eq, fr(sup(i('T'), fr(n(3), n(2))), r(i('FM'), dot, sq(r(n(2), i('ρ'), i('A'))))))),
+    esc: m(r(i('I', 'm'), eq, fr(i('Q'), i('K', 't')), o('+'), i('I', 0), sp, i('U', 'm'), eq, fr(i('n'), i('Kv')), o('+'), i('I', 'm'), dot, i('R')),
+      r(i('d', 'eff'), eq, fr(i('U', 'm'), i('U', t.batt)), sp, i('I', t.batt), eq, i('d', 'eff'), dot, i('I', 'm'))),
+    duty: m(r(i('d', 'eff'), eq, i('d'), dot, p(r(n(1), o('−'), n(K.dutyLoss), dot, sup(i('d'), n(K.dutyExp)))))),
+    motor: m(r(i('R'), eq, i('R', 'm'), dot, n(K.rmFactor), sp, i('I', '0,eff'), eq, i('I', 0), dot, n(K.ioFactor))),
+    motorEst: m(r(i('R', 'm'), ap, n(1.108), dot, sup(n(10), n(5)), dot, sup(i('Kv'), n(-1.263)), dot, sup(i('m'), n('-1.340')), u('Ω')),
+      r(i('I', 0), o('('), n(10), u('V'), o(')'), ap, n(5.805), dot, sup(n(10), n(-6)), dot, sup(i('Kv'), n(1.111)), dot, sup(i('m'), n('1.050')), u('A'))),
+    temp: m(r(i('ϑ'), eq, i('ϑ', t.air), o('+'), i('P', 'V'), dot, i('R', 'th')),
+      r(i('R', 'th'), eq, n(K.rth), u('K/W'), dot, sup(p(fr(r(n(64), u('g')), i('m'))), n(K.rthMassExp)), dot, i('k', t.cool))),
+    batt: m(r(i('t'), eq, fr(i('C', t.u), i('I'))),
+      r(i('R', 'i'), ap, fr(n(13.5), i('C', t.cell)), u('Ω'), sp, i('R', 'i'), ap, fr(n(60), i('C', t.cell)), u('Ω'))),
+    perf: m(r(fn('cos'), i('α', 'max'), eq, fr(mg, r(n(K.usableThrust), dot, i('T', 0)))),
+      r(i('T'), p(i('v')), eq, i('T', 0), dot, sup(p(r(n(1), o('−'), fr(i('v'), i('v', 0)))), n(2))),
+      r(i('v', t.climb), eq, i('v', 0), dot, p(r(n(1), o('−'), sq(fr(mg, i('T', 0))))))),
+    drag: m(r(i('F', t.W), eq, fr(n(1), n(2)), i('ρ'), sup(i('v'), n(2)), i('c', t.cw), i('A'), sp, i('c', t.cw), i('A'), eq, n(K.cdA0), u('m²'), dot, sup(i('b'), n(2)), dot, i('k', 'B'))),
+    cruise: m(r(fn('tan'), i('α'), eq, fr(i('F', t.W), mg), sp, i('T'), eq, fr(sq(r(sup(p(mg), n(2)), o('+'), sup(i('F', t.W), n(2)))), i('N'))),
+      r(i('v', 'i'), eq, fr(`<msubsup><mi>v</mi><mi>h</mi><mn>2</mn></msubsup>`, sq(r(sup(p(r(i('V'), fn('cos'), i('α'))), n(2)), o('+'), sup(p(r(i('V'), fn('sin'), i('α'), o('+'), i('v', 'i'))), n(2)))))),
+      r(i('P'), eq, i('κ'), dot, i('T'), dot, p(r(i('v', 'i'), o('+'), i('V'), fn('sin'), i('α'))), o('+'), i('P', 0), dot, p(r(n(1), o('+'), n(K.profileK), dot, sup(i('μ'), n(2)))), sp, i('κ'), eq, n(K.kappa))),
+    coax: m(r(i('FM', t.coax), eq, fr(i('FM'), n(K.coaxPower)), sp, fr(i('T', t.coax), i('T')), eq, sup(n(K.coaxPower), r(o('−'), fr(n(2), n(3)))), ap, n(+(K.coaxPower ** (-2 / 3)).toFixed(2)))),
+    duct: m(r(i('FM', 'duct'), eq, fr(i('FM'), n(K.ductPower)))),
+  };
+})();
+
 const aboutHtmlDe = `
 <h2>So rechnet OpenCopterCalc</h2>
 <p>Alle Formeln stehen in <code>js/physics.js</code>. Die Konstanten wurden gegen Referenzrechnungen von Referenzrechner abgeglichen
@@ -58,52 +98,61 @@ Das zeigt nur, dass beide Rechner gleich rechnen, nicht, dass sie richtig liegen
 (hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
 </ul>
 <h3>1. Luft</h3>
-<p>Dichte ρ aus Flugplatzhöhe, Temperatur und QNH (Standardatmosphäre): p = QNH·(1 − 2,256·10⁻⁵·h)^5,256, ρ = p / (287,05·T).</p>
+<p>Dichte ρ aus Flugplatzhöhe h [m], Lufttemperatur T [K] und QNH (Standardatmosphäre):</p>
+${F.air}
 <h3>2. Propeller</h3>
-<p>Schubbeiwert C<sub>t</sub> = ${K.ct0}·TConst·(Steigung/Durchmesser)^(2/3)·(Blätter/2)^${K.bladeExpCt}.
-Gütegrad FM = ${K.fm0}·TConst^1,5 / PConst. Schub T = C<sub>t</sub>·ρ·n²·D⁴.</p>
+<p>Schubbeiwert C<sub>t</sub> aus Steigung H, Durchmesser D und Blattzahl B, Gütegrad FM, Schub T bei Drehzahl n:</p>
+${F.prop}
 <h3>3. Schwebeflug</h3>
-<p>Schub je Rotor = Abfluggewicht / Rotoren. Wellenleistung nach Strahltheorie P = T^1,5 / √(2ρA) / FM.
-Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert. Referenzrechner rechnet im Schwebeflug mit 25 % mehr Schub je Drehzahl.
-Der Regler arbeitet mit PWM: Motorstrom I<sub>m</sub> = Drehmoment/K<sub>t</sub> + I<sub>0</sub>, Motorspannung U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
-effektiver Tastgrad d<sub>eff</sub> = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = d<sub>eff</sub>·I<sub>m</sub>.
-Gas d folgt aus d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), ein kleiner Restverlust des Reglers bei Vollgas.</p>
+<p>Schub je Rotor aus Abfluggewicht m·g und Rotorzahl N, Wellenleistung nach Strahltheorie (Rotorfläche A):</p>
+${F.hover}
+<p>Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert. Referenzrechner rechnet im Schwebeflug mit 25 % mehr Schub je Drehzahl.
+Der Regler arbeitet mit PWM. Motorstrom aus Drehmoment Q, Motorspannung, effektiver Tastgrad und Akkustrom:</p>
+${F.esc}
+<p>Gas d folgt aus d<sub>eff</sub>, ein kleiner Restverlust des Reglers bei Vollgas:</p>
+${F.duty}
 <h3>4. Vollgas</h3>
 <p>Akkuspannung minus Spannungsabfall in Akku (R<sub>i</sub>) und Regler, davon wirksam (1 − ${K.dutyLoss}). Die Drehzahl ergibt sich aus dem Gleichgewicht
 von Motor- und Propellermoment (statische Beiwerte: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
-<p>R = Rm·${K.rmFactor} (Regler, Zuleitungen, warmes Kupfer), Leerlaufverlust I<sub>0</sub>·${K.ioFactor}, unabhängig von der Drehzahl.
-Beide Faktoren sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Drehzahl und Strom bei Voll- und Halbgas): Reale Antriebe verlieren rund 1,6-mal so viel, wie die Datenblattwerte erwarten lassen.
-Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g] geschätzt, angepasst an alle Motoren der Datenbank mit Herstellerwerten:
-R<sub>m</sub> ≈ 1,108·10<sup>5</sup> · Kv<sup>−1,263</sup> · m<sup>−1,340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5,805·10<sup>−6</sup> · Kv<sup>1,111</sup> · m<sup>1,050</sup> A (±55 %).
-Temperatur = Luft + Verlustleistung · R<sub>th</sub>, mit R<sub>th</sub> = ${K.rth} K/W · (64 g / Motorgewicht)^${K.rthMassExp} · Kühlfaktor.</p>
+<p>Widerstand (Regler, Zuleitungen, warmes Kupfer) und Leerlaufstrom, unabhängig von der Drehzahl:</p>
+${F.motor}
+<p>Beide Faktoren sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Drehzahl und Strom bei Voll- und Halbgas): Reale Antriebe verlieren rund 1,6-mal so viel, wie die Datenblattwerte erwarten lassen.
+Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g] geschätzt, angepasst an alle Motoren der Datenbank mit Herstellerwerten (±40 % bzw. ±55 %):</p>
+${F.motorEst}
+<p>Temperatur aus Lufttemperatur, Verlustleistung P<sub>V</sub> und Wärmewiderstand R<sub>th</sub> (k<sub>K</sub> = Kühlfaktor):</p>
+${F.temp}
 <h3>6. Akku</h3>
 <p>Leerlaufspannung je Zelle: voll ${K.cellOcv.full} V, normal ${K.cellOcv.normal} V, tief ${K.cellOcv.low} V (bezogen auf 3,7 V Nennspannung).
-Flugzeit = nutzbare Kapazität (max. Entladung) / Strom. Gemischt: Schwebestrom + ${K.mixFactor * 100} % der Reserve bis Vollgas.
-Fehlt der Innenwiderstand, wird er geschätzt: R<sub>i</sub> ≈ 13,5 / Zellkapazität[mAh] Ω (LiPo), 60 / Zellkapazität[mAh] Ω (Li-Ion-Rundzellen).
-Zusätzlich simuliert die Entladung bei konstanter Schwebeleistung die Leerlaufspannung und den Innenwiderstand über dem Ladezustand
+Flugzeit aus nutzbarer Kapazität (max. Entladung) und Strom. Gemischt: Schwebestrom + ${K.mixFactor * 100} % der Reserve bis Vollgas.
+Fehlt der Innenwiderstand, wird er aus der Zellkapazität C<sub>Zelle</sub> [mAh] geschätzt (LiPo, Li-Ion-Rundzellen):</p>
+${F.batt}
+<p>Zusätzlich simuliert die Entladung bei konstanter Schwebeleistung die Leerlaufspannung und den Innenwiderstand über dem Ladezustand
 (Zellmodell nach Chen &amp; Rincón-Mora 2006). Daraus ergeben sich eine zweite Flugzeit und die Zellspannung unter Last am Ende.</p>
 <h3>7. Gewicht</h3>
 <p>Das Abfluggewicht ist die Summe aller Posten in der Tabelle. Es gibt keine versteckten Zuschläge.
 Der einzige geschätzte Posten ist „Kabel, Stecker, Schrauben“ (Standard 5 % der Teile), und den kannst du überschreiben.</p>
 <h3>8. Flugleistung</h3>
-<p>Nutzbarer Schub = ${K.usableThrust * 100} % des statischen Vollgasschubs. Max. Neigung: cos α = Gewicht / nutzbarer Schub.
-Der Propellerschub fällt mit der Anströmung: T(v) = T<sub>0</sub>·(1 − v/v<sub>0</sub>)², Nullschub bei v<sub>0</sub> = ${K.zeroThrust} × Steigungsgeschwindigkeit
-(APC-Messdaten: ≈ 1,3). Steigrate: v<sub>0</sub>·(1 − √(Gewicht/T<sub>0</sub>)). Höchstgeschwindigkeit: Schubüberschuss = Widerstand ½ρv²·c<sub>w</sub>A,
-mit c<sub>w</sub>A = ${K.cdA0} m² · (Achsabstand in m)² · Bauformfaktor.</p>
+<p>Nutzbarer Schub = ${K.usableThrust * 100} % des statischen Vollgasschubs T<sub>0</sub>. Der Propellerschub fällt mit der Anströmung v,
+Nullschub bei v<sub>0</sub> = ${K.zeroThrust} × Steigungsgeschwindigkeit (APC-Messdaten: ≈ 1,3). Max. Neigung, Schub über v und Steigrate:</p>
+${F.perf}
+<p>Höchstgeschwindigkeit: Schubüberschuss = Luftwiderstand, mit Achsabstand b [m] und Bauformfaktor k<sub>B</sub>:</p>
+${F.drag}
 <h3>9. Reiseflug, Reichweite, Ausdauer</h3>
-<p>Für jede Geschwindigkeit V gilt: Neigung tan α = Widerstand/Gewicht, Schub je Rotor T = √(Gewicht² + Widerstand²)/Rotoren.
-Die induzierte Geschwindigkeit folgt aus der Glauert-Gleichung v<sub>i</sub> = v<sub>h</sub>² / √((V cos α)² + (V sin α + v<sub>i</sub>)²).
-Die Wellenleistung ist P = κ·T·(v<sub>i</sub> + V sin α) + P<sub>0</sub>·(1 + ${K.profileK}·μ²), mit κ = ${K.kappa}.
-P<sub>0</sub> ist so gewählt, dass P(0) die Schwebeleistung ergibt. Die elektrische Seite läuft über dasselbe Motor- und Reglermodell wie beim Schweben.
+<p>Für jede Geschwindigkeit V: Neigung α aus Widerstand F<sub>W</sub> und Gewicht, Schub je Rotor, induzierte Geschwindigkeit v<sub>i</sub> aus der Glauert-Gleichung
+(v<sub>h</sub> im Schwebeflug) und Wellenleistung mit Fortschrittsgrad μ:</p>
+${F.cruise}
+<p>P<sub>0</sub> ist so gewählt, dass P(0) die Schwebeleistung ergibt. Die elektrische Seite läuft über dasselbe Motor- und Reglermodell wie beim Schweben.
 Beste Ausdauer liegt beim kleinsten Strom, beste Reichweite beim größten V/Strom. Zur Einordnung: Bauersfeld &amp; Scaramuzza (2022) finden dort
 ≈ 0,91× bzw. ≈ 1,09× die Schwebeleistung.</p>
 <h3>10. Koaxial</h3>
 <p>Der untere Rotor läuft im Abwind des oberen. Ein Koax-Paar braucht für denselben Schub ${Math.round((K.coaxPower - 1) * 100)} % mehr Leistung
-(Brazinskas et al. 2016), also FM / ${K.coaxPower}. Bei gleicher Leistung liefert es entsprechend ${K.coaxPower}^(−2/3) des statischen Schubs.</p>
-<p><b>Ducts (Bauform „mit Ducts“):</b> umgekehrt, für denselben Schub ${Math.round((1 - K.ductPower) * 100)} % weniger Leistung, also FM / ${K.ductPower},
+(Brazinskas et al. 2016). Bei gleicher Leistung liefert es entsprechend weniger statischen Schub:</p>
+${F.coax}
+<p><b>Ducts (Bauform „mit Ducts“):</b> umgekehrt, für denselben Schub ${Math.round((1 - K.ductPower) * 100)} % weniger Leistung,
 und ${K.design.ducted}-facher Luftwiderstand. Ein idealer Duct spart nach Impulstheorie 29 %; kurze Whoop-Ducts mit Spalt erreichen deutlich weniger.
 Der Wert ist angenommen, nicht gemessen: eine saubere Messung mit und ohne Duct an Whoop-Props haben wir nicht gefunden.</p>
+${F.duct}
 <p>Quellen und Hintergrund: <code>docs/rechenmodell-research.md</code>.</p>
 `;
 
@@ -123,52 +172,61 @@ That only shows both calculators compute the same way, not that they are right.<
 (it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
 </ul>
 <h3>1. Air</h3>
-<p>Density ρ from field elevation, temperature and QNH (standard atmosphere): p = QNH·(1 − 2.256·10⁻⁵·h)^5.256, ρ = p / (287.05·T).</p>
+<p>Density ρ from field elevation h [m], air temperature T [K] and QNH (standard atmosphere):</p>
+${F.air}
 <h3>2. Propeller</h3>
-<p>Thrust coefficient C<sub>t</sub> = ${K.ct0}·TConst·(pitch/diameter)^(2/3)·(blades/2)^${K.bladeExpCt}.
-Figure of merit FM = ${K.fm0}·TConst^1.5 / PConst. Thrust T = C<sub>t</sub>·ρ·n²·D⁴.</p>
+<p>Thrust coefficient C<sub>t</sub> from pitch H, diameter D and blade count B, figure of merit FM, thrust T at speed n:</p>
+${F.prop}
 <h3>3. Hover</h3>
-<p>Thrust per rotor = takeoff weight / rotors. Shaft power from momentum theory P = T^1.5 / √(2ρA) / FM.
-The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle. Referenzrechner uses 25 % more thrust per rpm in hover.
-The ESC works with PWM: motor current I<sub>m</sub> = torque/K<sub>t</sub> + I<sub>0</sub>, motor voltage U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
-effective duty d<sub>eff</sub> = U<sub>m</sub>/U<sub>battery</sub>, battery current = d<sub>eff</sub>·I<sub>m</sub>.
-Throttle d follows from d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), a small remaining ESC loss at full throttle.</p>
+<p>Thrust per rotor from takeoff weight m·g and rotor count N, shaft power from momentum theory (rotor disc area A):</p>
+${F.hover}
+<p>The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle. Referenzrechner uses 25 % more thrust per rpm in hover.
+The ESC works with PWM. Motor current from torque Q, motor voltage, effective duty and battery current:</p>
+${F.esc}
+<p>Throttle d follows from d<sub>eff</sub>, a small remaining ESC loss at full throttle:</p>
+${F.duty}
 <h3>4. Full throttle</h3>
 <p>Battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC, of which (1 − ${K.dutyLoss}) is effective. The speed follows from the balance
 of motor and prop torque (static coefficients: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
-<p>R = Rm·${K.rmFactor} (ESC, leads, warm copper), no-load loss I<sub>0</sub>·${K.ioFactor}, independent of speed.
-Both factors are fitted to 210 test-stand runs from a test-stand database (rpm and current at full and half throttle): real drives lose about 1.6 times what the datasheet values suggest.
-If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and motor weight m [g], fitted to all motors in the database with manufacturer values:
-R<sub>m</sub> ≈ 1.108·10<sup>5</sup> · Kv<sup>−1.263</sup> · m<sup>−1.340</sup> Ω (±40 %), I<sub>0</sub>(10 V) ≈ 5.805·10<sup>−6</sup> · Kv<sup>1.111</sup> · m<sup>1.050</sup> A (±55 %).
-Temperature = air + power loss · R<sub>th</sub>, with R<sub>th</sub> = ${K.rth} K/W · (64 g / motor weight)^${K.rthMassExp} · cooling factor.</p>
+<p>Resistance (ESC, leads, warm copper) and no-load current, independent of speed:</p>
+${F.motor}
+<p>Both factors are fitted to 210 test-stand runs from a test-stand database (rpm and current at full and half throttle): real drives lose about 1.6 times what the datasheet values suggest.
+If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and motor weight m [g], fitted to all motors in the database with manufacturer values (±40 % and ±55 %):</p>
+${F.motorEst}
+<p>Temperature from air temperature, power loss P<sub>V</sub> and thermal resistance R<sub>th</sub> (k<sub>c</sub> = cooling factor):</p>
+${F.temp}
 <h3>6. Battery</h3>
 <p>Open-circuit voltage per cell: full ${K.cellOcv.full} V, normal ${K.cellOcv.normal} V, low ${K.cellOcv.low} V (relative to 3.7 V nominal).
-Flight time = usable capacity (max. discharge) / current. Mixed: hover current + ${K.mixFactor * 100} % of the reserve up to full throttle.
-If the internal resistance is missing, it is estimated: R<sub>i</sub> ≈ 13.5 / cell capacity[mAh] Ω (LiPo), 60 / cell capacity[mAh] Ω (Li-Ion round cells).
-In addition, the discharge at constant hover power is simulated with open-circuit voltage and internal resistance over the state of charge
+Flight time from usable capacity (max. discharge) and current. Mixed: hover current + ${K.mixFactor * 100} % of the reserve up to full throttle.
+If the internal resistance is missing, it is estimated from the cell capacity C<sub>cell</sub> [mAh] (LiPo, Li-Ion round cells):</p>
+${F.batt}
+<p>In addition, the discharge at constant hover power is simulated with open-circuit voltage and internal resistance over the state of charge
 (cell model after Chen &amp; Rincón-Mora 2006). This gives a second flight time and the cell voltage under load at the end.</p>
 <h3>7. Weight</h3>
 <p>The takeoff weight is the sum of all items in the table. There are no hidden extras.
 The only estimated item is "Wires, connectors, screws" (default 5 % of the parts), and you can override it.</p>
 <h3>8. Flight performance</h3>
-<p>Usable thrust = ${K.usableThrust * 100} % of the static full-throttle thrust. Max. tilt: cos α = weight / usable thrust.
-Prop thrust falls with the inflow: T(v) = T<sub>0</sub>·(1 − v/v<sub>0</sub>)², zero thrust at v<sub>0</sub> = ${K.zeroThrust} × pitch speed
-(APC measurement data: ≈ 1.3). Climb rate: v<sub>0</sub>·(1 − √(weight/T<sub>0</sub>)). Top speed: thrust surplus = drag ½ρv²·c<sub>d</sub>A,
-with c<sub>d</sub>A = ${K.cdA0} m² · (wheelbase in m)² · body shape factor.</p>
+<p>Usable thrust = ${K.usableThrust * 100} % of the static full-throttle thrust T<sub>0</sub>. Prop thrust falls with the inflow v,
+zero thrust at v<sub>0</sub> = ${K.zeroThrust} × pitch speed (APC measurement data: ≈ 1.3). Max. tilt, thrust over v and climb rate:</p>
+${F.perf}
+<p>Top speed: thrust surplus = drag, with wheelbase b [m] and body shape factor k<sub>B</sub>:</p>
+${F.drag}
 <h3>9. Cruise, range, endurance</h3>
-<p>For every speed V: tilt tan α = drag/weight, thrust per rotor T = √(weight² + drag²)/rotors.
-The induced velocity follows from Glauert's equation v<sub>i</sub> = v<sub>h</sub>² / √((V cos α)² + (V sin α + v<sub>i</sub>)²).
-Shaft power is P = κ·T·(v<sub>i</sub> + V sin α) + P<sub>0</sub>·(1 + ${K.profileK}·μ²), with κ = ${K.kappa}.
-P<sub>0</sub> is chosen so that P(0) equals the hover power. The electrical side uses the same motor and ESC model as in hover.
+<p>For every speed V: tilt α from drag F<sub>D</sub> and weight, thrust per rotor, induced velocity v<sub>i</sub> from Glauert's equation
+(v<sub>h</sub> in hover) and shaft power with advance ratio μ:</p>
+${F.cruise}
+<p>P<sub>0</sub> is chosen so that P(0) equals the hover power. The electrical side uses the same motor and ESC model as in hover.
 Best endurance is at the lowest current, best range at the highest V/current. For comparison: Bauersfeld &amp; Scaramuzza (2022) find there
 ≈ 0.91× and ≈ 1.09× the hover power.</p>
 <h3>10. Coaxial</h3>
 <p>The lower rotor runs in the downwash of the upper one. A coax pair needs ${Math.round((K.coaxPower - 1) * 100)} % more power for the same thrust
-(Brazinskas et al. 2016), i.e. FM / ${K.coaxPower}. At equal power it delivers ${K.coaxPower}^(−2/3) of the static thrust.</p>
-<p><b>Ducts (body shape "with ducts"):</b> the other way round, ${Math.round((1 - K.ductPower) * 100)} % less power for the same thrust, i.e. FM / ${K.ductPower},
+(Brazinskas et al. 2016). At equal power it delivers correspondingly less static thrust:</p>
+${F.coax}
+<p><b>Ducts (body shape "with ducts"):</b> the other way round, ${Math.round((1 - K.ductPower) * 100)} % less power for the same thrust,
 and ${K.design.ducted}× the drag. An ideal duct saves 29 % by momentum theory; short whoop ducts with a tip gap get much less.
 The value is assumed, not measured: we found no clean with/without-duct measurement on whoop props.</p>
+${F.duct}
 <p>Sources and background (German): <code>docs/rechenmodell-research.md</code>.</p>
 `;
 export const aboutHtml = lang === 'en' ? aboutHtmlEn : aboutHtmlDe;
