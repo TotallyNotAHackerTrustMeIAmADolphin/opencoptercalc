@@ -9,8 +9,8 @@ export const locale = lang === 'en' ? 'en-US' : 'de-DE';
 
 const EN = {
   // header, tabs, footer
-  'Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Genauigkeit ca. ±15 % gegenüber echten Messungen.':
-    'Multicopter configurator and drive simulator. Open source, parts database in the repo. Accuracy about ±15 % against real measurements.',
+  'Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Typisch ca. 12 % Abweichung zu Herstellermessungen, Details im Tab Rechenmodell.':
+    'Multicopter configurator and drive simulator. Open source, parts database in the repo. Typically about 12 % off manufacturer measurements, details in the Model tab.',
   'Konfigurator': 'Configurator', 'Teile-Bibliothek': 'Parts library', 'Rechenmodell': 'Model',
   'Alle Angaben ohne Gewähr. Teiledaten aus Herstellerangaben, Quelle je Teil verlinkt. Fehler gefunden?':
     'No warranty. Part data from manufacturer specs, source linked per part. Found a mistake?',

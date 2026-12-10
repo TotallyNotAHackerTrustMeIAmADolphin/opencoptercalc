@@ -46,6 +46,17 @@ const aboutHtmlDe = `
 <h2>So rechnet OpenCopterCalc</h2>
 <p>Alle Formeln stehen in <code>js/physics.js</code>. Die Konstanten wurden gegen Referenzrechnungen von Referenzrechner abgeglichen
 (<code>tests/reference-cases.json</code>, Abweichungstabelle in der README). Code und Daten von Referenzrechner werden nicht verwendet.</p>
+<h3>Wie genau ist das?</h3>
+<p>Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
+<ul>
+<li>Schub und Strom liegen typisch 12 % daneben (Median), Drehzahl 7 %. Bei Vollgas etwas besser (ca. 10 %), bei Teillast etwas schlechter (ca. 13 %).</li>
+<li>Nur rund 60 % der Punkte liegen innerhalb ±15 %. Die großen Ausreißer (20 bis 80 %) sind fast alle Großmotoren mit 29- bis 36-Zoll-Props.
+Kleine und mittlere Kopter liegen meist bei 5 bis 15 %.</li>
+<li>Mit Referenzrechner stimmen Schwebestrom, Drehzahl und Schub/Gewicht auf 1 bis 6 % überein (<code>npm run compare</code>).
+Das zeigt nur, dass beide Rechner gleich rechnen, nicht, dass sie richtig liegen.</li>
+<li>Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo; die Literatur erwartet etwa ±10 %, für die Reichweite ±20 bis 30 %
+(hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
+</ul>
 <h3>1. Luft</h3>
 <p>Dichte ρ aus Flugplatzhöhe, Temperatur und QNH (Standardatmosphäre): p = QNH·(1 − 2,256·10⁻⁵·h)^5,256, ρ = p / (287,05·T).</p>
 <h3>2. Propeller</h3>
@@ -100,6 +111,17 @@ const aboutHtmlEn = `
 <h2>How OpenCopterCalc calculates</h2>
 <p>All formulas are in <code>js/physics.js</code>. The constants were matched against Referenzrechner reference calculations
 (<code>tests/reference-cases.json</code>, deviation table in the README). No Referenzrechner code or data is used.</p>
+<h3>How accurate is it?</h3>
+<p>Compared with 128 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
+<ul>
+<li>Thrust and current are typically 12 % off (median), rpm 7 %. Somewhat better at full throttle (about 10 %), somewhat worse at part throttle (about 13 %).</li>
+<li>Only about 60 % of the points are within ±15 %. The big outliers (20 to 80 %) are almost all large motors with 29 to 36 inch props.
+Small and mid-size copters are mostly 5 to 15 % off.</li>
+<li>Against Referenzrechner, hover current, rpm and thrust/weight agree within 1 to 6 % (<code>npm run compare</code>).
+That only shows both calculators compute the same way, not that they are right.</li>
+<li>For flight time there are no real flight measurements in the repo yet; the literature expects about ±10 %, for range ±20 to 30 %
+(it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
+</ul>
 <h3>1. Air</h3>
 <p>Density ρ from field elevation, temperature and QNH (standard atmosphere): p = QNH·(1 − 2.256·10⁻⁵·h)^5.256, ρ = p / (287.05·T).</p>
 <h3>2. Propeller</h3>
