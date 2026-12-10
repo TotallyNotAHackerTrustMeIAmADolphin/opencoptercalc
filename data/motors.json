@@ -4130,5 +4130,259 @@
     "cells": "18S",
     "note": "weight_g is whole power system incl. prop (MFP 63x24). Max thrust 72 kg/rotor at 69 V; recommended 32.5-37.5 kg/rotor. Load table 100 %: 197.1 A, 13608 W in, 2358 rpm. maxCurrent_A = max allowable current, maxPower_W = rated output (max continuous).",
     "source": "https://www.hobbywing.com/en/products/xrotorx15"
+  },
+  {
+    "id": "emax-eco-ii-2004-2000kv",
+    "brand": "EMAX",
+    "model": "ECO II 2004",
+    "kv": 2000,
+    "weight_g": 16.6,
+    "note": "Gewicht ohne Kabel",
+    "source": "https://pyrodrone.com/products/emax-eco-ii-2004-brushless-motor-2000kv"
+  },
+  {
+    "id": "scorpion-sii-4025-520kv",
+    "brand": "Scorpion",
+    "model": "SII-4025-520",
+    "kv": 520,
+    "io_A": 1.4,
+    "io_V": 10,
+    "rm_ohm": 0.016,
+    "weight_g": 353,
+    "source": "https://scorpionsystem.com/catalog/aeroplane/motors_1/sii-40/SII-4025-520"
+  },
+  {
+    "id": "scorpion-sii-4020-420kv",
+    "brand": "Scorpion",
+    "model": "SII-4020-420",
+    "kv": 420,
+    "io_A": 0.91,
+    "io_V": 10,
+    "rm_ohm": 0.032,
+    "weight_g": 288,
+    "source": "https://www.scorpionsystem.com/catalog/aeroplane/motors_1/sii-40/SII_4020-420"
+  },
+  {
+    "id": "rcinpower-smoox-plus-1507-3800kv",
+    "brand": "RCINPOWER",
+    "model": "SmooX Plus 1507",
+    "kv": 3800,
+    "weight_g": 16.8,
+    "note": "Gewicht mit 3 cm Kabel",
+    "source": "https://www.myfpvstore.com/it19"
+  },
+  {
+    "id": "rcinpower-gts-v3-1804-2450kv",
+    "brand": "RCINPOWER",
+    "model": "GTS V3 1804",
+    "kv": 2450,
+    "weight_g": 12,
+    "note": "Gewicht mit 3 cm Kabel",
+    "source": "https://www.rotorama.com/product/rcinpower-gts-v3-1804-2450kv"
+  },
+  {
+    "id": "diatone-mamba-toka-1408-4100kv",
+    "brand": "Diatone",
+    "model": "Mamba Toka 1408",
+    "kv": 4100,
+    "weight_g": 17,
+    "source": "https://rotorama.com/motory/diatone-mamba-toka-1408-4100kv"
+  },
+  {
+    "id": "diatone-mamba-toka-2004-2900kv",
+    "brand": "Diatone",
+    "model": "Mamba Toka 2004",
+    "kv": 2900,
+    "weight_g": 16.5,
+    "source": "https://www.rotorama.com/motory/diatone-mamba-toka-2004-2900kv"
+  },
+  {
+    "id": "lumenier-jf2306-2250kv",
+    "brand": "Lumenier",
+    "model": "JohnnyFPV 2306 Cinematic V2",
+    "kv": 2250,
+    "weight_g": 28,
+    "note": "Gewicht mit kurzen Kabeln, für alle Kv-Varianten angegeben",
+    "source": "https://newbeedrone.com/a/p/products/lumenier-2306-johnnyfpv-cinematic-v2-motor-1750kv"
+  },
+  {
+    "id": "t-motor-f1404-3800kv",
+    "brand": "T-Motor",
+    "model": "F1404",
+    "kv": 3800,
+    "io_A": 0.5,
+    "io_V": 10,
+    "rm_ohm": 0.195,
+    "weight_g": 9.34,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://store.tmotor.com/goods-1121-F1404.html"
+  },
+  {
+    "id": "t-motor-f1507-2700kv",
+    "brand": "T-Motor",
+    "model": "F1507",
+    "kv": 2700,
+    "weight_g": 14.8,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://www.rotorama.com/akce/t-motor-f1507-2700kv"
+  },
+  {
+    "id": "t-motor-f1507-3800kv",
+    "brand": "T-Motor",
+    "model": "F1507",
+    "kv": 3800,
+    "rm_ohm": 0.081,
+    "weight_g": 15,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://www.rotorama.com/motory/t-motor-f1507"
+  },
+  {
+    "id": "t-motor-f2004-3000kv",
+    "brand": "T-Motor",
+    "model": "F2004",
+    "kv": 3000,
+    "rm_ohm": 0.09,
+    "weight_g": 16.4,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://wrekd.com/products/t-motor-f2004-3000kv-motors"
+  },
+  {
+    "id": "t-motor-f2203.5-1500kv",
+    "brand": "T-Motor",
+    "model": "F2203.5",
+    "kv": 1500,
+    "io_A": 0.3,
+    "io_V": 10,
+    "rm_ohm": 0.235,
+    "weight_g": 19.7,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://www.racedayquads.com/products/t-motor-2203-5-1500kv-micro-motor"
+  },
+  {
+    "id": "t-motor-f2203.5-2850kv",
+    "brand": "T-Motor",
+    "model": "F2203.5",
+    "kv": 2850,
+    "weight_g": 19.7,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://wrekd.com/products/t-motor-f2203-5-2850kv-motors"
+  },
+  {
+    "id": "betafpv-2004-3000kv",
+    "brand": "BETAFPV",
+    "model": "2004",
+    "kv": 3000,
+    "weight_g": 16.6,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://www.rotorama.com/motory/betafpv-2004-3000kv"
+  },
+  {
+    "id": "emax-eco-micro-1404-4800kv",
+    "brand": "EMAX",
+    "model": "ECO Micro 1404",
+    "kv": 4800,
+    "weight_g": 8.6,
+    "note": "Gewicht ohne Kabel",
+    "source": "https://www.readymaderc.com/products/details/emax-eco-micro-1404-4800kv"
+  },
+  {
+    "id": "emax-fs2208-2500kv",
+    "brand": "EMAX",
+    "model": "Freestyle Spec FS2208",
+    "kv": 2500,
+    "weight_g": 34.3,
+    "note": "Gewicht ohne Kabel",
+    "source": "https://wrekd.com/products/emax-freestyle-spec-brushless-performance-motor-fs-2208-2500kv"
+  },
+  {
+    "id": "flashhobby-arthur-1408-3650kv",
+    "brand": "FlashHobby",
+    "model": "Arthur A1408",
+    "kv": 3650,
+    "weight_g": 16.5,
+    "source": "https://www.rotorama.com/product/flashhobby-1408-3650kv-2"
+  },
+  {
+    "id": "flashhobby-arthur-1506-3100kv",
+    "brand": "FlashHobby",
+    "model": "Arthur A1506",
+    "kv": 3100,
+    "weight_g": 15.5,
+    "source": "https://pyrodrone.com/products/flash-hobby-arthur-1506-3100kv-motor"
+  },
+  {
+    "id": "sunnysky-x2820-800kv",
+    "brand": "SunnySky",
+    "model": "X2820",
+    "kv": 800,
+    "io_A": 0.9,
+    "io_V": 10,
+    "rm_ohm": 0.041,
+    "weight_g": 138,
+    "source": "https://www.readymaderc.com/products/details/sunnysky-x2820-800kv-brushless-motor"
+  },
+  {
+    "id": "sunnysky-x1806s-2300kv",
+    "brand": "SunnySky",
+    "model": "X1806S",
+    "kv": 2300,
+    "io_A": 0.6,
+    "io_V": 10,
+    "rm_ohm": 0.244,
+    "weight_g": 21,
+    "source": "https://www.buddyrc.com/products/sunnysky-x1806s-2300kv-brushless-motor-cw-on-sale"
+  },
+  {
+    "id": "hglrc-aeolus-1804-3500kv",
+    "brand": "HGLRC",
+    "model": "Aeolus 1804",
+    "kv": 3500,
+    "rm_ohm": 0.116,
+    "weight_g": 12.7,
+    "source": "https://cubefpv.com/product/motor-hglrc-aeolus-1804-3500kv/"
+  },
+  {
+    "id": "brotherhobby-tc-1404-4600kv",
+    "brand": "BrotherHobby",
+    "model": "TC 1404",
+    "kv": 4600,
+    "weight_g": 8.7,
+    "note": "Gewicht inkl. Kabel",
+    "source": "https://www.rotorama.com/product/brotherhobby-tc-1404-4600kv"
+  },
+  {
+    "id": "brotherhobby-tc-2004-1950kv",
+    "brand": "BrotherHobby",
+    "model": "TC 2004",
+    "kv": 1950,
+    "weight_g": 14.9,
+    "note": "Gewicht mit kurzen Kabeln, für alle Kv-Varianten angegeben",
+    "source": "https://newbeedrone.com/a/p/products/brotherhobby-tc2004-ultralight-motor-1700-1950-2100-3150-kv"
+  },
+  {
+    "id": "brotherhobby-tc-2004-3150kv",
+    "brand": "BrotherHobby",
+    "model": "TC 2004",
+    "kv": 3150,
+    "weight_g": 14.9,
+    "note": "Gewicht mit kurzen Kabeln",
+    "source": "https://wrekd.com/products/brotherhobby-tc-2004-3150kv-micro-motor"
+  },
+  {
+    "id": "brotherhobby-vy-1507-3100kv",
+    "brand": "BrotherHobby",
+    "model": "VY 1507",
+    "kv": 3100,
+    "weight_g": 16.3,
+    "note": "Gewicht mit 16 cm Kabeln",
+    "source": "https://pyrodrone.com/products/brother-hobby-avenger-1507-vy-choose-kv"
+  },
+  {
+    "id": "geprc-gr2004-2550kv",
+    "brand": "GEPRC",
+    "model": "GR2004",
+    "kv": 2550,
+    "weight_g": 16.8,
+    "source": "https://nordfpv.com/en-gb/products/geprc-gr2004-motors"
   }
 ]

@@ -6214,7 +6214,7 @@
     "family": "fpv",
     "source": "https://betafpv.com/products/gemfan-1219s-3-blade-propellers-1-0mm-shaft",
     "note": "0,74 g je Satz (4 Stück). Steigung nicht auf der Seite, aus dem Typnamen 1219 (wie gemfan-1219-31mm)."
-  },
+  },
   {
     "id": "hobbywing-msc-73x21",
     "brand": "Hobbywing",
@@ -6270,5 +6270,26 @@
     "foldable": true,
     "note": "H15MD prop; blade count not stated (2-blade like other MFC props)",
     "source": "https://www.hobbywing.com/en/products/h15md"
+  },
+  {
+    "id": "tarot-1555-folding",
+    "brand": "Tarot",
+    "model": "1555 folding",
+    "diameter_in": 15,
+    "pitch_in": 5.5,
+    "blades": 2,
+    "family": "multirotor",
+    "foldable": true,
+    "source": "https://www.readymaderc.com/products/details/85496-tarot-1555-high-efficiency-folding-propeller-set-with-bracket-cw-ccw"
+  },
+  {
+    "id": "ethix-p3b-peanut-butter-jelly",
+    "brand": "HQProp",
+    "model": "Ethix P3B 5.1x3x2",
+    "diameter_in": 5.1,
+    "pitch_in": 3,
+    "blades": 2,
+    "family": "fpv",
+    "source": "https://tuah.wrekd.com/products/hq-prop-ethix-p3b-5-1x3x2-bi-blade-5-prop-4-pack-peanut-butter-jelly"
   }
 ]
