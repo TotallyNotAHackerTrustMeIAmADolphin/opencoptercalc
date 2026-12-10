@@ -84,7 +84,7 @@ const F = (() => {
 
 const aboutHtmlDe = `
 <h2>So rechnet OpenCopterCalc</h2>
-<p>Alle Formeln stehen in <code>js/physics.js</code>. Die Verlustkonstanten sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst.
+<p>Alle Formeln stehen in <code>js/physics.js</code>. Die Verlustkonstanten sind an 210 Prüfstandsläufe angepasst.
 Herkunft und Herleitung jeder Konstante stehen in <code>docs/rechenmodell-research.md</code>.</p>
 <h3>Wie genau ist das?</h3>
 <p>Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
@@ -115,7 +115,7 @@ von Motor- und Propellermoment (statische Beiwerte: C<sub>t</sub>·${K.staticCt}
 <h3>5. Motor</h3>
 <p>Widerstand (Regler, Zuleitungen, warmes Kupfer) und Leerlaufstrom, unabhängig von der Drehzahl:</p>
 ${F.motor}
-<p>Beide Faktoren sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Drehzahl und Strom bei Voll- und Halbgas): Reale Antriebe verlieren rund 1,6-mal so viel, wie die Datenblattwerte erwarten lassen.
+<p>Beide Faktoren sind an 210 Prüfstandsläufe angepasst (Drehzahl und Strom bei Voll- und Halbgas): Reale Antriebe verlieren rund 1,6-mal so viel, wie die Datenblattwerte erwarten lassen.
 Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g] geschätzt, angepasst an alle Motoren der Datenbank mit Herstellerwerten (±40 % bzw. ±55 %):</p>
 ${F.motorEst}
 <p>Temperatur aus Lufttemperatur, Verlustleistung P<sub>V</sub> und Wärmewiderstand R<sub>th</sub> (k<sub>K</sub> = Kühlfaktor):</p>
@@ -156,7 +156,7 @@ ${F.duct}
 
 const aboutHtmlEn = `
 <h2>How OpenCopterCalc calculates</h2>
-<p>All formulas are in <code>js/physics.js</code>. The loss constants are fitted to 210 test-stand runs from a test-stand database.
+<p>All formulas are in <code>js/physics.js</code>. The loss constants are fitted to 210 test-stand runs.
 Where each constant comes from is documented in <code>docs/rechenmodell-research.md</code>.</p>
 <h3>How accurate is it?</h3>
 <p>Compared with 128 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
@@ -187,7 +187,7 @@ of motor and prop torque (static coefficients: C<sub>t</sub>·${K.staticCt}, C<s
 <h3>5. Motor</h3>
 <p>Resistance (ESC, leads, warm copper) and no-load current, independent of speed:</p>
 ${F.motor}
-<p>Both factors are fitted to 210 test-stand runs from a test-stand database (rpm and current at full and half throttle): real drives lose about 1.6 times what the datasheet values suggest.
+<p>Both factors are fitted to 210 test-stand runs (rpm and current at full and half throttle): real drives lose about 1.6 times what the datasheet values suggest.
 If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and motor weight m [g], fitted to all motors in the database with manufacturer values (±40 % and ±55 %):</p>
 ${F.motorEst}
 <p>Temperature from air temperature, power loss P<sub>V</sub> and thermal resistance R<sub>th</sub> (k<sub>c</sub> = cooling factor):</p>

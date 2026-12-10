@@ -114,7 +114,7 @@ Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (`node tests/thrus
 
 Was das Modell ausmacht:
 - **Gewicht:** Jedes Teil steht einzeln da, ohne versteckte Zuschläge pro Rotor, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
-- **Verluste:** Motor- und Reglerverluste sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Widerstand ×1,9 und Leerlaufstrom ×2 gegenüber dem Datenblatt, kleiner Vollgas-Abschlag).
+- **Verluste:** Motor- und Reglerverluste sind an 210 Prüfstandsläufe angepasst (Widerstand ×1,9 und Leerlaufstrom ×2 gegenüber dem Datenblatt, kleiner Vollgas-Abschlag).
 - **„Gemischte“ Flugzeit:** eigene, offen dokumentierte Definition, siehe Tab „Rechenmodell“.
 - **Aus der Literatur:**
   - Reiseflug-Leistungskurve nach Glauert-Strahltheorie mit Profilleistung. Sie liefert die beste Ausdauer- und Reichweiten-Geschwindigkeit.
@@ -126,7 +126,7 @@ Was das Modell ausmacht:
 
 Tests: `npm test`. Er prüft Teilmodelle des Rechenmodells auf Plausibilität sowie Schema und Plausibilität der Teile-Daten.
 
-Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 7 %, Strom 15 %. Die gemessenen Drehzahlen liegen bei Vollgas nur bei 75–90 % dessen, was Gas × Spannung × Kv erwarten lässt. Den größten Teil davon erklären Kupfer- und Leerlaufverluste, die real deutlich größer sind als die Datenblattwerte (Fit an der Prüfstandsdatenbank, siehe `docs/rechenmodell-research.md`).
+Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 7 %, Strom 15 %. Die gemessenen Drehzahlen liegen bei Vollgas nur bei 75–90 % dessen, was Gas × Spannung × Kv erwarten lässt. Den größten Teil davon erklären Kupfer- und Leerlaufverluste, die real deutlich größer sind als die Datenblattwerte (Fit an Prüfstandsläufen, siehe `docs/rechenmodell-research.md`).
 
 ## Teile beitragen
 

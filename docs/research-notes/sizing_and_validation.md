@@ -83,7 +83,7 @@ Open methods close the mass loop as follows: total mass = payload + airframe fra
 ## Validation data sources
 
 ### Takeaway
-Measured static propeller coefficients come from UIUC (wind tunnel, free, zip download). APC PER3 files are computed, not measured, so use them for comparison only. A community test-stand database offers >1500 motor+prop static tests (browsable, no bulk export found). Beihang publishes an XLS of >1500 measured motor-ESC-prop combinations.
+Measured static propeller coefficients come from UIUC (wind tunnel, free, zip download). APC PER3 files are computed, not measured, so use them for comparison only. Beihang publishes an XLS of >1500 measured motor-ESC-prop combinations.
 
 ### Cited Findings
 - **UIUC Propeller Data Site (Selig).**
@@ -93,13 +93,6 @@ Measured static propeller coefficients come from UIUC (wind tunnel, free, zip do
 
   Files are plain text (.peo extension, rename to .txt) and the whole database is available as UIUC-propDB.zip. No explicit licence was found. — [UIUC propDB](https://m-selig.ae.illinois.edu/props/propDB.html); [Vol 1](https://m-selig.ae.illinois.edu/props/volume-1/propDB-volume-1.html); [Vol 2](https://m-selig.ae.illinois.edu/props/volume-2/propDB-volume-2.html); [Vol 4](https://m-selig.ae.illinois.edu/props/volume-4/propDB-volume-4.html); [Brandt appendix](https://m-selig.web.engr.illinois.edu/props/volume-1/Brandt_2005_UIUC-MS-Thesis_Appendix.pdf)
 - **APC Propellers.** The Downloads page offers a performance data archive (PER3 text files, 202503 stamp), geometry files and a technical-data spreadsheet, for all production props. The files give thrust, torque, power and efficiency vs. airspeed and RPM. APC states the data are computer-generated, not measured. A MATLAB reader exists on File Exchange (#127833). — [APC file downloads](https://www.apcprop.com/technical-information/file-downloads); [MathWorks FEX 127833](https://www.mathworks.com/matlabcentral/fileexchange/127833-read-apc-propellers-performance-data)
-- **Prüfstandsdatenbank.**
-  - Contents: community-uploaded static thrust-stand tests, about 1513 propulsion systems (thrust, torque, RPM, voltage, current, derived efficiencies), with per-test plots.
-  - Stands: Series 1580 (≤5 kgf) and Series 1780 (≤75 kgf).
-  - Access: uploading requires an account and an Prüfstand stand; changing units requires login.
-  - Caveats: static data only, and Prüfstand recommends own validation. No bulk download or licence was found.
-
-  — [Prüfstandsdatenbank](); [How to use the database]()
 - **Beihang (Quan Quan group).** A motor-ESC-propeller combination database at http://rfly.buaa.edu.cn/res16/mepdata.xls holds >1500 "experimentally verified" combinations covering 0.2–50 kg multicopters. — [arXiv 1908.06301](https://arxiv.org/pdf/1908.06301)
 - **NASA.** NASA Ames rotorcraft publications include small-multicopter test reports, e.g. NASA CR-2017-219486 and Russell et al. AHS 72 (2016). These are candidate sources for wind-tunnel multicopter data and were found but not read. — [NASA CR-2017-219486](https://rotorcraft.arc.nasa.gov/Publications/files/NASA%20CR-2017-219486_Final.pdf); [72-2016-374](https://rotorcraft.arc.nasa.gov/Publications/files/72-2016-374.pdf)
 
@@ -110,7 +103,7 @@ Measured static propeller coefficients come from UIUC (wind tunnel, free, zip do
 - Miniquadtestbench (miniquadtestbench.com): the search index returned nothing, so content, format and licence are unverified.
 - T-Motor and other manufacturer thrust tables (per-motor PDF/web tables: throttle %, thrust g, current A, power W, efficiency g/W, RPM, temperature) were not researched this session.
 - Flight-log datasets (e.g. ArduPilot/PX4 logs) were not researched.
-- No licences were stated for UIUC, Prüfstand or the Beihang XLS.
+- No licences were stated for UIUC or the Beihang XLS.
 
 ## Publicly known methods of existing calculators (MotoCalc, Drive Calculator, flyeval.com)
 

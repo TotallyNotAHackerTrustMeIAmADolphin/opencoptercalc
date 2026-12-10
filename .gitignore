@@ -1,5 +1,3 @@
 .claude/
 node_modules/
 
-# test-stand database test database (local only, not redistributed)
-stand-data/

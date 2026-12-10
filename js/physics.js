@@ -13,7 +13,7 @@ export const K = {
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
   hoverCt: 1,         // hover Ct / full-throttle Ct: test stands measure one Ct at part and full throttle (tests/thrust-tests.json,
                       // median 0.98 over 30 pairs)
-  // Loss constants fitted end-to-end to 210 test-stand runs of a test-stand database (rpm and current at full and
+  // Loss constants fitted end-to-end to 210 test-stand runs (rpm and current at full and
   // half throttle, measured prop): measured losses are ~1.6x what datasheet Rm/Io predict (ESC, wiring, warm copper, load).
   rmFactor: 1.90,     // effective resistance (motor + ESC + leads) / datasheet Rm
   ioFactor: 2.0,      // loaded no-load loss / datasheet Io (14 matched motors: 2.4x)
