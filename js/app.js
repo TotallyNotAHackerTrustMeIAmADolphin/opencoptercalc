@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary, throttleLimit } from './config.js';
 import { RESULT_HELP, applyFieldHelp } from './help.js';
 import { tr, locale, initI18n } from './i18n.js';
 
@@ -359,11 +359,8 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
     (legend ? `<div class="legend">${legend}</div>` : '');
 }
 function drawCharts(s) {
-  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cv = $('#chart-volt'), cm = $('#chart-motor');
-  if (!s) { [ct, cp, cc, cv, cm].forEach(c => chart(c, [])); return; }
-  const tr = s.battery.hoverDischarge.trace;
-  chart(cv, [{ label: 'Zellspannung unter Last [V]', color: '#2e7d32', y0: 3, pts: tr.map(p => [p.min, p.cellV]) },
-             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tr.map(p => [p.min, p.I]) }], 'Flugzeit im Schwebeflug [min]');
+  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cm = $('#chart-motor');
+  if (!s) { [ct, cp, cc, cm].forEach(c => chart(c, [])); return; }
   // Range: flight time and distance over cruise speed; the band marks speeds within 5 % of the best range.
   const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000, f = s.flight;
   const km = pc.map(p => p.V * 3.6 * usable / p.I), best = Math.max(...km), inBand = pc.filter((p, i) => km[i] >= best * 0.95).map(p => p.V * 3.6);
@@ -382,16 +379,19 @@ function drawCharts(s) {
              { label: 'kritische Temp. 80 °C', color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], 'Motorstrom [A]', '',
         { marks: [{ x: s.max.Imotor, label: 'Volllast', color: '#2563eb' }, { x: peak.I, label: 'bester Wirkungsgrad', color: '#16a34a' },
                   { x: mm.maxCurrent_A, label: 'max. Strom', color: '#dc2626' }] });
-  const tc = s.curve;
+  const tc = s.curve, lim = throttleLimit(s, last.v);
   chart(ct, [{ label: 'Schub gesamt [g]', color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
-             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]');
+             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]', '',
+        { marks: [{ x: s.hover.throttle * 100, label: 'Schweben', color: '#16a34a' },
+                  ...(lim ? [{ x: lim.d * 100, label: `Dauerlimit ${lim.who}`, color: '#dc2626' }] : [])] });
   const pts = [];
   const maxPay = Math.max(50, s.flight.payloadMax_g);
   for (let i = 0; i <= 20; i++) {
-    const pay = maxPay * i / 20, r = simulate({ ...s.input, auw_g: s.input.auw_g + pay });
-    pts.push([pay, r.hover.feasible && r.hover.throttle <= 0.8 ? r.battery.flightHoverMin : NaN]);
+    const pay = maxPay * i / 20, r = simulate({ ...s.input, auw_g: s.input.auw_g + pay }), ok = r.hover.feasible && r.hover.throttle <= 0.8;
+    pts.push([pay, ok ? r.battery.flightHoverMin : NaN, ok ? r.hover.throttle * 100 : NaN]);
   }
-  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)', 'Schon ohne Zuladung über 80 % Schwebegas');
+  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts },
+             { label: 'Schwebegas [%]', color: '#64748b', pts: pts.map(p => [p[0], p[2]]) }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)', 'Schon ohne Zuladung über 80 % Schwebegas');
 }
 
 // ---------- persistence: share link + local saves ----------
