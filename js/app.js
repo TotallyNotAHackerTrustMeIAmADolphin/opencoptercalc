@@ -539,10 +539,29 @@ function initLibFile() {
   $('#lib-file-disconnect').onclick = async () => { await libHandle.set(null); location.reload(); };
 }
 function initLibrary() {
-  $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${d.label} (${db[k].length})</option>`).join('');
+  $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${d.label} (${db[k].length})</option>`).join('')
+    + `<option value="drones">Fertige Drohnen (${drones.length})</option>`;
   const field = c => `<label>${FIELD_LABELS[c] || c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`;
+  // ready-made drones (data/drones.json): a name links to their parts; a new one is proposed from what is set up in the configurator
+  const renderDrones = q => {
+    const rows = drones.filter(d => q.every(w => JSON.stringify(d).toLowerCase().includes(w)));
+    $('#lib-table').innerHTML = `<thead><tr><th>Drohne</th><th>weight_g</th><th>flightTime_min</th><th>Quelle</th></tr></thead><tbody>` +
+      rows.map(d => `<tr><td><a href="#" data-drone="${esc(d.id)}">${esc(droneName(d))}</a></td><td>${d.weight_g ?? ''}</td><td>${d.flightTime_min ?? ''}</td>
+        <td>${d.source ? `<a href="${esc(d.source)}" target="_blank" rel="noopener">↗</a>` : ''}</td></tr>`).join('') + '</tbody>';
+    for (const a of $$('#lib-table [data-drone]')) a.onclick = e => {
+      e.preventDefault(); const d = drones.find(x => x.id === a.dataset.drone);
+      restore({ ...fromLink(d.link), title: droneName(d) }); $('nav button[data-tab="config"]').click();
+    };
+    $('#custom-fields').innerHTML = `<p class="src" style="grid-column:1 / -1">${tr('Die Teile kommen aus dem Konfigurator: Drohne dort zusammenstellen, dann hier Name, Gewicht und Herstellerlink eintragen und vorschlagen.')}</p>`
+      + ['brand', 'model', 'weight_g', 'flightTime_min', 'source'].map(field).join('');
+    $('#custom-form button[type=submit]').hidden = true;
+    delete $('#custom-form').dataset.edit; $('#custom-editing').textContent = '';
+  };
   const render = () => {
-    const kind = $('#lib-kind').value, cols = KINDS[kind].cols, q = $('#lib-search').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const kind = $('#lib-kind').value, q = $('#lib-search').value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (kind === 'drones') return renderDrones(q);
+    $('#custom-form button[type=submit]').hidden = false;
+    const cols = KINDS[kind].cols;
     const rows = db[kind].filter(p => q.every(w => JSON.stringify(p).toLowerCase().includes(w)));
     $('#lib-table').innerHTML = `<thead><tr><th>Teil</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>Quelle</th></tr></thead><tbody>` +
       rows.map(p => `<tr><td>${KINDS[kind].name(p)}${p.custom ? '<span class="tag custom">eigen</span>' : ''}</td>${cols.map(c => `<td>${p[c] ?? ''}</td>`).join('')}
@@ -573,6 +592,11 @@ function initLibrary() {
     const { kind, p } = formPart(); delete p.id;
     // a link alone is enough: the maintainer fills in the values from the datasheet
     if (!p.source && !(p.brand && p.model)) return alert(tr('Bitte mindestens einen Link (Quelle) oder Marke und Modell angeben.'));
+    if (kind === 'drones') {
+      p.link = toLink(snapshot());
+      const body = `Neue fertige Drohne für \`data/drones.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nTeile im Rechner: ${location.origin + location.pathname}#${p.link}`;
+      return window.open(`${REPO}/issues/new?labels=neue-drohne&title=${encodeURIComponent(`Neue Drohne: ${`${p.brand || ''} ${p.model || ''}`.trim() || p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
+    }
     const body = `Neues Teil für \`data/${kind}.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nBitte Link zum Herstellerdatenblatt in \`source\` angeben.`;
     window.open(`${REPO}/issues/new?labels=neues-teil&title=${encodeURIComponent(`Neues Teil: ${p.brand || p.model ? `${p.brand || ''} ${p.model || ''}`.trim() : p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
   };

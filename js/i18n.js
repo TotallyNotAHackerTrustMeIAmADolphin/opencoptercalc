@@ -12,6 +12,8 @@ const EN = {
   'Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Typisch ca. 12 % Abweichung zu Herstellermessungen, Details im Tab Rechenmodell.':
     'Multicopter configurator and drive simulator. Open source, parts database in the repo. Typically about 12 % off manufacturer measurements, details in the Model tab.',
   'Konfigurator': 'Configurator', 'Teile-Bibliothek': 'Parts library', 'Rechenmodell': 'Model',
+  'Drohne': 'Drone', 'Die Teile kommen aus dem Konfigurator: Drohne dort zusammenstellen, dann hier Name, Gewicht und Herstellerlink eintragen und vorschlagen.':
+    'The parts come from the configurator: set the drone up there, then enter name, weight and manufacturer link here and propose it.',
   'Alle Angaben ohne Gewähr. Teiledaten aus Herstellerangaben, Quelle je Teil verlinkt. Fehler gefunden?':
     'No warranty. Part data from manufacturer specs, source linked per part. Found a mistake?',
   'Issue aufmachen': 'Open an issue',
