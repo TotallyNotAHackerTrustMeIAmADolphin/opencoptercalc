@@ -1,0 +1,50 @@
+[
+  {
+    "id": "betafpv-air65-ii-champion",
+    "brand": "BetaFPV",
+    "model": "Air65 II Champion",
+    "weight_g": 16.6,
+    "batteries": [
+      "betafpv-lava-ii-1s-280mah-95c-battery",
+      "betafpv-lava-ii-1s-320mah-95c-battery",
+      "betafpv-lava-1s-260mah-80c-battery",
+      "betafpv-lava-1s-300mah-75c-battery"
+    ],
+    "flightTime_min": 4.67,
+    "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
+    "link": "rotoren=4&bauform=Race&rahmen=betafpv-air65-champion-frame&motor=betafpv-0702-2026-champion-36000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=16.6&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
+  },
+  {
+    "id": "betafpv-air65-ii-racing",
+    "brand": "BetaFPV",
+    "model": "Air65 II Racing",
+    "weight_g": 17.7,
+    "batteries": [
+      "betafpv-lava-ii-1s-280mah-95c-battery",
+      "betafpv-lava-ii-1s-320mah-95c-battery",
+      "betafpv-lava-1s-260mah-80c-battery",
+      "betafpv-lava-1s-300mah-75c-battery"
+    ],
+    "flightTime_min": 4.5,
+    "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
+    "link": "rotoren=4&bauform=Race&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-racing-30000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.7&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
+  },
+  {
+    "id": "betafpv-air65-ii-freestyle",
+    "brand": "BetaFPV",
+    "model": "Air65 II Freestyle",
+    "weight_g": 17.8,
+    "batteries": [
+      "betafpv-lava-ii-1s-280mah-95c-battery",
+      "betafpv-lava-ii-1s-320mah-95c-battery",
+      "betafpv-lava-1s-260mah-80c-battery",
+      "betafpv-lava-1s-300mah-75c-battery"
+    ],
+    "flightTime_min": 5,
+    "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
+    "link": "rotoren=4&bauform=Race&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-freestyle-25000kv&prop=gemfan-1219s-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.8&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
+  }
+]

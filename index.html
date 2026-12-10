@@ -27,6 +27,8 @@
       <div class="card" id="card-general">
         <h2>Allgemein</h2>
         <label class="title-field">Titel der Konfiguration <input id="g-title" type="text" placeholder="z. B. Hexa 600 mit 8-Zoll-Props" maxlength="80"></label>
+        <select id="saved-configs" class="title-field"><option value="">Konfiguration laden…</option></select>
+        <p id="drone-info" class="src" hidden></p>
         <div class="grid3">
           <label>Rotoren <select id="g-rotors"><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
           <label>Anordnung <select id="g-coax"><option value="flat">flach</option><option value="coax">koaxial</option></select></label>
@@ -148,7 +150,6 @@
         <button id="btn-print" title="Öffnet den Druckdialog, dort „Als PDF speichern“ wählen">PDF exportieren</button>
         <button id="btn-export">Export (JSON)</button>
         <button id="btn-save">Konfiguration lokal speichern</button>
-        <select id="saved-configs"><option value="">gespeicherte Konfigurationen…</option></select>
       </div>
     </div>
   </div>

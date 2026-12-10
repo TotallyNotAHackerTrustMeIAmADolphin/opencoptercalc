@@ -30,6 +30,17 @@ for (const [kind, req] of Object.entries(REQ)) {
   });
 }
 
+test('data/drones.json: every part of a ready-made drone exists', async () => {
+  const { fromLink } = await import('../js/config.js');
+  const has = kind => new Set(JSON.parse(readFileSync(new URL(`../data/${kind}.json`, import.meta.url), 'utf8')).map(p => p.id));
+  const parts = Object.fromEntries(Object.keys(REQ).map(k => [k, has(k)]));
+  for (const d of JSON.parse(readFileSync(new URL('../data/drones.json', import.meta.url), 'utf8'))) {
+    assert.ok(d.id && d.brand && d.model && d.weight_g > 0 && /^https?:\/\//.test(d.source), `${d.id}: id, brand, model, weight_g, source`);
+    for (const [kind, p] of Object.entries(fromLink(d.link).parts)) assert.ok(parts[kind].has(p.id), `${d.id}: ${kind} ${p.id} fehlt`);
+    for (const b of [...d.batteries, d.flightTimeBattery].filter(Boolean)) assert.ok(parts.batteries.has(b), `${d.id}: Akku ${b} fehlt`);
+  }
+});
+
 test('props with a measured fit reproduce their source static Ct/Cp', async () => {
   const { propCoefficients } = await import('../js/physics.js');
   const props = JSON.parse(readFileSync(new URL("../data/props.json", import.meta.url), "utf8"));

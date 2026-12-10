@@ -8,19 +8,20 @@ const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencopterc
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
 
 const db = {};
-const $ = (s, el = document) => el.querySelector(s);
+let drones = []; // ready-made drones: name + share link of their parts (data/drones.json)
+const $ =(s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const num = v => (v === '' || v == null || Number.isNaN(+v)) ? null : +v;
 
 // ---------- data ----------
 async function loadDB() {
   const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
-  await Promise.all(Object.keys(KINDS).map(async k => {
+  await Promise.all([...Object.keys(KINDS).map(async k => {
     let list = []; // no-cache = revalidate: the parts data changes more often than the page
     try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no data for', k, e); }
     db[k] = [...list, ...(custom[k] || []).map(p => ({ ...p, custom: true }))];
     db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'de', { numeric: true }));
-  }));
+  }), (async () => { try { drones = await (await fetch(`data/drones.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no drones', e); } })()]);
 }
 const findPart = (kind, id) => db[kind]?.find(p => p.id === id);
 
@@ -345,6 +346,19 @@ function snapshot() {
   }
   return s;
 }
+// ---------- ready-made drones: listed with the saved configurations, they load their parts like a share link ----------
+const droneName = d => `${d.brand} ${d.model}`;
+const findDrone = t => drones.find(d => droneName(d) === t.trim());
+function showDrone() {
+  const d = findDrone($('#g-title').value), box = $('#drone-info');
+  box.hidden = !d;
+  if (!d) return;
+  const bat = id => esc(KINDS.batteries.name(findPart('batteries', id) || { brand: '', model: id }));
+  const ft = d.flightTime_min ? ` · ${tr('Flugzeit')} ${Math.floor(d.flightTime_min)}:${String(Math.round(d.flightTime_min % 1 * 60)).padStart(2, '0')} min ${tr('mit')} ${bat(d.flightTimeBattery)}` : '';
+  box.innerHTML = `${tr('Herstellerangabe')}: ${fmt(d.weight_g, 1)} g ${tr('ohne Akku')}${ft} · <a href="${esc(d.source)}" target="_blank" rel="noopener">${tr('Quelle')}</a><br>${tr('Empfohlene Akkus')}: ` +
+    d.batteries.map(id => `<button class="small" type="button" data-bat="${esc(id)}">${bat(id)}</button>`).join(' ');
+  for (const b of $$('[data-bat]', box)) b.onclick = () => { $('.card.part[data-kind="batteries"]')._set(b.dataset.bat, {}); recompute(); };
+}
 function restore(s) {
   $('#g-title').value = s.title || '';
   const put = (sel, v) => { if (v != null) $(sel).value = v; }; // a short link keeps the page defaults
@@ -354,7 +368,7 @@ function restore(s) {
   const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
   state.extras = s.extras || []; renderExtras();
   for (const card of $$('.card.part')) { const p = s.parts?.[card.dataset.kind]; if (p) card._set(p.id, p.edits); }
-  recompute();
+  showDrone(); recompute();
 }
 let hashTimer;
 function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', '#' + toLink(snapshot())), 300); }
@@ -362,9 +376,19 @@ function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(loc
 
 function initActions() {
   $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = 'Link kopiert ✓'; setTimeout(() => $('#btn-share').textContent = 'Link zu dieser Konfiguration kopieren', 1500); };
-  const fillSaved = () => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); $('#saved-configs').innerHTML = '<option value="">gespeicherte Konfigurationen…</option>' + Object.keys(saved).map(k => `<option>${k}</option>`).join(''); };
+  const fillSaved = () => {
+    const saved = Object.keys(JSON.parse(localStorage.getItem(LS_SAVED) || '{}')), group = (label, opts) => opts.length ? `<optgroup label="${tr(label)}">${opts.join('')}</optgroup>` : '';
+    $('#saved-configs').innerHTML = `<option value="">${tr('Konfiguration laden…')}</option>` +
+      group('Fertige Drohnen', drones.map(d => `<option value="drone:${esc(d.id)}">${esc(droneName(d))}</option>`)) +
+      group('Lokal gespeichert', saved.map(k => `<option value="saved:${esc(k)}">${esc(k)}</option>`));
+  };
   $('#btn-save').onclick = () => { const name = prompt(tr('Name der Konfiguration?'), $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
-  $('#saved-configs').onchange = e => { const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); if (saved[e.target.value]) restore(saved[e.target.value]); };
+  $('#saved-configs').onchange = e => {
+    const [type, key] = [e.target.value.split(':')[0], e.target.value.slice(e.target.value.indexOf(':') + 1)];
+    const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'), d = type === 'drone' && drones.find(x => x.id === key);
+    if (d) restore({ ...fromLink(d.link), title: droneName(d) }); else if (type === 'saved' && saved[key]) restore(saved[key]);
+  };
+  $('#g-title').addEventListener('input', showDrone);
   fillSaved();
   const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
   window.addEventListener('beforeprint', () => {
