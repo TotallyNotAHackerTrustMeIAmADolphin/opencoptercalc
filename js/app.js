@@ -99,8 +99,7 @@ function initPartCards() {
       state.parts[kind] = { id: p?.id || null, base };
       for (const inp of $$('[data-f]', card)) {
         const f = inp.dataset.f;
-        if (!keepEdits && base[f] != null) inp.value = base[f];
-        else if (!keepEdits && inp.tagName === 'INPUT' && f !== 'maxDischarge') inp.value = '';
+        if (!keepEdits) inp.value = base[f] ?? pageDefault(inp);
         inp.classList.remove('edited'); inp._own = false;
       }
       src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}${kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ' · <span class="tag est">Io/Rm geschätzt</span> aus Kv und Gewicht' : ''}`;
@@ -328,6 +327,8 @@ function drawCharts(s) {
 }
 
 // ---------- persistence: share link + local saves ----------
+// value a field has in the HTML (selected option / value attribute): the link leaves it out
+function pageDefault(inp) { return inp.tagName === 'SELECT' ? ([...inp.options].find(o => o.defaultSelected) || inp.options[0])?.value ?? '' : inp.defaultValue; }
 function snapshot() {
   const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
     misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: state.extras, parts: {} };
@@ -336,7 +337,7 @@ function snapshot() {
     // only values that differ from the database part: the rest follows the database when it improves
     for (const inp of $$('[data-f]', card)) {
       const v = inp.tagName === 'SELECT' ? selVal(inp) : inp.value;
-      if (v !== '' && v != null && (base[inp.dataset.f] == null || String(base[inp.dataset.f]) !== String(v))) edits[inp.dataset.f] = v;
+      if (v !== '' && v != null && String(base[inp.dataset.f] ?? pageDefault(inp)) !== String(v)) edits[inp.dataset.f] = v;
     }
     s.parts[kind] = { id, edits };
   }
