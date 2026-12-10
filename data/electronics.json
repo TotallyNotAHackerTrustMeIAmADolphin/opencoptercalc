@@ -96,6 +96,17 @@
     "source": "https://docs.px4.io/main/en/flight_controller/kakuteh7v2.html"
   },
   {
+    "id": "tbs-lucid-h7-fc",
+    "brand": "TBS",
+    "model": "Lucid H7 Flight Controller",
+    "category": "fc",
+    "weight_g": 7,
+    "power_W": 1,
+    "voltage": "3-8S (9-36V)",
+    "note": "TBS page: 200 mA @ 5 V with Betaflight (150 mA with ArduPilot) -> power_W 1. Weight not on TBS page; 7 g from RMRC listing (V2), TBS manual says 4 g: https://www.readymaderc.com/products/details/86997-tbs-lucid-h7-flight-controller-v2-icm42688",
+    "source": "https://team-blacksheep.com/products/prod:lucid_h7"
+  },
+  {
     "id": "holybro-pixhawk-6c",
     "brand": "Holybro",
     "model": "Pixhawk 6C (Aluminum Case)",
@@ -285,6 +296,16 @@
     "voltage": "5V",
     "note": "weight 'about 32 g with case'; current is 'under 150 mA at 5 V' (upper bound)",
     "source": "https://docs.px4.io/main/en/gps_compass/gps_holybro_m8n_m9n.html"
+  },
+  {
+    "id": "tbs-m10q-gps",
+    "brand": "TBS",
+    "model": "M10Q GPS (with QMC5883 compass)",
+    "category": "gps",
+    "weight_g": 13.5,
+    "voltage": "5V",
+    "note": "25 x 25 x 7.7 mm; current draw not published (retailer data, TBS page needs login)",
+    "source": "https://www.readymaderc.com/products/details/86501-tbs-m10q-gps-receiver-with-glonass"
   },
   {
     "id": "gopro-hero13-black",
