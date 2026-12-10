@@ -11,7 +11,7 @@ Die Teile-Bibliothek liegt als JSON in `data/` (eine Datei pro Teile-Art). Jeder
 |---|---|---|
 | motors.json | `kv`, `weight_g` | `io_A`, `io_V`, `rm_ohm`, `maxCurrent_A`, `maxPower_W`, `poles`, `stator` |
 | props.json | `diameter_in`, `pitch_in`, `blades` | `weight_g`, `material`, `family` (`fpv`/`multirotor`), `pConst`, `tConst` |
-| batteries.json | `cells_s`, `capacity_mAh` (ganzes Pack), `weight_g` | `cells_p`, `chemistry`, `c_cont`, `c_burst`, `cellVoltage_nom`, `ri_cell_ohm`, `connector` |
+| batteries.json | `cells_s`, `capacity_mAh` (ganzes Pack), `weight_g` | `cells_p`, `chemistry`, `c_cont`, `c_burst`, `cellVoltage_nom`, `ri_cell_ohm`, `connector`, `droneCAN` (true = Pack meldet sich per DroneCAN beim Flugcontroller, false = nein, weglassen = unbekannt) |
 | escs.json | `contCurrent_A`, `weight_g` | `motorsPerUnit`, `burstCurrent_A`, `cells`, `ri_ohm`, `integrated` (true = Regler im Antrieb verbaut, Gewicht steckt im Motor-Eintrag, dann `weight_g: 0`) |
 | frames.json | `wheelbase_mm`, `weight_g` | `arms`, `maxProp_in`, `type` |
 | electronics.json | `weight_g` | `category`, `power_W`, `current_A`, `voltage` |
