@@ -256,7 +256,7 @@ function recompute() {
   renderKpis(sim, auw);
   renderDetails(sim);
   drawCharts(sim);
-  $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
+  $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${t}</div>`).join('');
   const title = $('#g-title').value.trim();
   document.title = (title ? title + ' – ' : '') + tr('OpenCopterCalc – Multikopter-Konfigurator & Simulator');
   saveHash();
