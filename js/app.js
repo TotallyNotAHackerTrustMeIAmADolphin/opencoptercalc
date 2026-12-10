@@ -414,6 +414,13 @@ function initActions() {
     const [type, key] = [e.target.value.split(':')[0], e.target.value.slice(e.target.value.indexOf(':') + 1)];
     const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'), d = type === 'drone' && drones.find(x => x.id === key);
     if (d) restore({ ...fromLink(d.link), title: droneName(d) }); else if (type === 'saved' && saved[key]) restore(saved[key]);
+    $('#btn-del-saved').hidden = type !== 'saved';
+  };
+  $('#btn-del-saved').onclick = () => {
+    const key = $('#saved-configs').value.replace(/^saved:/, '');
+    if (!confirm(tr('Gespeicherte Konfiguration löschen?') + `\n${key}`)) return;
+    const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); delete saved[key]; localStorage.setItem(LS_SAVED, JSON.stringify(saved));
+    fillSaved(); $('#btn-del-saved').hidden = true;
   };
   $('#g-title').addEventListener('input', showDrone);
   fillSaved();

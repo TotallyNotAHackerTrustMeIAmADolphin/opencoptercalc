@@ -16,7 +16,7 @@ const EN = {
     'No warranty. Part data from manufacturer specs, source linked per part. Found a mistake?',
   'Issue aufmachen': 'Open an issue',
   // general and environment
-  'Allgemein': 'General', 'Titel der Konfiguration': 'Configuration title', 'z. B. Hexa 600 mit 8-Zoll-Props': 'e.g. Hexa 600 with 8-inch props', 'Konfiguration laden…': 'Load configuration…', 'Fertige Drohnen': 'Ready-made drones', 'Lokal gespeichert': 'Saved locally', 'Herstellerangabe': 'Manufacturer data', 'ohne Akku': 'without battery', 'Empfohlene Akkus': 'Recommended batteries', 'mit': 'with', 'Flugzeit': 'Flight time',
+  'Allgemein': 'General', 'Titel der Konfiguration': 'Configuration title', 'z. B. Hexa 600 mit 8-Zoll-Props': 'e.g. Hexa 600 with 8-inch props', 'Konfiguration laden…': 'Load configuration…', 'Fertige Drohnen': 'Ready-made drones', 'Lokal gespeichert': 'Saved locally', 'Gespeicherte löschen': 'Delete saved', 'Gespeicherte Konfiguration löschen?': 'Delete saved configuration?', 'Herstellerangabe': 'Manufacturer data', 'ohne Akku': 'without battery', 'Empfohlene Akkus': 'Recommended batteries', 'mit': 'with', 'Flugzeit': 'Flight time',
   'Rotoren': 'Rotors', 'eigener Wert…': 'custom value…', 'Anordnung': 'Layout', 'flach': 'flat', 'koaxial': 'coaxial',
   'Getriebe': 'Gear ratio', 'Bauform (Luftwiderstand)': 'Body shape (drag)', 'windschnittig': 'low drag', 'mit Haube': 'with fairing',
   'mit kleinem Gimbal': 'with small gimbal', 'mit großem Gimbal': 'with large gimbal', 'mit Ducts (Whoop)': 'with ducts (whoop)',
