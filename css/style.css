@@ -13,7 +13,7 @@ body { margin:0; font:14px/1.45 "Segoe UI Variable", "Segoe UI", system-ui, -app
 /* header */
 header { background:var(--ink); color:#fff; padding:18px 24px 0; }
 header > * { max-width:1500px; margin-left:auto; margin-right:auto; }
-h1 { margin:0; font:600 21px var(--f-head); text-transform:uppercase; letter-spacing:.09em; display:flex; align-items:center; gap:10px; }
+h1 { margin:0; font:600 23px var(--f-head); letter-spacing:.02em; display:flex; align-items:center; gap:10px; }
 h1::before { content:""; width:26px; height:26px; border-radius:50%; flex:none; background:
   radial-gradient(circle, var(--ink) 0 3px, transparent 4px),
   conic-gradient(from 20deg, var(--accent) 0 60deg, transparent 0 90deg, var(--accent) 0 150deg, transparent 0 180deg, var(--accent) 0 240deg, transparent 0 270deg, var(--accent) 0 330deg, transparent 0); }
