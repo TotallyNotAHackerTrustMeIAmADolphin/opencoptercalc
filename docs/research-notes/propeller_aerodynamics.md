@@ -237,3 +237,18 @@ Ergebnis: Große Carbon-Props landen bei tConst ≈ 1,0–1,3 und pConst ≈ 0,8
 Eingetragen sind vorerst nur die Hobbywing-MFP-Props (30x11, 34x11, 36x19, 43x14, 56x20). Bei den T-Motor-G- und KDE-Props verbessert der Fit den Strom (mittlere Abweichung bei 50 % Gas 40 → 21 %, bei 100 % 76 → 50 %). Der Vollgas-Schub wird aber zu hoch (17 → 47 %). Ursache ist das Motormodell: Mit gemessenem Prop sagt es bei Vollgas 10–30 % zu viel Drehzahl voraus. Der effektive Widerstand (Gas·U − U/min/Kv)/I_Motor liegt in den Messungen 3–10× über dem Datenblatt-Rm (z. B. U15 II 80 Kv: 0,091 Ω statt 0,017 Ω). Bisher haben sich der zu leichte Standard-Prop und das zu starke Motormodell gegenseitig aufgehoben. Erst wenn das Motormodell bei Vollgas korrigiert ist, kommen die übrigen Fits in die DB.
 
 Offen: ob die Lücke am Regler liegt (100 % Gas ≠ 100 % Tastgrad, FOC-Timing), am Prüfstand (Zuleitung) oder an zu hoch angegebenen Kv-Werten. Der Kv-Ansatz allein erklärt sie nicht: Beim U15 II ergibt sich bei 50 % Gas ein effektiver Kv von 76, bei 100 % von 66.
+
+### Nachtrag: Vollgas-Korrektur im Motormodell (2026-12-10)
+
+Ein Ausgleich über alle 124 Prüfstandszeilen mit Io/Rm zeigt: Die Lücke ist kein Widerstand. Ein Modell U/min/Kv = dMax·d·U − k·I·Rm ergibt bei Vollgas k ≈ 0 und dMax ≈ 0,73–0,86 je Hersteller (T-Motor 0,72, KDE 0,85, MAD 0,86). Der Fehlbetrag wächst mit dem Gas: Bei 50 % liegt der effektive Tastgrad bei 0,93·d, bei 100 % bei 0,82. Das Modell rechnet jetzt mit d_eff = d·(1 − 0,17·d^1,4) und Akkustrom = d_eff·I_Motor (wie ein lastabhängig kleinerer Kv, keine Zusatzwärme im Regler; die Variante „Verlust im Regler“ trifft den Strom schlechter). Die Ursache bleibt offen (Regler-Maximaltastgrad, FOC-Feldschwächung, Ankerrückwirkung); die Prüfstandsspannungen sind gemessen, ein Zuleitungsabfall erklärt es also nicht.
+
+Mit der Korrektur sind alle gleichnamigen T-Motor-, KDE- und Hobbywing-Props gefittet (22 Einträge). Ergebnis `node tests/thrust-validate.mjs`, Mittelwert / mittlerer Betrag:
+
+| | Schub | Strom | Drehzahl |
+|---|---|---|---|
+| vorher, Vollgas | +17 / 18 % | +72 / 72 % | +18 / 18 % |
+| jetzt, Vollgas | −3 / 13 % | −8 / 14 % | +1 / 6 % |
+| vorher, Teillast | −3 / 11 % | +34 / 36 % | +7 / 9 % |
+| jetzt, Teillast | 0 / 14 % | +1 / 17 % | +1 / 6 % |
+
+Die Hobbywing-Komplettantriebe (Io/Rm geschätzt) treffen jetzt bei Vollgas Schub −10 bis +14 % statt +28 bis +62 % (Ausreißer X9 110 Kv). Der Referenzrechner-Abgleich in `tests/compare.mjs` rechnet mit `dutyLoss: 0`, weil Referenzrechner diesen Term nicht hat.

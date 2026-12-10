@@ -149,8 +149,8 @@ export function matchPart(v, opt, kind, p) {
   const maxD = v.frame.maxProp_in || (!v.frame.wheelbase_mm && v.prop.diameter_in) || Infinity;
   // Full throttle is short: allowed up to the datasheet burst value, else twice the continuous rating (rule of thumb).
   const { motor: m, esc: e, batt: b } = v2, under = (x, lim) => !(lim > 0) || x <= lim;
-  const burstOk = under(s.max.I, 2 * m.maxCurrent_A) && under(s.max.pin, 2 * m.maxPower_W)
-    && under(s.max.I, e.burstCurrent_A || 2 * e.contCurrent_A) && under(s.battery.loadC, b.c_burst || 2 * b.c_cont);
+  const burstOk = under(s.max.Imotor, 2 * m.maxCurrent_A) && under(s.max.pin, 2 * m.maxPower_W)
+    && under(s.max.Imotor, e.burstCurrent_A || 2 * e.contCurrent_A) && under(s.battery.loadC, b.c_burst || 2 * b.c_cont);
   const ok = s.hover.feasible && s.hover.throttle <= 0.65 && tw >= 2 && v2.prop.diameter_in <= maxD && burstOk
     && !r.warn.some(([l, t]) => l === 'bad' && !/Vollgas|Akkulast/.test(t));
   return { min: s.battery.flightHoverMin, tw, ok };
@@ -162,9 +162,9 @@ function warnings(s, v, w) {
   else if (s.hover.throttle > 0.8) w.push(['bad', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: keine Reserve zum Steuern (Ziel < 60 %).`]);
   else if (s.hover.throttle > 0.65) w.push(['warn', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: wenig Reserve.`]);
   if (s.total.thrustWeight < 2) w.push(['warn', `Schub/Gewicht ${fmt(s.total.thrustWeight, 1)}: für sicheres Fliegen mind. 2 empfohlen.`]);
-  if (m.maxCurrent_A && s.max.I > m.maxCurrent_A) w.push(['bad', `Motorstrom bei Vollgas ${fmt(s.max.I)} A > Motor-Maximum ${m.maxCurrent_A} A.`]);
+  if (m.maxCurrent_A && s.max.Imotor > m.maxCurrent_A) w.push(['bad', `Motorstrom bei Vollgas ${fmt(s.max.Imotor)} A > Motor-Maximum ${m.maxCurrent_A} A.`]);
   if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
-  if (v.esc.contCurrent_A && s.max.I > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.I)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
+  if (v.esc.contCurrent_A && s.max.Imotor > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.Imotor)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
   if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', `Akkulast ${fmt(s.battery.loadC)} C > Dauer-C-Rate ${v.batt.c_cont} C.`]);
   for (const [who, cells] of [['Motors', m.cells], ['Reglers', v.esc.cells]]) {
     const max = cells && Math.max(...String(cells).match(/\d+/g) || []);

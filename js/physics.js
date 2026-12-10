@@ -12,6 +12,8 @@ export const K = {
   staticCt: 0.80,     // Ct at full-throttle operating points relative to hover Ct
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
   rmFactor: 1.086,    // effective winding resistance / datasheet Rm (wires, contacts, warm copper)
+  dutyLoss: 0.17,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: fitted to 124 manufacturer
+  dutyExp: 1.4,      // test-stand rows (tests/thrust-tests.json, rpm at full throttle ~17 % below d*V*Kv); Referenzrechner has no such term
   ioExp: 0.3,         // Io(rpm) = io * (rpm / (kv*ioV))^ioExp
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
@@ -96,14 +98,15 @@ export function simulate(cfg, k = K) {
 
   // Full-throttle point: all motors at the same current, battery sags under total load.
   function fullThrottle(c = pc.stat) {
-    const current = rpm => (voc - riPack * iAcc - rpm / m.kv) / (R + rEsc + riPack * rot);
+    const de = 1 - k.dutyLoss; // battery current = de * motor current
+    const current = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
     const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * voc);
-    const I = current(rpm);
+    const Imotor = current(rpm), I = de * Imotor;
     const vBat = voc - riPack * (rot * I + iAcc);
     const vEsc = vBat - I * rEsc;
     const pout = propPower(rpm, c);
     const pin = vEsc * I;
-    return { rpm, I, vBat, v: vEsc, pin, pout, eff: pout / pin, thrust_g: propThrust(rpm, c) / G * 1000,
+    return { rpm, I, Imotor, vBat, v: vEsc, pin, pout, eff: pout / pin, thrust_g: propThrust(rpm, c) / G * 1000,
              temp: temp(pin - pout), rHot: R };
   }
 
@@ -113,22 +116,25 @@ export function simulate(cfg, k = K) {
     const vm = rpm / m.kv + Im * R;
     let vIn = voc, d = 1, Ibat = Im;
     for (let i = 0; i < 50; i++) {
-      d = vm / vIn;
+      d = vm / vIn; // effective duty; the throttle returned below inverts dutyLoss
       Ibat = d * Im;
       vIn = voc - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
     }
     const pin = vIn * Ibat;
-    return { rpm, I: Ibat, Imotor: Im, v: vIn, vBat: vIn + rEsc * Ibat, throttle: d, pin, pout, eff: pout / pin, temp: temp(pin - pout) };
+    const throttle = d < 1 - k.dutyLoss ? solve(x => effDuty(x) - d, 0, 1) : d / (1 - k.dutyLoss);
+    return { rpm, I: Ibat, Imotor: Im, v: vIn, vBat: vIn + rEsc * Ibat, throttle, pin, pout, eff: pout / pin, temp: temp(pin - pout) };
   }
 
   const max = fullThrottle();
+  function effDuty(d) { return d * (1 - k.dutyLoss * Math.pow(d, k.dutyExp)); }
 
   // Test-stand curve: static thrust/current over throttle (duty d), all motors equal.
   const curve = [];
   for (let d = 0.1; d <= 1.0001; d += 0.05) {
-    const Im = rpm => (d * (voc - riPack * iAcc) - rpm / m.kv) / (R + d * d * (riPack * rot + rEsc));
+    const de = effDuty(d);
+    const Im = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (riPack * rot + rEsc));
     const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * voc * d);
-    const Ibat = d * Im(rpm), pout = propPower(rpm, pc.stat);
+    const Ibat = de * Im(rpm), pout = propPower(rpm, pc.stat);
     curve.push({ throttle: d, rpm, thrust_g: propThrust(rpm, pc.stat) / G * 1000, Itotal: Ibat * rot + iAcc, Imotor: Im(rpm), pout });
   }
 

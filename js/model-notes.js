@@ -48,9 +48,10 @@ Gütegrad FM = ${K.fm0}·TConst^1,5 / PConst. Schub T = C<sub>t</sub>·ρ·n²·
 <h3>3. Schwebeflug</h3>
 <p>Schub je Rotor = Abfluggewicht / Rotoren. Wellenleistung nach Strahltheorie P = T^1,5 / √(2ρA) / FM.
 Der Regler arbeitet mit PWM: Motorstrom I<sub>m</sub> = Drehmoment/K<sub>t</sub> + I<sub>0</sub>, Motorspannung U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
-Gas = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = Gas·I<sub>m</sub>.</p>
+effektiver Tastgrad d<sub>eff</sub> = U<sub>m</sub>/U<sub>Akku</sub>, Akkustrom = d<sub>eff</sub>·I<sub>m</sub>.
+Gas d folgt aus d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), angepasst an Hersteller-Prüfstände, die bei Vollgas rund 17 % weniger Drehzahl messen als Gas·U·Kv.</p>
 <h3>4. Vollgas</h3>
-<p>Volle Akkuspannung minus Spannungsabfall in Akku (R<sub>i</sub>) und Regler. Die Drehzahl ergibt sich aus dem Gleichgewicht
+<p>Akkuspannung minus Spannungsabfall in Akku (R<sub>i</sub>) und Regler, davon wirksam (1 − ${K.dutyLoss}). Die Drehzahl ergibt sich aus dem Gleichgewicht
 von Motor- und Propellermoment (statische Beiwerte: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
 <p>R = Rm·${K.rmFactor} (Zuleitungen, warmes Kupfer). Leerlaufstrom wächst mit der Drehzahl: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.
@@ -96,9 +97,10 @@ Figure of merit FM = ${K.fm0}·TConst^1.5 / PConst. Thrust T = C<sub>t</sub>·ρ
 <h3>3. Hover</h3>
 <p>Thrust per rotor = takeoff weight / rotors. Shaft power from momentum theory P = T^1.5 / √(2ρA) / FM.
 The ESC works with PWM: motor current I<sub>m</sub> = torque/K<sub>t</sub> + I<sub>0</sub>, motor voltage U<sub>m</sub> = n/Kv + I<sub>m</sub>·R,
-throttle = U<sub>m</sub>/U<sub>battery</sub>, battery current = throttle·I<sub>m</sub>.</p>
+effective duty d<sub>eff</sub> = U<sub>m</sub>/U<sub>battery</sub>, battery current = d<sub>eff</sub>·I<sub>m</sub>.
+Throttle d follows from d<sub>eff</sub> = d·(1 − ${K.dutyLoss}·d<sup>${K.dutyExp}</sup>), fitted to manufacturer test stands, which measure about 17 % less rpm at full throttle than throttle·U·Kv.</p>
 <h3>4. Full throttle</h3>
-<p>Full battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC. The speed follows from the balance
+<p>Battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC, of which (1 − ${K.dutyLoss}) is effective. The speed follows from the balance
 of motor and prop torque (static coefficients: C<sub>t</sub>·${K.staticCt}, C<sub>p</sub>·${K.staticCp}).</p>
 <h3>5. Motor</h3>
 <p>R = Rm·${K.rmFactor} (leads, warm copper). No-load current grows with speed: I<sub>0</sub>(n) = I<sub>0</sub>·(n/(Kv·U<sub>I0</sub>))^${K.ioExp}.

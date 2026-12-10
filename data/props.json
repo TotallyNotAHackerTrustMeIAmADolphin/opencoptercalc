@@ -578,7 +578,11 @@
     "weight_g": 14.5,
     "material": "carbon fiber (CF + epoxy)",
     "family": "multirotor",
-    "source": "https://store.tmotor.com/product/polish-carbon-fiber-12x4-prop.html"
+    "source": "https://store.tmotor.com/product/polish-carbon-fiber-12x4-prop.html",
+    "tConst": 1.35,
+    "pConst": 1.316,
+    "fitSource": "https://www.premium-modellbau.de/t-motor-antigravity-brushless-motor-mn2806-evo-650kv",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 4 manufacturer test-stand rows (t-motor-antigravity-mn2806-evo-650kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-p13x4.4",
@@ -590,7 +594,11 @@
     "weight_g": 14.2,
     "material": "carbon fiber (CF + epoxy)",
     "family": "multirotor",
-    "source": "https://store.tmotor.com/product/polish-carbon-fiber-13x4_4-prop.html"
+    "source": "https://store.tmotor.com/product/polish-carbon-fiber-13x4_4-prop.html",
+    "tConst": 1.195,
+    "pConst": 1.084,
+    "fitSource": "https://www.premium-modellbau.de/t-motor-antigravity-brushless-motor-mn2806-evo-650kv",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 4 manufacturer test-stand rows (t-motor-antigravity-mn2806-evo-650kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-p14x4.8",
@@ -3306,7 +3314,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 68 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g26x8_5-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g26x8_5-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.237,
+    "pConst": 0.937,
+    "fitSource": "https://store.tmotor.com/product/mn705-s-kv125-motor-navigator-type.html https://store.tmotor.com/product/mn801-s-kv120-motor-navigator-type.html https://store.tmotor.com/product/mn805-s-kv120-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 10 manufacturer test-stand rows (t-motor-mn705-s-125kv, t-motor-mn705-s-140kv, t-motor-mn705-s-260kv, t-motor-mn801-s-150kv, t-motor-mn805-s-170kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g27x8.8",
@@ -3320,7 +3332,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 65 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g27x8_8-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g27x8_8-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.24,
+    "pConst": 1.058,
+    "fitSource": "https://store.tmotor.com/product/u8-v2-lite-u-efficiency.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (t-motor-u8-ii-lite-100kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g28x9.2",
@@ -3334,7 +3350,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 85 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g28x9_2-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g28x9_2-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.184,
+    "pConst": 0.902,
+    "fitSource": "https://store.tmotor.com/product/u8-lite-kv100-u-efficiency.html https://store.tmotor.com/product/u8lite-l-kv110-u-efficiency.html https://store.tmotor.com/product/u8-v2-u-efficiency-kv85.html https://store.tmotor.com/product/mn8012-motor-antigravity-type.html https://store.tmotor.com/product/mn801-s-kv120-motor-navigator-type.html https://store.tmotor.com/product/mn805-s-kv120-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 18 manufacturer test-stand rows (t-motor-u8-lite-85kv, t-motor-u8-lite-100kv, t-motor-u8-lite-150kv, t-motor-u8-lite-190kv, t-motor-u8-lite-l-110kv, t-motor-u8-ii-150kv, t-motor-antigravity-mn8012-100kv, t-motor-mn801-s-120kv, t-motor-mn805-s-150kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g29x9.5",
@@ -3348,7 +3368,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 95 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g29x9_9-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g29x9_9-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.26,
+    "pConst": 0.99,
+    "fitSource": "https://store.tmotor.com/product/u8lite-l-kv110-u-efficiency.html https://store.tmotor.com/product/mn8014-motor-antigravity-type.html https://store.tmotor.com/product/mn8017-motor-antigravity-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 6 manufacturer test-stand rows (t-motor-u8-lite-l-95kv, t-motor-antigravity-mn8014-100kv, t-motor-antigravity-mn8017-120kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g30x10.5",
@@ -3362,7 +3386,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 97 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g30x10_5-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g30x10_5-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.288,
+    "pConst": 1.019,
+    "fitSource": "https://store.tmotor.com/product/u12-v2-kv60-u-efficiency.html https://store.tmotor.com/product/u13-v2-kv65-motor-u-power.html https://store.tmotor.com/product/P80-v3-pin-kv100-p-type.html https://store.tmotor.com/product/mn1005-v2-motor-antigravity-type.html https://store.tmotor.com/product/mn805-s-kv120-motor-navigator-type.html https://store.tmotor.com/product/v10-vtol-motor.html https://store.tmotor.com/product/v10l-vtol-motor.html https://store.tmotor.com/product/vl1032-big-drone-motor-for-heavy-lift-uavs.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 20 manufacturer test-stand rows (t-motor-u12-ii-120kv, t-motor-u12-ii-60kv, t-motor-u13-ii-65kv, t-motor-p80-iii-100kv, t-motor-p80-iii-120kv, t-motor-antigravity-mn1005-v2-0-90kv, t-motor-mn805-s-120kv, t-motor-v10-160kv, t-motor-v10l-170kv, t-motor-vl1032-180kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g32x11",
@@ -3376,7 +3404,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 107 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g32x11prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g32x11prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.188,
+    "pConst": 0.894,
+    "fitSource": "https://store.tmotor.com/product/u13-v2-kv65-motor-u-power.html https://store.tmotor.com/product/mn1010-kv90-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 6 manufacturer test-stand rows (t-motor-u13-ii-130kv, t-motor-mn1010-90kv, t-motor-mn1010-135kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g34x11.5",
@@ -3390,7 +3422,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 130 g (±5 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g34x11_5-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g34x11_5-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.17,
+    "pConst": 0.846,
+    "fitSource": "https://store.tmotor.com/product/mn1015-motor-navigator-type.html https://store.tmotor.com/product/mn1018-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 4 manufacturer test-stand rows (t-motor-mn1015-70kv, t-motor-mn1018-72kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g36x11.5",
@@ -3404,7 +3440,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 193 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g36x11_5-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g36x11_5-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.292,
+    "pConst": 1.011,
+    "fitSource": "https://store.tmotor.com/product/u15-v2-motor-u-power-kv80.html https://store.tmotor.com/product/mn1115-multirotor-uav-motor.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 6 manufacturer test-stand rows (t-motor-u15-ii-100kv, t-motor-mn1115-110kv, t-motor-mn1115-130kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g40x13.1",
@@ -3418,7 +3458,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 237 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/g40x13_1-prop-2pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g40x13_1-prop-2pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.229,
+    "pConst": 0.985,
+    "fitSource": "https://store.tmotor.com/product/u15-v2-motor-u-power-kv80.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (t-motor-u15-ii-80kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-p19x5.7",
@@ -3446,7 +3490,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"Weight(Single Blade)\" 56 g (±2 g); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/polish-carbon-fiber-24x7_2-10mm-hole-prop.html"
+    "source": "https://store.tmotor.com/product/polish-carbon-fiber-24x7_2-10mm-hole-prop.html",
+    "tConst": 1.138,
+    "pConst": 0.912,
+    "fitSource": "https://store.tmotor.com/product/mn7005-kv115-motor-antigravity-type.html https://store.tmotor.com/product/mn701-s-kv135-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 8 manufacturer test-stand rows (t-motor-antigravity-mn7005-115kv, t-motor-antigravity-mn7005-230kv, t-motor-mn701-s-135kv, t-motor-mn701-s-280kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-p27x8.1",
@@ -3977,7 +4025,11 @@
     "material": "carbon fiber (CF + epoxy), glossy",
     "family": "multirotor",
     "note": "page lists 41 g per single blade; weight_g = 2 x blade, excludes hub/adapter",
-    "source": "https://store.tmotor.com/product/g26x8_5-prop-4pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g26x8_5-prop-4pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.237,
+    "pConst": 0.937,
+    "fitSource": "https://store.tmotor.com/product/mn705-s-kv125-motor-navigator-type.html https://store.tmotor.com/product/mn801-s-kv120-motor-navigator-type.html https://store.tmotor.com/product/mn805-s-kv120-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 10 manufacturer test-stand rows (t-motor-mn705-s-125kv, t-motor-mn705-s-140kv, t-motor-mn705-s-260kv, t-motor-mn801-s-150kv, t-motor-mn805-s-170kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g27x8.8-4pcs-separate-blades",
@@ -3990,7 +4042,11 @@
     "material": "carbon fiber (CF + epoxy), glossy",
     "family": "multirotor",
     "note": "page lists 47 g per single blade; weight_g = 2 x blade, excludes hub/adapter",
-    "source": "https://store.tmotor.com/product/g27-8_8-prop-4pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g27-8_8-prop-4pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.24,
+    "pConst": 1.058,
+    "fitSource": "https://store.tmotor.com/product/u8-v2-lite-u-efficiency.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (t-motor-u8-ii-lite-100kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g28x9.2-4pcs-separate-blades",
@@ -4003,7 +4059,11 @@
     "material": "carbon fiber (CF + epoxy), glossy",
     "family": "multirotor",
     "note": "page lists 50 g per single blade; weight_g = 2 x blade, excludes hub/adapter",
-    "source": "https://store.tmotor.com/product/g28x9_2-prop-4pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g28x9_2-prop-4pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.184,
+    "pConst": 0.902,
+    "fitSource": "https://store.tmotor.com/product/u8-lite-kv100-u-efficiency.html https://store.tmotor.com/product/u8lite-l-kv110-u-efficiency.html https://store.tmotor.com/product/u8-v2-u-efficiency-kv85.html https://store.tmotor.com/product/mn8012-motor-antigravity-type.html https://store.tmotor.com/product/mn801-s-kv120-motor-navigator-type.html https://store.tmotor.com/product/mn805-s-kv120-motor-navigator-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 18 manufacturer test-stand rows (t-motor-u8-lite-85kv, t-motor-u8-lite-100kv, t-motor-u8-lite-150kv, t-motor-u8-lite-190kv, t-motor-u8-lite-l-110kv, t-motor-u8-ii-150kv, t-motor-antigravity-mn8012-100kv, t-motor-mn801-s-120kv, t-motor-mn805-s-150kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-g29x9.5-4pcs-separate-blades",
@@ -4016,7 +4076,11 @@
     "material": "carbon fiber (CF + epoxy), glossy",
     "family": "multirotor",
     "note": "page lists 52 g per single blade; weight_g = 2 x blade, excludes hub/adapter",
-    "source": "https://store.tmotor.com/product/g29x9_5-prop-4pcs-1pair-glossy-carbon-fiber.html"
+    "source": "https://store.tmotor.com/product/g29x9_5-prop-4pcs-1pair-glossy-carbon-fiber.html",
+    "tConst": 1.26,
+    "pConst": 0.99,
+    "fitSource": "https://store.tmotor.com/product/u8lite-l-kv110-u-efficiency.html https://store.tmotor.com/product/mn8014-motor-antigravity-type.html https://store.tmotor.com/product/mn8017-motor-antigravity-type.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 6 manufacturer test-stand rows (t-motor-u8-lite-l-95kv, t-motor-antigravity-mn8014-100kv, t-motor-antigravity-mn8017-120kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "t-motor-fa15.2x5",
@@ -4466,7 +4530,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 33.5 g. X6 Plus prop",
-    "source": "https://www.hobbywing.com/en/products/mfp-24x80"
+    "source": "https://www.hobbywing.com/en/products/mfp-24x80",
+    "tConst": 1.378,
+    "pConst": 1.088,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotor-x6-plus269",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x6-plus-150kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-mfp-30x11-folding",
@@ -4831,7 +4899,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists 52.9 g/blade; weight_g = 2 x blade, excludes blade adapter",
-    "source": "https://www.kdedirect.com/products/kde-cf305-dp"
+    "source": "https://www.kdedirect.com/products/kde-cf305-dp",
+    "tConst": 1.044,
+    "pConst": 1.054,
+    "fitSource": "https://cdn.shopify.com/s/files/1/0496/8205/files/KDE10218-105kV.pdf",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (kde-10218xf-105): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power; geometric mean, rho 1.184"
   },
   {
     "id": "kde-direct-kde-cf155-tp",
