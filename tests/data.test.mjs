@@ -20,7 +20,7 @@ for (const [kind, req] of Object.entries(REQ)) {
       assert.ok(!ids.has(p.id), `${at}: doppelte id`); ids.add(p.id);
       assert.ok(p.brand && p.model, `${at}: brand und model fehlen`);
       assert.match(p.source || '', /^https?:\/\//, `${at}: source-URL fehlt`);
-      for (const k of req) assert.ok(typeof p[k] === 'number' && p[k] > 0, `${at}: ${k} fehlt oder ≤ 0`);
+      for (const k of req) assert.ok(typeof p[k] === 'number' && (p[k] > 0 || (k === 'weight_g' && p.integrated === true && p[k] === 0)), `${at}: ${k} fehlt oder ≤ 0`); // integrated: weight sits in the power system's motor entry
       for (const [k, v] of Object.entries(p)) if (/_(g|mAh|mm|in|A|V|W|ohm)$|^kv$/.test(k)) assert.ok(typeof v === 'number' && v >= 0, `${at}: ${k} muss Zahl sein`);
       if (kind === 'batteries') { // capacity_mAh is the whole pack, so cells_p is not multiplied in
         const whkg = p.cells_s * 3.7 * p.capacity_mAh / p.weight_g;

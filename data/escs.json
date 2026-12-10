@@ -716,5 +716,47 @@
     "weight_g": 340,
     "source": "https://hackermotors.us/product/spin-200-pro-opto/",
     "note": "Dauerstrom 170 A nur bei guter Kühlung und unter 20 °C. Innenwiderstand 2 x 0,8 mOhm, 30 FETs, 120 x 63 x 27 mm ohne Kabel, Optokoppler (kein BEC)."
+  },
+  {
+    "id": "hobbywing-x11-plus-esc",
+    "brand": "Hobbywing",
+    "model": "XRotor X11 Plus (integrated ESC)",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 50,
+    "burstCurrent_A": 150,
+    "cells": "12-14S",
+    "weight_g": 0,
+    "source": "https://www.hobbywing.com/uploads/file/20261116/0b34cb9c9d18ff85cd10b4a5c425484c.pdf",
+    "note": "integrated: Regler steckt im Gewicht des Hobbywing-Komplettantriebs (motors.json). Spec sheet (Nov 2026): 'Continuous Current 50 A (54 V)', 'Peak Current (3s) 150 A (54 V)', ESC input 24~63 V, ESC weight (with cable) 209 g. Older sheet (https://www.hobbywing.com/en/uploads/file/20260707/bdbca4a2eaa7472e8b5789b17dbe3b4d.pdf) gives input 18-61 V, same 50 A / 150 A. Product page https://www.hobbywing.com/en/products/xrotor-x11-plus270: max input 61V, 150A short duration. No 18S version of X11 Plus exists (18S variants are X11-18S / X11 MAX).",
+    "integrated": true
+  },
+  {
+    "id": "hobbywing-x13-14s-esc",
+    "brand": "Hobbywing",
+    "model": "XRotor X13-14S (integrated ESC)",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 80,
+    "burstCurrent_A": 200,
+    "cells": "12-14S",
+    "source": "https://www.hobbywing.com/en/uploads/file/20250428/9f361361685b163f1dbec8b49adbd597.pdf",
+    "note": "integrated: Regler steckt im Gewicht des Hobbywing-Komplettantriebs (motors.json). Technical parameters: Continuous Current (Non-hermetic Ambient Temperature 60C) 80A, Maximum Current 200A, max allowable voltage 65V, 60KV, 56x20 prop. Manual https://www.hobbywing.com/en/uploads/file/20250428/aa596c0faa404e7ca6f3b2b935097725.pdf confirms 80A / 200A, 12-14S (Max 61V). ESC weight not published separately.",
+    "weight_g": 0,
+    "integrated": true
+  },
+  {
+    "id": "hobbywing-x13-18s-esc",
+    "brand": "Hobbywing",
+    "model": "XRotor X13-18S (integrated ESC)",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 80,
+    "burstCurrent_A": 200,
+    "cells": "18S",
+    "source": "https://www.hobbywing.com/en/uploads/file/20260707/624f79287c5437c0f8a93ce43970fa77.pdf",
+    "note": "integrated: Regler steckt im Gewicht des Hobbywing-Komplettantriebs (motors.json). Spec sheet: continuous current 80 A, peak current (3s) 200 A, input 24~81 V, rated 18S-70V, 45KV, MFP 56x20. Product page https://www.hobbywing.com/en/products/xrotorx13 lists 200A short duration, max 81V. ESC weight not published separately.",
+    "weight_g": 0,
+    "integrated": true
   }
 ]
