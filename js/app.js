@@ -319,7 +319,7 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // opt: { marks: [{ x, label, color }] vertical lines, band: [x0, x1] shaded range, yLabels: [left, right] axis titles (default: the axis' only series) }
 function chart(el, series, xLabel, emptyNote, opt = {}) {
   // viewBox in on-screen pixels so text keeps its size; the SVG stays sharp when zoomed or printed.
-  const W = el.clientWidth || 640, H = Math.round(Math.min(340, Math.max(230, W * 0.47))), L = 70, R = 70, T = 22, B = 40;
+  const W = el.clientWidth || 640, H = Math.round(Math.min(340, Math.max(230, W * 0.47))), L = W < 500 ? 54 : 70, R = L, T = 22, B = 40;
   let o = '';
   const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
     o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
@@ -348,7 +348,7 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
         o += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="6 4"' : ''}/>`;
       }
       const tickColor = group.length === 1 ? group[0].color : '#6b7686';
-      const title = opt.yLabels?.[ax] ?? (group.length === 1 ? group[0].label : ''), tx = ax === 0 ? 12 : W - 12, ty = (T + H - B) / 2;
+      const title = opt.yLabels?.[ax] ?? (group.length === 1 ? group[0].label : ''), tx = ax === 0 ? 9 : W - 9, ty = (T + H - B) / 2;
       if (title) txt(tx, ty, title, 'middle', tickColor, ` font-weight="600" transform="rotate(${ax === 0 ? -90 : 90} ${tx} ${ty})"`);
       for (let i = 0; i <= 4; i++) txt(ax === 0 ? L - 8 : W - R + 8, Y(lo + y1 * i / 4), fmt(lo + y1 * i / 4, y1 < 10 ? (y1 < 2 ? 2 : 1) : 0), ax === 0 ? 'end' : 'start', tickColor);
     });

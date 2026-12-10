@@ -20,6 +20,13 @@ nav button { height:auto; background:none; border:none; color:#c7d2fe; padding:9
 nav button:hover { color:#fff; background:rgba(255,255,255,.08); }
 nav button.active { background:var(--bg); color:var(--ink); font-weight:600; }
 nav .lang { margin-left:auto; border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:6px 12px; margin-bottom:4px; }
+/* phone: tabs on one line, language switch up in the title corner (in the tab row it pushed the page wider than the screen) */
+@media (max-width:560px) {
+  header { position:relative; padding:14px 12px 0; }
+  nav { gap:0; }
+  nav button { padding:8px 9px; font-size:13px; white-space:nowrap; }
+  nav .lang { position:absolute; top:12px; right:12px; padding:4px 9px; margin:0; }
+}
 
 main { padding:20px 24px; max-width:1548px; margin:auto; }
 .tab { display:none; } .tab.active { display:block; }
