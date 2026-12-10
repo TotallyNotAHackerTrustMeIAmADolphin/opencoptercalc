@@ -90,6 +90,9 @@ Beste Ausdauer liegt beim kleinsten Strom, beste Reichweite beim größten V/Str
 <h3>10. Koaxial</h3>
 <p>Der untere Rotor läuft im Abwind des oberen. Ein Koax-Paar braucht für denselben Schub ${Math.round((K.coaxPower - 1) * 100)} % mehr Leistung
 (Brazinskas et al. 2016), also FM / ${K.coaxPower}. Bei gleicher Leistung liefert es entsprechend ${K.coaxPower}^(−2/3) des statischen Schubs.</p>
+<p><b>Ducts (Bauform „mit Ducts“):</b> umgekehrt, für denselben Schub ${Math.round((1 - K.ductPower) * 100)} % weniger Leistung, also FM / ${K.ductPower},
+und ${K.design.ducted}-facher Luftwiderstand. Ein idealer Duct spart nach Impulstheorie 29 %; kurze Whoop-Ducts mit Spalt erreichen deutlich weniger.
+Der Wert ist angenommen, nicht gemessen: eine saubere Messung mit und ohne Duct an Whoop-Props haben wir nicht gefunden.</p>
 <p>Quellen und Hintergrund: <code>docs/rechenmodell-research.md</code>.</p>
 `;
 
@@ -141,6 +144,9 @@ Best endurance is at the lowest current, best range at the highest V/current. Fo
 <h3>10. Coaxial</h3>
 <p>The lower rotor runs in the downwash of the upper one. A coax pair needs ${Math.round((K.coaxPower - 1) * 100)} % more power for the same thrust
 (Brazinskas et al. 2016), i.e. FM / ${K.coaxPower}. At equal power it delivers ${K.coaxPower}^(−2/3) of the static thrust.</p>
+<p><b>Ducts (body shape "with ducts"):</b> the other way round, ${Math.round((1 - K.ductPower) * 100)} % less power for the same thrust, i.e. FM / ${K.ductPower},
+and ${K.design.ducted}× the drag. An ideal duct saves 29 % by momentum theory; short whoop ducts with a tip gap get much less.
+The value is assumed, not measured: we found no clean with/without-duct measurement on whoop props.</p>
 <p>Sources and background (German): <code>docs/rechenmodell-research.md</code>.</p>
 `;
 export const aboutHtml = lang === 'en' ? aboutHtmlEn : aboutHtmlDe;

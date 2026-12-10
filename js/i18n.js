@@ -19,7 +19,7 @@ const EN = {
   'Allgemein': 'General', 'Titel der Konfiguration': 'Configuration title', 'z. B. Hexa 600 mit 8-Zoll-Props': 'e.g. Hexa 600 with 8-inch props', 'Konfiguration laden…': 'Load configuration…', 'Fertige Drohnen': 'Ready-made drones', 'Lokal gespeichert': 'Saved locally', 'Herstellerangabe': 'Manufacturer data', 'ohne Akku': 'without battery', 'Empfohlene Akkus': 'Recommended batteries', 'mit': 'with', 'Flugzeit': 'Flight time',
   'Rotoren': 'Rotors', 'eigener Wert…': 'custom value…', 'Anordnung': 'Layout', 'flach': 'flat', 'koaxial': 'coaxial',
   'Getriebe': 'Gear ratio', 'Bauform (Luftwiderstand)': 'Body shape (drag)', 'windschnittig': 'low drag', 'mit Haube': 'with fairing',
-  'mit kleinem Gimbal': 'with small gimbal', 'mit großem Gimbal': 'with large gimbal',
+  'mit kleinem Gimbal': 'with small gimbal', 'mit großem Gimbal': 'with large gimbal', 'mit Ducts (Whoop)': 'with ducts (whoop)',
   'Umgebung': 'Environment', 'Flugplatzhöhe [m]': 'Field elevation [m]', 'Lufttemperatur [°C]': 'Air temperature [°C]', 'Luftdruck QNH [hPa]': 'Air pressure QNH [hPa]',
   'Anzahl Rotoren': 'Number of rotors', 'Widerstandsfaktor (Standard = 1)': 'Drag factor (standard = 1)',
   'Faktor Wärmewiderstand (gut = 1)': 'Thermal resistance factor (good = 1)', 'Ruhespannung/Zelle [V]': 'Rest voltage/cell [V]',

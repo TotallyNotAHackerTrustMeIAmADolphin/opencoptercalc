@@ -26,7 +26,9 @@ export const K = {
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, fitted to Referenzrechner top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
-  design: { 'low drag': 0.6, 'with fairing': 0.8, Race: 0.7, Freestyle: 0.9, standard: 1, 'small Gimbal': 1.2, 'large Gimbal': 1.5 },
+  design: { 'low drag': 0.6, 'with fairing': 0.8, Race: 0.7, Freestyle: 0.9, standard: 1, ducted: 1.2, 'small Gimbal': 1.2, 'large Gimbal': 1.5 },
+  ductPower: 0.85,    // ducted (whoop): 15 % less power for the same thrust. Ideal duct 0.71 (momentum theory); short whoop ducts with
+                      // ~0.5 mm tip gap get much less. Assumed, not fitted: no clean with/without-duct measurement found.
   mixFactor: 0.15,
   coaxPower: 1.22,    // coax pair needs 22 % more power for the same thrust (Brazinskas et al. 2016, Aerospace 3(4):32)
   kappa: 1.2,         // induced-power factor in forward flight (Leishman; 1.15–1.3 for small props)
@@ -84,6 +86,7 @@ export function simulate(cfg, k = K) {
   let pc = propCoefficients(prop, k);
   // Coax: the lower rotor works in the upper rotor's wake. Same power buys (1/coaxPower)^(2/3) of the thrust.
   if (cfg.coax) pc = { ...pc, fm: pc.fm / k.coaxPower, stat: { ct: pc.stat.ct * k.coaxPower ** (-2 / 3), cp: pc.stat.cp } };
+  if (cfg.design === 'ducted') pc = { ...pc, fm: pc.fm / k.ductPower, stat: { ct: pc.stat.ct * k.ductPower ** (-2 / 3), cp: pc.stat.cp } }; // same mechanism, other way round
 
   const S = b.S, P = b.P || 1;
   const voc = S * (typeof b.chargeState === 'number' ? b.chargeState : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7)); // number = own rest voltage per cell
