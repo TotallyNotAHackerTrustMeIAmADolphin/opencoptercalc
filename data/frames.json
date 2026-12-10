@@ -517,5 +517,17 @@
     "type": "fpv",
     "source": "https://betafpv.com/products/air65-ii-brushless-whoop-frame",
     "note": "Air II Canopy wiegt zusätzlich 0,5 g"
+  },
+  {
+    "id": "geprc-gep-racer",
+    "brand": "GEPRC",
+    "model": "GEP-Racer",
+    "wheelbase_mm": 208,
+    "arms": 4,
+    "weight_g": 78,
+    "maxProp_in": 5,
+    "type": "fpv",
+    "source": "https://geprc.com/product/gep-racer-frame/",
+    "note": "weight 78+-2 g; page: 5 in prop (not stated as max); 5 mm arms; motor holes 16x16 (fpv24 says 19x19); requested in issue #1"
   }
 ]

@@ -475,6 +475,7 @@ function initLibrary() {
     localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload();
   };
   $('#custom-issue').onclick = () => {
+    if (!$('#custom-form').reportValidity()) return; // type=button skips the form's required check
     const { kind, p } = formPart(); delete p.id;
     const body = `Neues Teil für \`data/${kind}.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nBitte Link zum Herstellerdatenblatt in \`source\` angeben.`;
     window.open(`${REPO}/issues/new?labels=neues-teil&title=${encodeURIComponent(`Neues Teil: ${p.brand || ''} ${p.model || ''}`)}&body=${encodeURIComponent(body)}`, '_blank');
