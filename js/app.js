@@ -175,11 +175,11 @@ function initExtras() {
 }
 function renderExtras() {
   $('#extras-table tbody').innerHTML = state.extras.map((e, i) => `<tr>
-    <td>${e.id ? e.name + (e.source ? ` <a href="${e.source}" target="_blank" rel="noopener">↗</a>` : '') : `<input data-i="${i}" data-k="name" value="${e.name}" style="width:140px">`}</td>
-    <td><input type="number" min="0" data-i="${i}" data-k="qty" value="${e.qty}"></td>
-    <td><input type="number" step="0.1" data-i="${i}" data-k="weight_g" value="${e.weight_g}"></td>
-    <td><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}"></td>
-    <td><input type="number" step="0.1" data-i="${i}" data-k="power_W" value="${e.power_W ?? ''}"></td>
+    <td>${e.id ? e.name + (e.source ? ` <a href="${e.source}" target="_blank" rel="noopener">↗</a>` : '') : `<input data-i="${i}" data-k="name" value="${e.name}">`}</td>
+    <td><span class="ml">Anz.</span><input type="number" min="0" data-i="${i}" data-k="qty" value="${e.qty}"></td>
+    <td><span class="ml">g/Stück</span><input type="number" step="0.1" data-i="${i}" data-k="weight_g" value="${e.weight_g}"></td>
+    <td><span class="ml">Strom [A]</span><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}"></td>
+    <td><span class="ml">Leistung [W]</span><input type="number" step="0.1" data-i="${i}" data-k="power_W" value="${e.power_W ?? ''}"></td>
     <td><button class="small" data-del="${i}">✕</button></td></tr>`).join('');
   for (const inp of $$('#extras-table input')) inp.oninput = () => {
     const e = state.extras[inp.dataset.i], k = inp.dataset.k; e[k] = k === 'name' ? inp.value : num(inp.value);
