@@ -4038,5 +4038,47 @@
     "stator": "2216",
     "note": "Händlerseite; Gewicht aus Produktdaten (0.15 kg); Stator 22xx x 16 mm; keine Elektrikwerte",
     "source": "https://www.flyingtech.co.uk/product/holybro-brushless-motor-2216-920kv-cw-ccw"
+  },
+  {
+    "id": "betafpv-0702-2026-champion-36000kv",
+    "brand": "BetaFPV",
+    "model": "0702 (2026) Champion",
+    "kv": 36000,
+    "weight_g": 1.59,
+    "maxCurrent_A": 7.17,
+    "maxPower_W": 27.53,
+    "cells": "1S",
+    "stator": "0702",
+    "shaft_mm": 1,
+    "note": "Dual-Kugellager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "source": "https://betafpv.com/products/0702-brushless-motors-2026"
+  },
+  {
+    "id": "betafpv-0702-2026-racing-30000kv",
+    "brand": "BetaFPV",
+    "model": "0702 (2026) Racing",
+    "kv": 30000,
+    "weight_g": 1.5,
+    "maxCurrent_A": 6.03,
+    "maxPower_W": 23.3,
+    "cells": "1S",
+    "stator": "0702",
+    "shaft_mm": 1,
+    "note": "Messing-Gleitlager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "source": "https://betafpv.com/products/0702-brushless-motors-2026"
+  },
+  {
+    "id": "betafpv-0702-2026-freestyle-25000kv",
+    "brand": "BetaFPV",
+    "model": "0702 (2026) Freestyle",
+    "kv": 25000,
+    "weight_g": 1.5,
+    "maxCurrent_A": 3.86,
+    "maxPower_W": 15.01,
+    "cells": "1S",
+    "stator": "0702",
+    "shaft_mm": 1,
+    "note": "Messing-Gleitlager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "source": "https://betafpv.com/products/0702-brushless-motors-2026"
   }
 ]

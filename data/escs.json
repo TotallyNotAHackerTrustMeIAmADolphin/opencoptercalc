@@ -758,5 +758,19 @@
     "note": "integrated: Regler steckt im Gewicht des Hobbywing-Komplettantriebs (motors.json). Spec sheet: continuous current 80 A, peak current (3s) 200 A, input 24~81 V, rated 18S-70V, 45KV, MFP 56x20. Product page https://www.hobbywing.com/en/products/xrotorx13 lists 200A short duration, max 81V. ESC weight not published separately.",
     "weight_g": 0,
     "integrated": true
+  },
+  {
+    "id": "betafpv-matrix-1s-5in1-ii",
+    "brand": "BetaFPV",
+    "model": "Matrix 1S 5IN1 II (FC + ESC + ELRS + VTX)",
+    "type": "4in1",
+    "motorsPerUnit": 4,
+    "contCurrent_A": 12,
+    "burstCurrent_A": 18,
+    "cells": "1S",
+    "weight_g": 4.1,
+    "mounting": "26x26",
+    "note": "All-in-one-Board: Gewicht enthält FC, Empfänger und VTX. 4,1 g lötfrei (JST1.25), 3,76 g zum Löten.",
+    "source": "https://betafpv.com/products/matrix-1s-5in1-ii-brushless-flight-controller"
   }
 ]

@@ -2151,5 +2151,47 @@
     "note": "Gewicht 846 g vom Nutzer gewogen. Racepow-Herstellerseite (22,2 V 10000 mAh 21700): 100 A Dauer, 200 A Puls für max. 2 s, Gewicht max. 920 g; Zelltyp dort nicht genannt. Rotorama verkauft den Pack mit Samsung 50S (899 g) oder Reliance RS50 (830 g, bis 140 A): https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p. 12 Zellen 50S (72,7 g) wiegen allein schon 872 g, mehr als der ganze Pack; mit RS50 (ca. 66 g je Zelle laut Händlern) passt das Gewicht. Die 50S-Variante führt Rotorama als ausgelaufen. Daher sehr wahrscheinlich RS50; ein Datenblatt des Packs mit Zelltyp gibt es nicht.",
     "weight_g": 846,
     "c_burst": 20
+  },
+  {
+    "id": "betafpv-lava-ii-1s-280mah-95c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA II 1S 280mAh 95C Battery",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 280,
+    "c_cont": 95,
+    "weight_g": 6.8,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-ii-1s-battery"
+  },
+  {
+    "id": "betafpv-lava-ii-1s-320mah-95c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA II 1S 320mAh 95C Battery",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 320,
+    "c_cont": 95,
+    "weight_g": 8.2,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-ii-1s-battery"
+  },
+  {
+    "id": "betafpv-lava-1s-260mah-80c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA 1S 260mAh 80C Battery",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 260,
+    "c_cont": 80,
+    "weight_g": 7.11,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-1s-260mah-80c-battery-5pcs"
   }
 ]

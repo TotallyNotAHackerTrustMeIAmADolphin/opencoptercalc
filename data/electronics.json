@@ -294,5 +294,15 @@
     "weight_g": 154,
     "note": "with battery and mounting fingers per Adorama review",
     "source": "https://www.adorama.com/alc/?p=105336"
+  },
+  {
+    "id": "betafpv-c03-camera",
+    "brand": "BetaFPV",
+    "model": "C03 FPV Micro Camera",
+    "category": "camera",
+    "weight_g": 1.45,
+    "current_A": 0.12,
+    "voltage": "3-5.5V",
+    "source": "https://betafpv.com/products/c03-fpv-micro-camera"
   }
 ]

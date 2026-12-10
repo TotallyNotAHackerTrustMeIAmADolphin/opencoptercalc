@@ -495,5 +495,27 @@
     "type": "hexa",
     "source": "https://bharatskytech.com/product/eft-e616p-16l-agricultural-drone-frame/",
     "note": "reseller variant table"
+  },
+  {
+    "id": "betafpv-air65-champion-frame",
+    "brand": "BetaFPV",
+    "model": "Air65 Champion Frame",
+    "wheelbase_mm": 65,
+    "arms": 4,
+    "weight_g": 2.2,
+    "type": "fpv",
+    "source": "https://betafpv.com/products/air65-champion-brushless-whoop-frame",
+    "note": "Air II Canopy wiegt zusätzlich 0,5 g"
+  },
+  {
+    "id": "betafpv-air65-ii-frame",
+    "brand": "BetaFPV",
+    "model": "Air65 II Frame",
+    "wheelbase_mm": 65,
+    "arms": 4,
+    "weight_g": 2.65,
+    "type": "fpv",
+    "source": "https://betafpv.com/products/air65-ii-brushless-whoop-frame",
+    "note": "Air II Canopy wiegt zusätzlich 0,5 g"
   }
 ]

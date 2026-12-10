@@ -6189,5 +6189,30 @@
     "material": "ABS",
     "family": "multirotor",
     "source": "https://www.readymaderc.com/products/details/87244-holybro-1045-propeller-set-2cw-2ccw-x500-s500-spare-parts"
+  },
+  {
+    "id": "gemfan-1207-3b-31mm",
+    "brand": "Gemfan",
+    "model": "1207 3-Blade 31mm (1.0mm Welle)",
+    "diameter_in": 1.22,
+    "pitch_in": 0.7,
+    "blades": 3,
+    "weight_g": 0.15,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://betafpv.com/products/gemfan-1207-3-blade-propellers-1-0mm-shaft"
+  },
+  {
+    "id": "gemfan-1219s-3b-31mm",
+    "brand": "Gemfan",
+    "model": "1219S 3-Blade 31mm (1.0mm Welle)",
+    "diameter_in": 1.22,
+    "pitch_in": 1.9,
+    "blades": 3,
+    "weight_g": 0.185,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://betafpv.com/products/gemfan-1219s-3-blade-propellers-1-0mm-shaft",
+    "note": "0,74 g je Satz (4 Stück). Steigung nicht auf der Seite, aus dem Typnamen 1219 (wie gemfan-1219-31mm)."
   }
 ]
