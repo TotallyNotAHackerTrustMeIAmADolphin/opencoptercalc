@@ -16,6 +16,9 @@ test('lesbarer Link: hin und zurück', () => {
   assert.ok(toLink({ ...s, title: 'X' }).startsWith('titel=X&'));
   assert.equal(r.extras[0].weight_g, 12); assert.equal(r.extras[0].name, 'FC; Empfänger');
   assert.equal(r.extras[1].power_W, 10.5); assert.equal(r.extras[1].current_A, undefined); assert.equal(r.extras[2].current_A, 0.2);
+  // a database part reduced to its id (values come from the database on load) has no weight or current in the link
+  const ref = fromLink(toLink({ ...s, extras: [{ id: 'dji-o4-air-unit-pro', name: 'O4', qty: 2 }] })).extras[0];
+  assert.deepEqual(ref, { id: 'dji-o4-air-unit-pro', name: 'O4', qty: 2 });
 });
 
 test('alter Base64-Link lädt weiter', () => {

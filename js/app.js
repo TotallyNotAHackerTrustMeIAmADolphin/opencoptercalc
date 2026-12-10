@@ -138,11 +138,29 @@ function readCard(kind) {
 }
 
 // ---------- extras (electronics, payload) ----------
+const dbExtra = p => ({ id: p.id, name: KINDS.electronics.name(p), qty: 1, weight_g: p.weight_g ?? 0,
+  current_A: p.current_A ?? (p.power_W ? null : 0), power_W: p.power_W ?? null, source: p.source });
+// Links and saved configs keep only what differs from the database part; the rest is taken from the database on load.
+function extrasForSave() {
+  return state.extras.map(e => {
+    const p = e.id && findPart('electronics', e.id); if (!p || p.custom) return e; // own parts live only in this browser: keep all values
+    const d = dbExtra(p), x = { id: e.id, name: e.name, qty: e.qty };
+    if (e.weight_g !== d.weight_g) x.weight_g = e.weight_g;
+    if (e.current_A !== d.current_A || e.power_W !== d.power_W) Object.assign(x, { current_A: e.current_A, power_W: e.power_W });
+    return x;
+  });
+}
+function extrasFromSave(list) {
+  return (list || []).map(e => {
+    const p = e.id && findPart('electronics', e.id); if (!p || p.custom) return { ...e, weight_g: e.weight_g ?? 0 };
+    const own = e.current_A != null || e.power_W != null;
+    return { ...dbExtra(p), qty: e.qty ?? 1, ...(e.weight_g != null ? { weight_g: e.weight_g } : {}), ...(own ? { current_A: e.current_A ?? null, power_W: e.power_W ?? null } : {}) };
+  });
+}
 function initExtras() {
   makePicker($('#extras-picker'), 'electronics', p => {
     if (!p) { $('#extras-add-custom').click(); return; }
-    state.extras.push({ id: p.id, name: KINDS.electronics.name(p), qty: 1, weight_g: p.weight_g ?? 0,
-      current_A: p.current_A ?? (p.power_W ? null : 0), power_W: p.power_W, source: p.source });
+    state.extras.push(dbExtra(p));
     renderExtras(); recompute();
   });
   $('#extras-add-custom').onclick = () => { state.extras.push({ name: tr('Nutzlast'), qty: 1, weight_g: 100, current_A: 0 }); renderExtras(); recompute(); };
@@ -343,7 +361,7 @@ function drawCharts(s) {
 function pageDefault(inp) { return inp.tagName === 'SELECT' ? ([...inp.options].find(o => o.defaultSelected) || inp.options[0])?.value ?? '' : inp.defaultValue; }
 function snapshot() {
   const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
-    misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: state.extras, parts: {} };
+    misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: extrasForSave(), parts: {} };
   for (const card of $$('.card.part')) {
     const kind = card.dataset.kind, edits = {}, id = state.parts[kind]?.id, base = id ? state.parts[kind].base : {};
     // only values that differ from the database part: the rest follows the database when it improves
@@ -375,7 +393,7 @@ function restore(s) {
   ['#env-elev', '#env-temp', '#env-qnh'].forEach((id, i) => put(id, s.env?.[i]));
   ['#misc-pct', '#misc-fixed'].forEach((id, i) => put(id, (s.misc || [5, ''])[i]));
   const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
-  state.extras = s.extras || []; renderExtras();
+  state.extras = extrasFromSave(s.extras); renderExtras();
   for (const card of $$('.card.part')) { const p = s.parts?.[card.dataset.kind]; if (p) card._set(p.id, p.edits); }
   showDrone(); recompute();
 }

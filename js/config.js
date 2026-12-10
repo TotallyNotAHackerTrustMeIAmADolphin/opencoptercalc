@@ -197,7 +197,7 @@ export function toLink(s) {
   if (s.title) q.set('titel', s.title);
   for (const [k, get, i] of LINK_TOP) { const v = get(s)?.[i]; if (v != null && v !== '') q.set(k, v); }
   if (s.meas?.[0]) q.set('gewogen_mit', s.meas[1].join('+'));
-  for (const e of s.extras || []) q.append('extra', [e.qty, e.weight_g, e.current_A ?? (e.power_W ? e.power_W + 'W' : ''), e.id ?? '', e.name].join(';'));
+  for (const e of s.extras || []) q.append('extra', [e.qty, e.weight_g ?? '', e.current_A ?? (e.power_W ? e.power_W + 'W' : ''), e.id ?? '', e.name].join(';'));
   for (const [kind, p] of Object.entries(s.parts || {})) {
     const k = LINK_KINDS[kind];
     if (p.id) q.set(k, p.id);
@@ -213,7 +213,7 @@ export function fromLink(hash) {
   s.title = q.get('titel') ?? '';
   for (const [k, get, i] of LINK_TOP) get(s)[i] = q.get(k) ?? undefined; // absent → page default
   s.meas[1] = q.has('gewogen_mit') ? q.get('gewogen_mit').split('+').filter(Boolean) : null;
-  s.extras = q.getAll('extra').map(x => { const [qty, w, a, id, ...n] = x.split(';'), name = n.join(';'); return { ...(id ? { id } : {}), name, qty: +qty, weight_g: +w, ...(a.endsWith('W') ? { power_W: +a.slice(0, -1) } : a ? { current_A: +a } : {}) }; }); // '10.5W' = watts, else amps
+  s.extras = q.getAll('extra').map(x => { const [qty, w, a, id, ...n] = x.split(';'), name = n.join(';'); return { ...(id ? { id } : {}), name, qty: +qty, ...(w !== '' ? { weight_g: +w } : {}), ...(a.endsWith('W') ? { power_W: +a.slice(0, -1) } : a ? { current_A: +a } : {}) }; }); // '10.5W' = watts, else amps
   for (const [kind, k] of Object.entries(LINK_KINDS)) {
     const edits = {};
     for (const [key, v] of q) if (key.startsWith(k + '.')) edits[key.slice(k.length + 1)] = v;
