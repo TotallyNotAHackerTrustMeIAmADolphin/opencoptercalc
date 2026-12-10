@@ -2010,7 +2010,8 @@
     "cells": "4-6S",
     "stator": "2406",
     "poles": "12N14P",
-    "source": "https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone"
+    "source": "https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone",
+    "rm_ohm": 0.05944
   },
   {
     "id": "axisflying-c246-2050kv",
@@ -2082,7 +2083,8 @@
     "stator": "2207",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "source": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464"
+    "source": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
+    "rm_ohm": 0.05
   },
   {
     "id": "iflight-xing2-2207-2755kv",
@@ -2095,7 +2097,8 @@
     "stator": "2207",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "source": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464"
+    "source": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
+    "rm_ohm": 0.0415
   },
   {
     "id": "iflight-xing2-2207-1750kv",
@@ -2123,7 +2126,8 @@
     "stator": "2306",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "source": "https://shop.iflight.com/xing2-2306-4s-6s-fpv-motor-unibell-pro1465"
+    "source": "https://shop.iflight.com/xing2-2306-4s-6s-fpv-motor-unibell-pro1465",
+    "rm_ohm": 0.0764
   },
   {
     "id": "iflight-xing2-2306-2555kv",
@@ -2136,7 +2140,8 @@
     "stator": "2306",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "source": "https://shop.iflight.com/xing2-2306-4s-6s-fpv-motor-unibell-pro1465"
+    "source": "https://shop.iflight.com/xing2-2306-4s-6s-fpv-motor-unibell-pro1465",
+    "rm_ohm": 0.05
   },
   {
     "id": "iflight-xing2-1404-3000kv",
@@ -3621,7 +3626,8 @@
     "maxPower_W": 7000,
     "cells": "12S",
     "poles": "36N42P",
-    "source": "https://store.tmotor.com/product/v10-vtol-motor.html"
+    "source": "https://store.tmotor.com/product/v10-vtol-motor.html",
+    "rm_ohm": 0.012
   },
   {
     "id": "t-motor-v10l-170kv",
@@ -3635,7 +3641,8 @@
     "maxPower_W": 9000,
     "cells": "12S",
     "poles": "36N42P",
-    "source": "https://store.tmotor.com/product/v10l-vtol-motor.html"
+    "source": "https://store.tmotor.com/product/v10l-vtol-motor.html",
+    "rm_ohm": 0.008
   },
   {
     "id": "t-motor-v13l-65kv",
