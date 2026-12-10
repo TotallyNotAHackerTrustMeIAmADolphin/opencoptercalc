@@ -811,5 +811,18 @@
     "weight_g": 870,
     "note": "weight incl. cables; peak 300 A for 10 s; retailer values, not on T-Motor site",
     "source": "https://www.ligpower.com/product/thunder-300A-24s-manned-aircraft-esc.html"
+  },
+  {
+    "id": "hobbywing-h15md-18s-esc",
+    "brand": "Hobbywing",
+    "model": "H15MD ESC 18S",
+    "type": "single",
+    "motorsPerUnit": 1,
+    "contCurrent_A": 120,
+    "burstCurrent_A": 300,
+    "cells": "18S",
+    "weight_g": 578,
+    "note": "weight without cables; peak 300 A for 3 s",
+    "source": "https://www.hobbywing.com/en/products/h15md"
   }
 ]
