@@ -1,11 +1,11 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary } from './config.js';
 import { RESULT_HELP, applyFieldHelp } from './help.js';
 import { tr, locale, initI18n } from './i18n.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
-const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs';
+const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs', LS_OWN_ONLY = 'occ.ownLibraryOnly';
 
 const db = {};
 let drones = []; // ready-made drones: name + share link of their parts (data/drones.json)
@@ -18,7 +18,7 @@ async function loadDB() {
   const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
   await Promise.all([...Object.keys(KINDS).map(async k => {
     let list = []; // no-cache = revalidate: the parts data changes more often than the page
-    try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no data for', k, e); }
+    if (localStorage.getItem(LS_OWN_ONLY) !== '1') try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no data for', k, e); }
     db[k] = [...list, ...(custom[k] || []).map(p => ({ ...p, custom: true }))];
     db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'de', { numeric: true }));
   }), (async () => { try { drones = await (await fetch(`data/drones.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no drones', e); } })()]);
@@ -451,51 +451,65 @@ function initActions() {
 
 // ---------- library ----------
 const FIELD_LABELS = { brand: 'Marke', model: 'Modell', source: 'Quelle (URL)' };
+const download = (name, text) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+const getCustom = () => JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
 function initLibrary() {
   $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${d.label} (${db[k].length})</option>`).join('');
+  const field = c => `<label>${FIELD_LABELS[c] || c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`;
   const render = () => {
     const kind = $('#lib-kind').value, cols = KINDS[kind].cols, q = $('#lib-search').value.toLowerCase().split(/\s+/).filter(Boolean);
     const rows = db[kind].filter(p => q.every(w => JSON.stringify(p).toLowerCase().includes(w)));
     $('#lib-table').innerHTML = `<thead><tr><th>Teil</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>Quelle</th></tr></thead><tbody>` +
       rows.map(p => `<tr><td>${KINDS[kind].name(p)}${p.custom ? '<span class="tag custom">eigen</span>' : ''}</td>${cols.map(c => `<td>${p[c] ?? ''}</td>`).join('')}
         <td>${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">↗</a>` : ''}</td></tr>`).join('') + '</tbody>';
-    $('#custom-fields').innerHTML = ['brand', 'model', ...cols, 'source'].map(c => `<label>${FIELD_LABELS[c] || c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`).join('');
-    renderCustomList();
+    // every other field the parts of this kind use (e.g. poles, ri_cell_ohm, tConst/pConst) goes into the fold-out
+    const base = ['brand', 'model', ...cols, 'source'], more = [...new Set(db[kind].flatMap(Object.keys))].filter(c => !base.includes(c) && !['id', 'custom'].includes(c));
+    $('#custom-fields').innerHTML = base.map(field).join('') + (more.length ? `<details class="more"><summary>${tr('Weitere Felder')}</summary><div class="grid3">${more.map(field).join('')}</div></details>` : '');
+    delete $('#custom-form').dataset.edit; $('#custom-editing').textContent = '';
+    renderCustomList(edit);
+  };
+  const edit = (k, p) => {
+    $('#lib-kind').value = k; render();
+    for (const inp of $$('#custom-fields input')) inp.value = p[inp.name] ?? '';
+    const det = $('#custom-fields details'); if (det) det.open = $$('input', det).some(i => i.value !== '');
+    $('#custom-form').dataset.edit = p.id; $('#custom-editing').textContent = `${tr('Du bearbeitest')}: ${KINDS[k].name(p)}`;
+    $('#custom-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   $('#lib-kind').onchange = render; $('#lib-search').oninput = render;
   const formPart = () => {
     const kind = $('#lib-kind').value, p = {};
     for (const inp of $$('#custom-fields input')) if (inp.value !== '') p[inp.name] = num(inp.value) ?? inp.value;
-    p.id = 'custom-' + `${p.brand}-${p.model}`.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+    p.id = $('#custom-form').dataset.edit || partId(p); // an edited part keeps its id, so saved configs and links still find it
     return { kind, p };
   };
-  $('#custom-form').onsubmit = e => {
-    e.preventDefault(); const { kind, p } = formPart();
-    const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}'); (custom[kind] ||= []).push(p);
-    localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload();
-  };
+  const saveCustom = c => { localStorage.setItem(LS_CUSTOM, JSON.stringify(c)); location.reload(); };
+  $('#custom-form').onsubmit = e => { e.preventDefault(); const { kind, p } = formPart(); saveCustom(mergeLibrary(getCustom(), { [kind]: [p] }).custom); };
   $('#custom-issue').onclick = () => {
-    if (!$('#custom-form').reportValidity()) return; // type=button skips the form's required check
     const { kind, p } = formPart(); delete p.id;
+    // a link alone is enough: the maintainer fills in the values from the datasheet
+    if (!p.source && !(p.brand && p.model)) return alert(tr('Bitte mindestens einen Link (Quelle) oder Marke und Modell angeben.'));
     const body = `Neues Teil für \`data/${kind}.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nBitte Link zum Herstellerdatenblatt in \`source\` angeben.`;
-    window.open(`${REPO}/issues/new?labels=neues-teil&title=${encodeURIComponent(`Neues Teil: ${p.brand || ''} ${p.model || ''}`)}&body=${encodeURIComponent(body)}`, '_blank');
+    window.open(`${REPO}/issues/new?labels=neues-teil&title=${encodeURIComponent(`Neues Teil: ${p.brand || p.model ? `${p.brand || ''} ${p.model || ''}`.trim() : p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
   };
-  $('#custom-export').onclick = () => {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([localStorage.getItem(LS_CUSTOM) || '{}'], { type: 'application/json' }));
-    a.download = 'meine-teile.json'; a.click();
-  };
+  $('#custom-export').onclick = () => download('meine-teile.json', JSON.stringify(getCustom(), null, 2));
+  $('#lib-export').onclick = () => download('opencoptercalc-bibliothek.json', JSON.stringify(Object.fromEntries(Object.keys(KINDS).map(k => [k, db[k].map(({ custom, ...p }) => p)])), null, 2));
+  $('#custom-import-btn').onclick = () => $('#custom-import').click();
   $('#custom-import').onchange = async e => {
-    const add = JSON.parse(await e.target.files[0].text()), custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
-    for (const k of Object.keys(KINDS)) if (Array.isArray(add[k])) custom[k] = [...(custom[k] || []), ...add[k]];
-    localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload();
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    let r; try { r = mergeLibrary(getCustom(), JSON.parse(await f.text())); } catch { return alert(tr('Datei ist keine Teile-Bibliothek.')); }
+    if (!confirm(`${f.name}: ${r.added} ${tr('neu')}, ${r.replaced} ${tr('ersetzt')}, ${r.skipped} ${tr('übersprungen (ohne Marke oder Modell)')}. ${tr('Übernehmen?')}`)) return;
+    saveCustom(r.custom);
   };
+  $('#lib-own-only').checked = localStorage.getItem(LS_OWN_ONLY) === '1';
+  $('#lib-own-only').onchange = e => { if (e.target.checked) localStorage.setItem(LS_OWN_ONLY, '1'); else localStorage.removeItem(LS_OWN_ONLY); location.reload(); };
   render();
 }
-function renderCustomList() {
-  const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
-  const items = Object.entries(custom).flatMap(([k, l]) => l.map((p, i) => ({ k, i, p })));
-  $('#custom-list').innerHTML = items.length ? '<ul>' + items.map(({ k, i, p }) => `<li>${KINDS[k].label}: ${KINDS[k].name(p)} <button class="small" data-k="${k}" data-i="${i}">löschen</button></li>`).join('') + '</ul>' : '<p class="src">noch keine</p>';
-  for (const b of $$('#custom-list button')) b.onclick = () => { custom[b.dataset.k].splice(+b.dataset.i, 1); localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload(); };
+function renderCustomList(edit) {
+  const custom = getCustom();
+  const items = Object.entries(custom).flatMap(([k, l]) => KINDS[k] ? l.map((p, i) => ({ k, i, p })) : []);
+  $('#custom-list').innerHTML = items.length ? '<ul>' + items.map(({ k, i, p }) => `<li>${KINDS[k].label}: ${esc(KINDS[k].name(p))} <button class="small" data-edit data-k="${k}" data-i="${i}">${tr('bearbeiten')}</button> <button class="small" data-del data-k="${k}" data-i="${i}">${tr('löschen')}</button></li>`).join('') + '</ul>' : `<p class="src">${tr('noch keine')}</p>`;
+  for (const b of $$('#custom-list [data-edit]')) b.onclick = () => edit(b.dataset.k, custom[b.dataset.k][+b.dataset.i]);
+  for (const b of $$('#custom-list [data-del]')) b.onclick = () => { custom[b.dataset.k].splice(+b.dataset.i, 1); localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload(); };
 }
 
 // ---------- boot ----------

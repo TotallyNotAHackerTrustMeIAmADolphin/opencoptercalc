@@ -137,6 +137,22 @@ export function throttleLimit(s, v) {
   return best && { pct: Math.floor(+(best.d * 100).toFixed(1)), who: best.who, d: best.d };
 }
 
+// ---------- own parts library ----------
+export const partId = p => 'custom-' + `${p.brand}-${p.model}`.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+// Merges an uploaded library ({ frames: [...], motors: [...], … }) into the own parts; a part with the same id replaces the old one.
+// Returns the new own parts plus counts; parts without brand and model are skipped. Throws on a file of the wrong shape.
+export function mergeLibrary(custom, add) {
+  if (!add || typeof add !== 'object' || Array.isArray(add) || !Object.keys(KINDS).some(k => Array.isArray(add[k]))) throw new Error('no library');
+  const out = { ...custom }; let added = 0, replaced = 0, skipped = 0;
+  for (const k of Object.keys(KINDS)) for (const raw of Array.isArray(add[k]) ? add[k] : []) {
+    if (!raw || typeof raw !== 'object' || !raw.brand || !raw.model) { skipped++; continue; }
+    const { custom: _, ...p } = raw; p.id ||= partId(p);
+    const list = out[k] = [...(out[k] || [])], i = list.findIndex(x => x.id === p.id);
+    if (i < 0) { list.push(p); added++; } else { list[i] = p; replaced++; }
+  }
+  return { custom: out, added, replaced, skipped };
+}
+
 // Matcher: the current build with one part of `kind` swapped for p. ok = hovers at <= 65 % throttle, thrust/weight >= 2,
 // full throttle within burst ratings (datasheet or 2x continuous), props fit the frame, battery within motor/ESC cell rating.
 const V_KEY = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };

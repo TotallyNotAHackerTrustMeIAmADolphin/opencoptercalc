@@ -73,7 +73,7 @@ const EN = {
   // actions
   'Link zu dieser Konfiguration kopieren': 'Copy link to this configuration', 'Link kopiert ✓': 'Link copied ✓', 'PDF exportieren': 'Export PDF',
   'Öffnet den Druckdialog, dort „Als PDF speichern“ wählen': 'Opens the print dialog; choose "Save as PDF" there',
-  'Konfiguration lokal speichern': 'Save configuration locally', 'Datei ist kein gültiger OpenCopterCalc-Export.': 'File is not a valid OpenCopterCalc export.', 'gespeicherte Konfigurationen…': 'saved configurations…',
+  'Konfiguration lokal speichern': 'Save configuration locally', 'Datei ist kein gültiger OpenCopterCalc-Export.': 'File is not a valid OpenCopterCalc export.', 'Bitte mindestens einen Link (Quelle) oder Marke und Modell angeben.': 'Please give at least a link (source) or brand and model.', 'gespeicherte Konfigurationen…': 'saved configurations…',
   'Name der Konfiguration?': 'Name of the configuration?', 'Konfiguration im Rechner öffnen': 'Open configuration in the calculator',
   'OpenCopterCalc – Multikopter-Konfigurator & Simulator': 'OpenCopterCalc – Multicopter configurator & simulator',
   // library
@@ -83,7 +83,13 @@ const EN = {
   'Kategorie': 'Category', 'Suche': 'Search', 'Marke, Modell, Kv…': 'brand, model, Kv…', 'Quelle': 'Source', 'eigen': 'own',
   'Eigenes Teil hinzufügen': 'Add your own part', 'Marke': 'Brand', 'Modell': 'Model', 'Quelle (URL)': 'Source (URL)', 'Im Browser speichern': 'Save in browser',
   'Als GitHub-Issue vorschlagen': 'Suggest as GitHub issue', 'Meine eigenen Teile': 'My own parts', 'noch keine': 'none yet',
-  'Als JSON exportieren': 'Export as JSON', 'JSON importieren': 'Import JSON', 'löschen': 'delete',
+  'Als JSON exportieren': 'Export as JSON', 'JSON importieren': 'Import JSON', 'löschen': 'delete', 'bearbeiten': 'edit',
+  'Bibliothek importieren und exportieren': 'Import and export library', 'Eigene Teile exportieren': 'Export own parts', 'Ganze Bibliothek exportieren': 'Export whole library',
+  'Bibliothek importieren…': 'Import library…', 'Eingebaute Teile ausblenden, nur die eigene Bibliothek nutzen': 'Hide built-in parts, use only the own library',
+  'Weitere Felder': 'More fields', 'Du bearbeitest': 'Editing', 'Datei ist keine Teile-Bibliothek.': 'File is not a parts library.',
+  'Eine Bibliothek ist eine JSON-Datei der Form': 'A library is a JSON file of the form', ', jedes Teil mindestens mit': ', each part with at least', 'und': 'and',
+  '. Ein Teil mit gleicher': '. A part with the same', 'ersetzt das vorhandene. Die exportierte Gesamtbibliothek ist eine Vorlage mit allen Feldern.': 'replaces the existing one. The exported whole library is a template with all fields.',
+  'neu': 'new', 'ersetzt': 'replaced', 'übersprungen (ohne Marke oder Modell)': 'skipped (no brand or model)', 'Übernehmen?': 'Apply?',
 };
 
 const KIND = { Rahmen: 'Frames', Motoren: 'Motors', Propeller: 'Props', Akkus: 'Batteries', Regler: 'ESCs', Elektronik: 'Electronics' };

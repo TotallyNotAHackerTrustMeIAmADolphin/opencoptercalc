@@ -169,15 +169,18 @@
   </div>
   <div class="card">
     <h2>Eigenes Teil hinzufügen</h2>
-    <form id="custom-form"><div class="grid3" id="custom-fields"></div>
+    <form id="custom-form"><p id="custom-editing" class="src"></p><div class="grid3" id="custom-fields"></div>
       <button type="submit">Im Browser speichern</button>
       <button type="button" id="custom-issue">Als GitHub-Issue vorschlagen</button>
     </form>
     <h3>Meine eigenen Teile</h3>
     <div id="custom-list"></div>
-    <button id="custom-export" class="small">Als JSON exportieren</button>
-    <label class="small">JSON importieren <input type="file" id="custom-import" accept=".json"></label>
-  </div>
+    <h3>Bibliothek importieren und exportieren</h3>
+    <p class="src">Eine Bibliothek ist eine JSON-Datei der Form <code>{ "frames": [...], "motors": [...], "props": [...], "batteries": [...], "escs": [...], "electronics": [...] }</code>, jedes Teil mindestens mit <code>brand</code> und <code>model</code>. Ein Teil mit gleicher <code>id</code> ersetzt das vorhandene. Die exportierte Gesamtbibliothek ist eine Vorlage mit allen Feldern.</p>
+    <button id="custom-export" class="small">Eigene Teile exportieren</button>
+    <button id="lib-export" class="small">Ganze Bibliothek exportieren</button>
+    <button id="custom-import-btn" class="small">Bibliothek importieren…</button><input type="file" id="custom-import" accept=".json,application/json" hidden>
+    <label class="small check"><input type="checkbox" id="lib-own-only"> Eingebaute Teile ausblenden, nur die eigene Bibliothek nutzen</label>  </div>
 </section>
 
 <section id="tab-about" class="tab">

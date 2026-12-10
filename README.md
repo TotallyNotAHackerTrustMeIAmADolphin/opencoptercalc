@@ -10,7 +10,9 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 - Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben, Entladesimulation), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung, Reiseflug-Leistungskurve mit bester Ausdauer- und Reichweiten-Geschwindigkeit.
 - Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
 - Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
-- Eigene Teile (lokal im Browser), Export und Import als JSON, Vorschlag ans Repo per Issue.
+- Eigene Teile (lokal im Browser, bearbeitbar), Vorschlag ans Repo per Issue (ein Link zum Datenblatt reicht).
+- Eigene Bibliothek als JSON hochladen (`{ "frames": [...], "motors": [...], … }`). Sie ergänzt die eingebauten Teile, ein Teil mit gleicher `id` wird ersetzt. Wahlweise blendet ein Schalter die eingebauten Teile aus. Export der eigenen Teile oder der ganzen Bibliothek als Vorlage.
+- Konfiguration als JSON exportieren und wieder importieren.
 - Konfigurationen speichern und per Link teilen. Der Link enthält alle Werte, liefert also auch nach Änderungen an der Datenbank dieselben Zahlen.
 - Druckansicht (auch als PDF) mit Link und Datum, Export aller Eingaben und Ergebnisse als JSON.
 - Jede Auswahl hat auch „eigener Wert“, z. B. Rotorzahl, Bauform-Faktor, Kühlung oder Ladezustand.
