@@ -16,8 +16,8 @@ const num = v => (v === '' || v == null || Number.isNaN(+v)) ? null : +v;
 async function loadDB() {
   const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
   await Promise.all(Object.keys(KINDS).map(async k => {
-    let list = [];
-    try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`)).json(); } catch (e) { console.warn('no data for', k, e); }
+    let list = []; // no-cache = revalidate: the parts data changes more often than the page
+    try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no data for', k, e); }
     db[k] = [...list, ...(custom[k] || []).map(p => ({ ...p, custom: true }))];
     db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'de', { numeric: true }));
   }));
@@ -332,11 +332,13 @@ function snapshot() {
   const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
     misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: state.extras, parts: {} };
   for (const card of $$('.card.part')) {
-    const kind = card.dataset.kind, edits = {};
-    // all values, not only edits: the link gives the same numbers even after the parts database changes
-    for (const inp of $$('[data-f]', card)) if (inp.value !== '') edits[inp.dataset.f] = inp.value;
-    for (const sel of $$('select[data-f]', card)) edits[sel.dataset.f] = selVal(sel);
-    s.parts[kind] = { id: state.parts[kind]?.id, edits };
+    const kind = card.dataset.kind, edits = {}, id = state.parts[kind]?.id, base = id ? state.parts[kind].base : {};
+    // only values that differ from the database part: the rest follows the database when it improves
+    for (const inp of $$('[data-f]', card)) {
+      const v = inp.tagName === 'SELECT' ? selVal(inp) : inp.value;
+      if (v !== '' && v != null && (base[inp.dataset.f] == null || String(base[inp.dataset.f]) !== String(v))) edits[inp.dataset.f] = v;
+    }
+    s.parts[kind] = { id, edits };
   }
   return s;
 }
