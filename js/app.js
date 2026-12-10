@@ -256,7 +256,7 @@ function recompute() {
   renderKpis(sim, auw);
   renderDetails(sim);
   drawCharts(sim);
-  $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${t}</div>`).join('');
+  $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
   const title = $('#g-title').value.trim();
   document.title = (title ? title + ' – ' : '') + tr('OpenCopterCalc – Multikopter-Konfigurator & Simulator');
   saveHash();
@@ -332,7 +332,7 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
     for (let i = 0; i <= 4; i++) { const y = T + (H - T - B) * i / 4; o += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eef1f5"/>`; }
     // x ticks on round numbers (1, 2, 2.5, 5 × 10^n), about 5 of them
     const rx = (x1 - x0) / 5 || 1, ex = 10 ** Math.floor(Math.log10(rx)), sx = [1, 2, 2.5, 5, 10].map(m => m * ex).find(st => st >= rx * 0.8);
-    for (let x = Math.ceil(x0 / sx - 1e-9) * sx; x <= x1 + 1e-9; x += sx) txt(X(x), H - B + 14, fmt(x, sx < 1 ? (sx < 0.1 ? 2 : 1) : 0), 'middle');
+    for (let x = Math.ceil(x0 / sx - 1e-9) * sx || 0; x <= x1 + 1e-9; x += sx) txt(X(x), H - B + 14, fmt(x, sx < 1 ? (sx < 0.1 ? 2 : 1) : 0), 'middle');
     txt((L + W - R) / 2, H - 10, xLabel, 'middle');
     const axisOf = (s, i) => s.axis ?? Math.min(i, 1);
     [0, 1].forEach(ax => {
