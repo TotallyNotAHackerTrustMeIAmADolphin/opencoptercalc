@@ -181,7 +181,14 @@
     <button id="custom-export" class="small">Eigene Teile exportieren</button>
     <button id="lib-export" class="small">Ganze Bibliothek exportieren</button>
     <button id="custom-import-btn" class="small">Bibliothek importieren…</button><input type="file" id="custom-import" accept=".json,application/json" hidden>
-    <label class="small check"><input type="checkbox" id="lib-own-only"> Eingebaute Teile ausblenden, nur die eigene Bibliothek nutzen</label>  </div>
+    <label class="small check"><input type="checkbox" id="lib-own-only"> Eingebaute Teile ausblenden, nur die eigene Bibliothek nutzen</label>
+    <div id="lib-file">
+      <h3>Bibliotheksdatei</h3>
+      <p class="src">Verbindet die eigenen Teile mit einer JSON-Datei, z. B. der des MCP-Servers (<code>~/.opencoptercalc/eigene-teile.json</code>). Die App liest sie bei jedem Start und schreibt jede Änderung hinein. Geht nur in Chrome und Edge.</p>
+      <span id="lib-file-status" class="src"></span>
+      <button id="lib-file-connect" class="small">Datei verbinden…</button> <button id="lib-file-allow" class="small" hidden>Zugriff erlauben</button> <button id="lib-file-disconnect" class="small" hidden>Trennen</button>
+    </div>
+  </div>
 </section>
 
 <section id="tab-about" class="tab">

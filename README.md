@@ -13,7 +13,7 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 - Ergebnisse: Schwebe- und Vollgas-Arbeitspunkt, Wirkungsgrad-Optimum, Motortemperatur, Flugzeit (Vollgas, gemischt, Schweben, Entladesimulation), Schub/Gewicht, max. Neigung, Geschwindigkeit, Steigrate, Zuladung, Reiseflug-Leistungskurve mit bester Ausdauer- und Reichweiten-Geschwindigkeit.
 - Warnungen, z. B. bei überlasteten Motoren, Reglern oder Akkus, zu wenig Reserve oder zu großen Props für den Rahmen.
 - Gewicht als gestapelter Balken plus Tabelle mit Anteilen. Kabel und Kleinteile stehen als eigene Zeile drin, statt versteckt.
-- Eigene Teile (lokal im Browser, bearbeitbar), Vorschlag ans Repo per Issue (ein Link zum Datenblatt reicht).
+- Eigene Teile (lokal im Browser, bearbeitbar), Vorschlag ans Repo per Issue (ein Link zum Datenblatt reicht). In Chrome und Edge lassen sie sich mit einer JSON-Datei verbinden, die auch der MCP-Server pflegt.
 - Eigene Bibliothek als JSON hochladen (`{ "frames": [...], "motors": [...], … }`). Sie ergänzt die eingebauten Teile, ein Teil mit gleicher `id` wird ersetzt. Wahlweise blendet ein Schalter die eingebauten Teile aus. Export der eigenen Teile oder der ganzen Bibliothek als Vorlage.
 - Konfiguration als JSON exportieren und wieder importieren.
 - Konfigurationen speichern und per Link teilen. Der Link enthält alle Werte, liefert also auch nach Änderungen an der Datenbank dieselben Zahlen.
@@ -78,7 +78,7 @@ Einfach in normaler Sprache fragen. Der Assistent wählt die Tools selbst, zum B
 | `delete_part` | eigenes Teil löschen. Eingebaute Teile bleiben. |
 | `list_own_parts` | alle eigenen Teile und der Pfad der Datei |
 
-Eigene Teile stehen sofort in `search_parts` (markiert mit `own: true`) und in `simulate_build` zur Verfügung. Ein eigenes Teil mit der `id` eines eingebauten Teils ersetzt dieses. In die Web-App kommen sie, wenn du die Datei im Tab „Teile-Bibliothek“ mit „Bibliothek importieren…“ lädst. Ein `app_link` funktioniert auch ohne Import: Er enthält bei eigenen Teilen alle Werte statt der `id`. Wenn ein Teil in die gemeinsame Bibliothek gehört, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+Eigene Teile stehen sofort in `search_parts` (markiert mit `own: true`) und in `simulate_build` zur Verfügung. Ein eigenes Teil mit der `id` eines eingebauten Teils ersetzt dieses. **App und Server auf einer Datei (Chrome/Edge):** Im Tab „Teile-Bibliothek“ unter „Bibliotheksdatei“ auf „Datei verbinden…“ klicken und `eigene-teile.json` wählen. Die gibt es nach dem ersten `save_part`, oder du legst sie mit „Eigene Teile exportieren“ an. Beim Verbinden werden die Teile aus Browser und Datei zusammengeführt, bei gleicher `id` gewinnt die Datei. Danach liest die App die Datei bei jedem Start und schreibt jede Änderung hinein. Wenn der Server die Datei ändert, lädt der Tab beim Zurückwechseln neu, die Konfiguration bleibt in der URL erhalten. Nach einem Neustart des Browsers fragt Chrome eventuell einmal nach dem Zugriff. Der Ordner `.opencoptercalc` ist unter macOS und Linux versteckt: im Dateidialog mit Cmd+Shift+. bzw. Strg+H einblenden. In Firefox und Safari geht das nicht, dort lädst du die Datei mit „Bibliothek importieren…“. Ein `app_link` funktioniert auch ohne Import: Er enthält bei eigenen Teilen alle Werte statt der `id`. Wenn ein Teil in die gemeinsame Bibliothek gehört, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Wichtige Felder von `simulate_build`:
 

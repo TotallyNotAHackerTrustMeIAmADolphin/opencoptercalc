@@ -15,6 +15,7 @@ const num = v => (v === '' || v == null || Number.isNaN(+v)) ? null : +v;
 
 // ---------- data ----------
 async function loadDB() {
+  await readLibFile();
   const custom = JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
   await Promise.all([...Object.keys(KINDS).map(async k => {
     let list = []; // no-cache = revalidate: the parts data changes more often than the page
@@ -462,6 +463,49 @@ function initActions() {
 const FIELD_LABELS = { brand: 'Marke', model: 'Modell', source: 'Quelle (URL)' };
 const download = (name, text) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 const getCustom = () => JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
+// Own parts go to localStorage and, when a library file is connected, into that file as well (then reload).
+async function setCustom(c) {
+  localStorage.setItem(LS_CUSTOM, JSON.stringify(c));
+  if (libState === 'prompt' && await libFile.requestPermission({ mode: 'readwrite' }) === 'granted') libState = 'ok'; // saving is a click, so the browser may ask
+  if (libState === 'ok') { const w = await libFile.createWritable(); await w.write(JSON.stringify(c, null, 1)); await w.close(); }
+  location.reload();
+}
+
+// ---------- library file (File System Access API, Chrome/Edge): the same JSON file the MCP server edits ----------
+// The file is the source of truth: read on every start, written on every change. The handle lives in IndexedDB.
+const idb = (mode, fn) => new Promise((res, rej) => {
+  const o = indexedDB.open('occ', 1); o.onupgradeneeded = () => o.result.createObjectStore('kv'); o.onerror = () => rej(o.error);
+  o.onsuccess = () => { const r = fn(o.result.transaction('kv', mode).objectStore('kv')); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); };
+});
+const libHandle = { get: () => idb('readonly', s => s.get('libFile')), set: h => idb('readwrite', s => h ? s.put(h, 'libFile') : s.delete('libFile')) };
+let libFile = null, libState = ''; // '' = not connected, ok, prompt (browser wants a click first), error (file unreadable: never written)
+const parseLib = t => { const j = t.trim() ? JSON.parse(t) : {}; if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('no library'); return j; };
+async function readLibFile() {
+  libFile = await libHandle.get().catch(() => null); if (!libFile) return;
+  if (await libFile.queryPermission({ mode: 'readwrite' }) !== 'granted') { libState = 'prompt'; return; }
+  try { localStorage.setItem(LS_CUSTOM, JSON.stringify(parseLib(await (await libFile.getFile()).text()))); libState = 'ok'; } catch { libState = 'error'; }
+}
+function initLibFile() {
+  // back in the tab after the MCP server changed the file: reload, the configuration survives in the URL
+  document.addEventListener('visibilitychange', async () => {
+    if (document.hidden || libState !== 'ok') return;
+    try { if (JSON.stringify(parseLib(await (await libFile.getFile()).text())) !== localStorage.getItem(LS_CUSTOM)) location.reload(); } catch {}
+  });
+  if (!window.showOpenFilePicker) { $('#lib-file').hidden = true; return; }
+  const name = libFile?.name;
+  $('#lib-file-status').textContent = { ok: `${tr('Verbunden mit')} ${name}.`, prompt: `${name}: ${tr('Zugriff erneut erlauben, bis dahin gilt die Kopie im Browser.')}`,
+    error: `${name}: ${tr('Datei nicht lesbar, wird nicht überschrieben.')}`, '': tr('Nicht verbunden.') }[libState];
+  $('#lib-file-allow').hidden = libState !== 'prompt'; $('#lib-file-disconnect').hidden = !libState;
+  $('#lib-file-connect').onclick = async () => {
+    let h; try { [h] = await showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] }); } catch { return; } // picker closed
+    if (await h.requestPermission({ mode: 'readwrite' }) !== 'granted') return;
+    let merged; try { const f = parseLib(await (await h.getFile()).text()); merged = Object.keys(f).length ? mergeLibrary(getCustom(), f).custom : getCustom(); } // file wins on the same id, parts only in the browser stay
+    catch { return alert(tr('Datei ist keine Teile-Bibliothek.')); }
+    await libHandle.set(h); libFile = h; libState = 'ok'; await setCustom(merged);
+  };
+  $('#lib-file-allow').onclick = async () => { if (await libFile.requestPermission({ mode: 'readwrite' }) === 'granted') location.reload(); };
+  $('#lib-file-disconnect').onclick = async () => { await libHandle.set(null); location.reload(); };
+}
 function initLibrary() {
   $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${d.label} (${db[k].length})</option>`).join('');
   const field = c => `<label>${FIELD_LABELS[c] || c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`;
@@ -491,7 +535,7 @@ function initLibrary() {
     p.id = $('#custom-form').dataset.edit || partId(p); // an edited part keeps its id, so saved configs and links still find it
     return { kind, p };
   };
-  const saveCustom = c => { localStorage.setItem(LS_CUSTOM, JSON.stringify(c)); location.reload(); };
+  const saveCustom = setCustom;
   $('#custom-form').onsubmit = e => { e.preventDefault(); const { kind, p } = formPart(); saveCustom(mergeLibrary(getCustom(), { [kind]: [p] }).custom); };
   $('#custom-issue').onclick = () => {
     const { kind, p } = formPart(); delete p.id;
@@ -511,14 +555,14 @@ function initLibrary() {
   };
   $('#lib-own-only').checked = localStorage.getItem(LS_OWN_ONLY) === '1';
   $('#lib-own-only').onchange = e => { if (e.target.checked) localStorage.setItem(LS_OWN_ONLY, '1'); else localStorage.removeItem(LS_OWN_ONLY); location.reload(); };
-  render();
+  render(); initLibFile();
 }
 function renderCustomList(edit) {
   const custom = getCustom();
   const items = Object.entries(custom).flatMap(([k, l]) => KINDS[k] ? l.map((p, i) => ({ k, i, p })) : []);
   $('#custom-list').innerHTML = items.length ? '<ul>' + items.map(({ k, i, p }) => `<li>${KINDS[k].label}: ${esc(KINDS[k].name(p))} <button class="small" data-edit data-k="${k}" data-i="${i}">${tr('bearbeiten')}</button> <button class="small" data-del data-k="${k}" data-i="${i}">${tr('löschen')}</button></li>`).join('') + '</ul>' : `<p class="src">${tr('noch keine')}</p>`;
   for (const b of $$('#custom-list [data-edit]')) b.onclick = () => edit(b.dataset.k, custom[b.dataset.k][+b.dataset.i]);
-  for (const b of $$('#custom-list [data-del]')) b.onclick = () => { custom[b.dataset.k].splice(+b.dataset.i, 1); localStorage.setItem(LS_CUSTOM, JSON.stringify(custom)); location.reload(); };
+  for (const b of $$('#custom-list [data-del]')) b.onclick = () => { custom[b.dataset.k].splice(+b.dataset.i, 1); setCustom(custom); };
 }
 
 // ---------- boot ----------
