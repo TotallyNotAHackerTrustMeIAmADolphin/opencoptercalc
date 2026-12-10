@@ -23,4 +23,4 @@ Die Teile-Bibliothek liegt als JSON in `data/` (eine Datei pro Teile-Art). Jeder
 
 ## Rechenmodell
 
-Änderungen an `js/physics.js` müssen `npm test` bestehen. Die Referenzfälle in `tests/reference-cases.json` sind mit Referenzrechner nachgerechnete Konfigurationen. `npm run compare` zeigt die Abweichungen.
+Änderungen an `js/physics.js` müssen `npm test` bestehen. `node tests/thrust-validate.mjs` zeigt, wie weit das Modell von den Prüfstandsmessungen der Hersteller abweicht.

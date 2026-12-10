@@ -1,6 +1,6 @@
 # Propeller / Rotor Aerodynamics for Small Electric Multicopter Propulsion Calculation
 
-Scope: fixed-pitch props 3"–30", hover, climb and low-speed forward flight, for a browser calculator in the style of Referenzrechner.
+Scope: fixed-pitch props 3"–30", hover, climb and low-speed forward flight, for a browser multicopter calculator.
 
 Source note: items marked **[textbook, not fetched this session]** are standard results from Leishman, *Principles of Helicopter Aerodynamics*, 2nd ed., Cambridge University Press, 2006 ([publisher page](https://www.cambridge.org/core/books/principles-of-helicopter-aerodynamics/)). I did not open the book during this research, so the report writer should treat them as well-known textbook results that I have not re-checked against the text. Every numerical cross-check marked "(my calculation)" was computed by me from the cited data.
 
@@ -157,7 +157,7 @@ The advance ratio is J = V/(nD), and Ct(J) and Cp(J) are tabulated in APC and UI
   2. Compute the per-rotor T.
   3. Get v_i from Glauert.
   4. Compute P_ind = κ·T·(V sinα + v_i), add profile power scaled from the hover profile power (Cp_hover − Cp_ideal) × (1 + 4.65μ²), and add parasitic power.
-- This is the standard helicopter approach. Referenzrechner's exact method is unknown.
+- This is the standard helicopter approach.
 
 ### Gaps
 - I did not find a validated small-multicopter edgewise Ct/Cp dataset. NeuroBEM (arXiv:2106.08015) and UIUC/Deters inclined-prop tests are candidates.
@@ -251,4 +251,4 @@ Mit der Korrektur sind alle gleichnamigen T-Motor-, KDE- und Hobbywing-Props gef
 | vorher, Teillast | −3 / 11 % | +34 / 36 % | +7 / 9 % |
 | jetzt, Teillast | 0 / 14 % | +1 / 17 % | +1 / 6 % |
 
-Die Hobbywing-Komplettantriebe (Io/Rm geschätzt) treffen jetzt bei Vollgas Schub −10 bis +14 % statt +28 bis +62 % (Ausreißer X9 110 Kv). Der Referenzrechner-Abgleich in `tests/compare.mjs` rechnet mit `dutyLoss: 0`, weil Referenzrechner diesen Term nicht hat.
+Die Hobbywing-Komplettantriebe (Io/Rm geschätzt) treffen jetzt bei Vollgas Schub −10 bis +14 % statt +28 bis +62 % (Ausreißer X9 110 Kv).

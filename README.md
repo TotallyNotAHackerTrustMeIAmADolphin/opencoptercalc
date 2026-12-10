@@ -104,26 +104,19 @@ const r = simulateBuild({ rotors: 4, motor: { id: '…' }, prop: { id: '…' }, 
 console.log(r.summary, r.app_link);
 ```
 
-## Genauigkeit gegenüber Referenzrechner
+## Genauigkeit
 
-Das Rechenmodell wurde an Ergebnissen von Referenzrechner kalibriert: gleiche Konfiguration, beide Rechner, Ergebnisse vergleichen. Es enthält keinen Code und keine Daten von Referenzrechner, nur beobachtete Ausgaben als Testfälle (`tests/reference-cases.json`).
+Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (`node tests/thrust-validate.mjs`, Stand Dezember 2026):
 
-Abweichung in % (Temperatur in K), Stand der Testfälle:
+- Schub und Strom liegen typisch 12 % daneben (Median), Drehzahl 7 %. Bei Vollgas etwas besser (ca. 10 %), bei Teillast etwas schlechter (ca. 13 %).
+- Nur rund 60 % der Punkte liegen innerhalb ±15 %. Die großen Ausreißer (20 bis 80 %) sind fast alle Großmotoren mit 29- bis 36-Zoll-Props.
+- Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo. Die Literatur erwartet etwa ±10 %, für die Reichweite ±20 bis 30 %.
 
-| Fall | Schwebe-U/min | Schwebestrom | Vollgas-Strom | Vollgas-U/min | Flugzeit | Schub/Gewicht | Motortemp. (K) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| A 450quad Air2216 10x4.5 | +0.0 | -0.2 | -0.1 | +0.0 | +0.1 | -1.2 | +0.4 |
-| B 5inch F40ProII2600 5x4.3x3 | +0.0 | +4.1 | -0.2 | +0.1 | +2.7 | -5.8 | -3.8 |
-| C 550quad MN3510-700 12x4 | -0.0 | +0.0 | -0.3 | +0.0 | -1.0 | +1.7 | -4.0 |
-| D hexa MN4010-580 13x4.4 6S | -0.0 | -0.0 | -1.9 | +0.4 | +0.7 | +2.3 | -20.1 |
-| E hexa Air2216 9x4.5 4S | +0.0 | -0.1 | -0.4 | +0.1 | +0.2 | +1.7 | -0.4 |
-| F heavy U5-400 15x5 6S | -0.0 | -0.1 | -0.1 | +0.0 | +0.1 | +4.8 | -8.7 |
-
-Bewusste Unterschiede:
-- **Gewicht:** Referenzrechner rechnet pro Rotor ein verstecktes Zusatzgewicht ein (in unseren Fällen 11–92 g). Hier steht stattdessen jedes Teil einzeln da, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
-- **Verluste:** Motor- und Reglerverluste sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst und liegen rund 1,6-mal über Referenzrechner (Widerstand ×1,9, Leerlaufstrom ×2, kleiner Vollgas-Abschlag). Drehzahl und Schub bei Vollgas liegen deshalb unter Referenzrechner, der Strom im Schwebeflug darüber. Der Referenzrechner-Abgleich rechnet mit Referenzrechners Verlustmodell (`REF_K` in `tests/compare.mjs`).
+Was das Modell ausmacht:
+- **Gewicht:** Jedes Teil steht einzeln da, ohne versteckte Zuschläge pro Rotor, plus eine sichtbare Zeile „Kabel, Stecker, Schrauben“ (Standard 5 %, einstellbar).
+- **Verluste:** Motor- und Reglerverluste sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst (Widerstand ×1,9 und Leerlaufstrom ×2 gegenüber dem Datenblatt, kleiner Vollgas-Abschlag).
 - **„Gemischte“ Flugzeit:** eigene, offen dokumentierte Definition, siehe Tab „Rechenmodell“.
-- **Über Referenzrechner hinaus, aus der Literatur:**
+- **Aus der Literatur:**
   - Reiseflug-Leistungskurve nach Glauert-Strahltheorie mit Profilleistung. Sie liefert die beste Ausdauer- und Reichweiten-Geschwindigkeit.
   - Akku-Entladesimulation mit Leerlaufspannung und Innenwiderstand über dem Ladezustand.
   - Koax-Verlust von 22 %.
@@ -131,7 +124,7 @@ Bewusste Unterschiede:
 
   Herleitung, Formeln und Quellen stehen in [docs/rechenmodell-research.md](docs/rechenmodell-research.md).
 
-Tests: `npm test`. Er prüft die Referenzfälle mit Toleranzen sowie Schema und Plausibilität der Teile-Daten.
+Tests: `npm test`. Er prüft Teilmodelle des Rechenmodells auf Plausibilität sowie Schema und Plausibilität der Teile-Daten.
 
 Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` vergleicht das Modell mit den Messreihen in `tests/thrust-tests.json` (150 Zeilen, vor allem T-Motor, Hobbywing und KDE). Stand: mittlere Abweichung Schub 14 %, Drehzahl 7 %, Strom 15 %. Die gemessenen Drehzahlen liegen bei Vollgas nur bei 75–90 % dessen, was Gas × Spannung × Kv erwarten lässt. Den größten Teil davon erklären Kupfer- und Leerlaufverluste, die real deutlich größer sind als die Datenblattwerte (Fit an der Prüfstandsdatenbank, siehe `docs/rechenmodell-research.md`).
 

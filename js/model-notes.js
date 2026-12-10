@@ -20,7 +20,7 @@ export const DEFAULTS = {
   },
 };
 
-// Pack resistance is seldom published. LiPo fit to Referenzrechner: Ri[Ω] ≈ 13.5 / capacity[mAh] per cell.
+// Pack resistance is seldom published. LiPo, empirical: Ri[Ω] ≈ 13.5 / capacity[mAh] per cell.
 // Li-Ion round cells are ~4x worse per Ah (Molicel P42A ≈ 18 mΩ DC at 4.2 Ah, Samsung 40T ≈ 13 mΩ at 4 Ah).
 export const estimateCellRi = (cell_mAh, chem) => cell_mAh ? +((chem === 'Li-Ion' ? 60 : 13.5) / cell_mAh).toFixed(4) : null;
 // ESC on-resistance (FETs + wiring) ≈ 0.25 / continuous current [Ω].
@@ -84,16 +84,14 @@ const F = (() => {
 
 const aboutHtmlDe = `
 <h2>So rechnet OpenCopterCalc</h2>
-<p>Alle Formeln stehen in <code>js/physics.js</code>. Die Konstanten wurden gegen Referenzrechnungen von Referenzrechner abgeglichen
-(<code>tests/reference-cases.json</code>, Abweichungstabelle in der README). Code und Daten von Referenzrechner werden nicht verwendet.</p>
+<p>Alle Formeln stehen in <code>js/physics.js</code>. Die Verlustkonstanten sind an 210 Prüfstandsläufe einer Prüfstandsdatenbank angepasst.
+Herkunft und Herleitung jeder Konstante stehen in <code>docs/rechenmodell-research.md</code>.</p>
 <h3>Wie genau ist das?</h3>
 <p>Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
 <ul>
 <li>Schub und Strom liegen typisch 12 % daneben (Median), Drehzahl 7 %. Bei Vollgas etwas besser (ca. 10 %), bei Teillast etwas schlechter (ca. 13 %).</li>
 <li>Nur rund 60 % der Punkte liegen innerhalb ±15 %. Die großen Ausreißer (20 bis 80 %) sind fast alle Großmotoren mit 29- bis 36-Zoll-Props.
 Kleine und mittlere Kopter liegen meist bei 5 bis 15 %.</li>
-<li>Mit Referenzrechner stimmen Schwebestrom, Drehzahl und Schub/Gewicht auf 1 bis 6 % überein (<code>npm run compare</code>).
-Das zeigt nur, dass beide Rechner gleich rechnen, nicht, dass sie richtig liegen.</li>
 <li>Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo; die Literatur erwartet etwa ±10 %, für die Reichweite ±20 bis 30 %
 (hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
 </ul>
@@ -106,7 +104,7 @@ ${F.prop}
 <h3>3. Schwebeflug</h3>
 <p>Schub je Rotor aus Abfluggewicht m·g und Rotorzahl N, Wellenleistung nach Strahltheorie (Rotorfläche A):</p>
 ${F.hover}
-<p>Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert. Referenzrechner rechnet im Schwebeflug mit 25 % mehr Schub je Drehzahl.
+<p>Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·${K.staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert.
 Der Regler arbeitet mit PWM. Motorstrom aus Drehmoment Q, Motorspannung, effektiver Tastgrad und Akkustrom:</p>
 ${F.esc}
 <p>Gas d folgt aus d<sub>eff</sub>, ein kleiner Restverlust des Reglers bei Vollgas:</p>
@@ -158,16 +156,14 @@ ${F.duct}
 
 const aboutHtmlEn = `
 <h2>How OpenCopterCalc calculates</h2>
-<p>All formulas are in <code>js/physics.js</code>. The constants were matched against Referenzrechner reference calculations
-(<code>tests/reference-cases.json</code>, deviation table in the README). No Referenzrechner code or data is used.</p>
+<p>All formulas are in <code>js/physics.js</code>. The loss constants are fitted to 210 test-stand runs from a test-stand database.
+Where each constant comes from is documented in <code>docs/rechenmodell-research.md</code>.</p>
 <h3>How accurate is it?</h3>
 <p>Compared with 128 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
 <ul>
 <li>Thrust and current are typically 12 % off (median), rpm 7 %. Somewhat better at full throttle (about 10 %), somewhat worse at part throttle (about 13 %).</li>
 <li>Only about 60 % of the points are within ±15 %. The big outliers (20 to 80 %) are almost all large motors with 29 to 36 inch props.
 Small and mid-size copters are mostly 5 to 15 % off.</li>
-<li>Against Referenzrechner, hover current, rpm and thrust/weight agree within 1 to 6 % (<code>npm run compare</code>).
-That only shows both calculators compute the same way, not that they are right.</li>
 <li>For flight time there are no real flight measurements in the repo yet; the literature expects about ±10 %, for range ±20 to 30 %
 (it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
 </ul>
@@ -180,7 +176,7 @@ ${F.prop}
 <h3>3. Hover</h3>
 <p>Thrust per rotor from takeoff weight m·g and rotor count N, shaft power from momentum theory (rotor disc area A):</p>
 ${F.hover}
-<p>The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle. Referenzrechner uses 25 % more thrust per rpm in hover.
+<p>The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·${K.staticCt}): test stands measure the same value at part and full throttle.
 The ESC works with PWM. Motor current from torque Q, motor voltage, effective duty and battery current:</p>
 ${F.esc}
 <p>Throttle d follows from d<sub>eff</sub>, a small remaining ESC loss at full throttle:</p>

@@ -5,8 +5,7 @@
   "bin": { "opencoptercalc-mcp": "mcp/stdio.mjs" },
   "scripts": {
     "mcp": "node mcp/stdio.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "compare": "node tests/compare.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

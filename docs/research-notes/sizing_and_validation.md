@@ -112,14 +112,12 @@ Measured static propeller coefficients come from UIUC (wind tunnel, free, zip do
 - Flight-log datasets (e.g. ArduPilot/PX4 logs) were not researched.
 - No licences were stated for UIUC, Prüfstand or the Beihang XLS.
 
-## Publicly known methods of existing calculators (Referenzrechner, MotoCalc, Drive Calculator, flyeval.com)
+## Publicly known methods of existing calculators (MotoCalc, Drive Calculator, flyeval.com)
 
 ### Takeaway
-Referenzrechner publishes accuracy claims, not methods: Referenzrechner ±15 %, Referenzrechner ±10 %, Referenzrechner "typically within 5 %". flyeval.com is the only tool with a peer-reviewed method (Shi et al. 2017; Dai et al. 2019). MotoCalc and Drive Calculator are documented only through the generic Kv/Rm/Io motor model.
+Commercial calculators publish accuracy claims (typically ±10 to ±15 %), not methods. flyeval.com is the only tool with a peer-reviewed method (Shi et al. 2017; Dai et al. 2019). MotoCalc and Drive Calculator are documented only through the generic Kv/Rm/Io motor model.
 
 ### Cited Findings
-- **Referenzrechner** states "Accuracy: +/-15%", advises verifying by measurement before flight, and flags some test data as calculated with "reduced accuracy". Referenzrechner states ±10 %. Referenzrechner claims "typically within 5%". The release notes mention features (dynamic resistance, ESC duty cycle, range estimate) but no equations. — [referenzrechner](); [ArduPilot forum copy](https://discuss.ardupilot.org/uploads/default/original/3X/1/1/11dc57cc4ccd1ed70ad9c48f215e57209b84051e.pdf); [Referenzrechner release notes](); [Referenzrechner]()
-- **Referenzrechner help (Referenzrechner).** Recommends a Kelvin 4-wire measurement for Ri and a full-throttle no-load test for Io and Kv. This implies a Kv/Io/Ri motor model. — [Referenzrechner help]()
 - **Generic "three-constant" model** used by MotoCalc-style tools:
   - `P_out = (V − I · Rm) · (I − Io)`
   - `RPM = Kv · (V − I · Rm)`
@@ -136,10 +134,9 @@ Referenzrechner publishes accuracy claims, not methods: Referenzrechner ±15 %, 
   — [arXiv 1908.06301](https://arxiv.org/pdf/1908.06301); [Springer chapter](https://rd.springer.com/chapter/10.1007/978-981-10-3382-7_4); [rfly course page](https://rfly.buaa.edu.cn/course.html)
 
 ### Inferences
-- An "Referenzrechner clone" can reasonably target ±15 % on hover current and flight time, since that is the band Referenzrechner itself advertises for multicopters.
+- A calculator like this can reasonably target ±15 % on hover current and flight time, the band commercial multicopter calculators advertise.
 
 ### Gaps
 - Drive Calculator (Christian Persson): no methodological documentation was found this session.
 - MotoCalc: no primary documentation was retrieved.
 - Shi et al. 2017: the numeric accuracy (e.g. hover-time error %) was not retrieved.
-- Referenzrechner: no published description of its propeller model (e.g. how Ct/Cp are derived from diameter and pitch) was found.

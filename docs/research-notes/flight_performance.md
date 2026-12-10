@@ -238,7 +238,7 @@ Methods range from hover-only momentum-theory estimates (Biczyski 2020, Dorling 
 
 ### Inferences
 - For a browser calculator, the best accuracy-to-complexity ratio is:
-  - The Section 1 physics power curve, calibrated so that P(0) equals the propulsion-model hover power (from prop/motor data, as Referenzrechner does).
+  - The Section 1 physics power curve, calibrated so that P(0) equals the propulsion-model hover power (from prop/motor data).
   - A usable capacity of 80 to 85 % with a C-rate-dependent effective-capacity factor (Bauersfeld Γ polynomial), or the full OTC voltage model.
   - Endurance as E_usable/P_el and range as E_usable·V/P_el at the chosen speed.
 - **Expected accuracy:** ±10 % on endurance for well-characterized propulsion. Range is worse (±20 to 30 %), because it hinges on the drag area. Physics-based delivery models on real logged missions show 15 to 25 W MAE on a ≈ 200 to 300 W vehicle (≈ 5 to 10 %), and over 100 % disagreement between models.

@@ -2,7 +2,7 @@
 
 Goal: add REAL, commonly sold multicopter parts to the parts DB. Never invent or estimate values: every number must come from the page in `source` (manufacturer page preferred, else a major retailer). If a value is not published, omit the field.
 
-Existing DB: C:/Users/smeyerc/Documents/OpenCopterCalc/data/*.json — read the relevant file first and skip parts already present (same brand+model+kv/size). Copy the style of existing entries.
+Existing DB: data/*.json in the repo — read the relevant file first and skip parts already present (same brand+model+kv/size). Copy the style of existing entries.
 
 Schema (fields; units in the key name):
 - motors: id, brand, model, kv, weight_g (required); io_A, io_V (voltage at which io was measured; T-Motor usually 10 V or as stated), rm_ohm, maxCurrent_A, maxPower_W, poles (e.g. "24N28P"), stator (e.g. "100x15"), cells (e.g. "12-14S"), shaft_mm, source

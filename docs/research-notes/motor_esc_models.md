@@ -1,6 +1,6 @@
 # Motor and ESC models for multicopter propulsion calculators (BLDC outrunners, 10 g - 1 kg, 1S-12S)
 
-Research scope note: primary sources actually read in full text were Drela's two motor-model notes, his QPROP docs and lab notes, Dai et al. 2018 (arXiv), Gauthier et al. 2023 (arXiv) and the MotoCalc manual (first ~40 %). Several requested sources could not be retrieved (403/paywall): Bershadsky dissertation, Biczyski et al. 2020, Gong/MacNeill/Verstraete 2018, Shi et al. 2017, Quan Quan's book chapter, Referenzrechner and Drive Calculator internals. Those are listed as gaps, not paraphrased from memory.
+Research scope note: primary sources actually read in full text were Drela's two motor-model notes, his QPROP docs and lab notes, Dai et al. 2018 (arXiv), Gauthier et al. 2023 (arXiv) and the MotoCalc manual (first ~40 %). Several requested sources could not be retrieved (403/paywall): Bershadsky dissertation, Biczyski et al. 2020, Gong/MacNeill/Verstraete 2018, Shi et al. 2017, Quan Quan's book chapter, commercial calculator internals. Those are listed as gaps, not paraphrased from memory.
 
 ## Q1: Standard 3-constant DC motor model (Kv, Io, Rm): equations, Kt-Kv relation, max-efficiency point
 
@@ -27,13 +27,13 @@ Every calculator in this class uses Drela's first-order equivalent circuit (back
 - Consistency check worth implementing: Dai's form and Drela's form differ only in how datasheet Kv is interpreted (N0/U0 vs N0/(U0 - I0*R)); difference is I0*R/U0, typically 0.5-3 % for these motors.
 
 ### Gaps
-- Exact Referenzrechner and Drive Calculator equations are not published in any source I could retrieve; I found no primary documentation of their internal model.
+- Exact equations of commercial calculators are not published in any source I could retrieve; I found no primary documentation of their internal model.
 - No quantitative accuracy figures (% error) for the 3-constant model on outrunners were found in the sources read; Gauthier et al. give only qualitative agreement.
 
 ## Q2: Rpm/voltage dependence of no-load current Io (iron losses) and how tools model it
 
 ### Takeaway
-The physically motivated model is Drela's `io(Omega) = io0 + io1*Omega + io2*Omega^2` (constant = bearing friction, linear ~ hysteresis/laminar drag, quadratic ~ eddy/turbulent drag). MotoCalc and QPROP type 1 use a constant Io referenced to a stated voltage; no primary source documents an Io ∝ rpm^x exponent used by Referenzrechner/Drive Calculator.
+The physically motivated model is Drela's `io(Omega) = io0 + io1*Omega + io2*Omega^2` (constant = bearing friction, linear ~ hysteresis/laminar drag, quadratic ~ eddy/turbulent drag). MotoCalc and QPROP type 1 use a constant Io referenced to a stated voltage; no primary source documents an Io ∝ rpm^x exponent used by commercial calculators.
 
 ### Cited Findings
 - Drela second-order model: `io(Omega) = io0 + io1*Omega + io2*Omega^2` (eq. 5). "The constant coefficient io0 captures the effect of sliding friction of the brushes (if any) and bearings. The linear coefficient io1 captures laminar-flow air resistance on the rotor, and the quadratic coefficient io2 captures turbulent-flow air resistance on the rotor." Fitting is done from free-run io vs Omega over a range of voltages; constant or linear fits are "adequate" over narrow rpm ranges. — [Drela, "Second-Order DC Electric Motor Model", MIT 2006](https://web.mit.edu/drela/Public/web/qprop/motor2_theory.pdf)
@@ -51,7 +51,7 @@ The physically motivated model is Drela's `io(Omega) = io0 + io1*Omega + io2*Ome
 - Because datasheet Io is usually given at 10 V (Dai) or "nominal voltage" (MotoCalc), using it unchanged at 6S/12S rpm will underestimate iron loss; this is a primary reason simple calculators over-predict efficiency at high voltage.
 
 ### Gaps
-- No primary source found for an empirical exponent (Io ∝ rpm^x) for hobby outrunners, nor for how Referenzrechner or Drive Calculator scale Io. Drive Calculator documentation could not be found by search.
+- No primary source found for an empirical exponent (Io ∝ rpm^x) for hobby outrunners, nor for how commercial calculators scale Io. Drive Calculator documentation could not be found by search.
 - No published fit of io0/io1/io2 for any specific T-Motor motor was retrieved.
 
 ## Q3: Copper-resistance temperature dependence; winding R vs datasheet Rm (wires, connectors)
@@ -88,7 +88,7 @@ I found no published empirical thermal-resistance scaling for hobby outrunners. 
 - Coupling via R(T) creates a fixed-point iteration (R depends on T, T on I^2R) – the same structure as Drela's R(i) Newton solve.
 
 ### Gaps
-- No primary source found for R_th (K/W) vs outrunner mass, for the effect of prop airflow, or for thermal time constants. Referenzrechner's motor temperature algorithm is unpublished. T-Motor test sheets list "temperature" after a run but I did not retrieve one.
+- No primary source found for R_th (K/W) vs outrunner mass, for the effect of prop airflow, or for thermal time constants. T-Motor test sheets list "temperature" after a run but I did not retrieve one.
 
 ## Q5: ESC model (duty cycle, I_batt vs I_motor, losses, throttle mapping)
 
@@ -106,7 +106,7 @@ Calculators model the ESC as a lossless/resistive DC-DC buck: effective motor vo
 ### Inferences
 - Power balance of an ideal buck (d = duty cycle): U_motor = d*U_batt_term, I_batt = d*I_motor; with losses, the simplest calculator form is: `P_batt = U_m*I_m + I_m^2*R_on,eff + P_sw + P_ctrl`, `I_batt = P_batt/U_batt`. Conduction loss with synchronous rectification ≈ I_m^2*R_ds,on*2 (two FETs conducting in six-step, line-to-line path). Switching loss ≈ 0.5*U_batt*I_m*(t_r + t_f)*f_PWM per switching FET, which grows at part throttle relative to output power – this is what MotoCalc's "High-rate" flag hints at. These loss formulas are standard power-electronics results, not from the retrieved sources.
 - "Linear throttle": with a constant-duty ESC, rpm ≈ Kv*(d*U - I*R) so rpm is roughly linear in d at no load but, with prop torque ∝ rpm^2, thrust is ∝ rpm^2 and therefore strongly nonlinear in d. Many modern ESCs/flight stacks apply a throttle curve or "thrust linearization", so throttle % ≠ duty cycle in practice; a calculator should report duty cycle (or "% of full voltage") and say so.
-- Dai's Ie = Im with Ue < Ub is energetically inconsistent at part throttle unless the ESC is a linear regulator; for an Referenzrechner-like tool use I_batt = d*I_m (+ losses) instead.
+- Dai's Ie = Im with Ue < Ub is energetically inconsistent at part throttle unless the ESC is a linear regulator; for a calculator like this use I_batt = d*I_m (+ losses) instead.
 
 ### Gaps
 - Could not retrieve Shi et al. 2017 (IEEE/ASME TMech) or Quan Quan's book chapter, which define the widely cited sigma-based ESC model (Ue = sigma*Ub, Ib relation). Their exact equations are therefore not quoted here.

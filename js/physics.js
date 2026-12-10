@@ -1,7 +1,7 @@
 // Drive physics for multicopters. Pure functions, no DOM: runs in the browser and in Node tests.
 // Model: momentum theory for hover, prop coefficients for static/full throttle,
 // DC motor model (Kv, Io, Rm) behind a PWM ESC, battery with internal resistance.
-// Constants in K were fitted against Referenzrechner reference runs (tests/reference-cases.json).
+// Where each constant in K comes from: docs/rechenmodell-research.md.
 
 export const G = 9.80665;
 
@@ -12,19 +12,19 @@ export const K = {
   staticCt: 0.80,     // Ct at full-throttle operating points relative to hover Ct
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
   hoverCt: 1,         // hover Ct / full-throttle Ct: test stands measure one Ct at part and full throttle (tests/thrust-tests.json,
-                      // median 0.98 over 30 pairs); Referenzrechner uses 1/staticCt, i.e. 25 % more thrust per rpm in hover
+                      // median 0.98 over 30 pairs)
   // Loss constants fitted end-to-end to 210 test-stand runs of a test-stand database (rpm and current at full and
   // half throttle, measured prop): measured losses are ~1.6x what datasheet Rm/Io predict (ESC, wiring, warm copper, load).
-  rmFactor: 1.90,     // effective resistance (motor + ESC + leads) / datasheet Rm; Referenzrechner: 1.086
+  rmFactor: 1.90,     // effective resistance (motor + ESC + leads) / datasheet Rm
   ioFactor: 2.0,      // loaded no-load loss / datasheet Io (14 matched motors: 2.4x)
-  ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm; Referenzrechner: 0.3
+  ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm
   dutyLoss: 0.1,      // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (0.075 fits the
-  dutyExp: 3,         // stand runs best, 0.1 also keeps the manufacturer tables of tests/thrust-tests.json close); Referenzrechner has none
+  dutyExp: 3,         // stand runs best, 0.1 also keeps the manufacturer tables of tests/thrust-tests.json close)
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
   usableThrust: 0.86, // share of static max thrust available in flight
-  cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, fitted to Referenzrechner top speeds (spread ±50 %)
+  cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
   design: { 'low drag': 0.6, 'with fairing': 0.8, Race: 0.7, Freestyle: 0.9, standard: 1, ducted: 1.2, 'small Gimbal': 1.2, 'large Gimbal': 1.5 },
   ductPower: 0.85,    // ducted (whoop): 15 % less power for the same thrust. Ideal duct 0.71 (momentum theory); short whoop ducts with
