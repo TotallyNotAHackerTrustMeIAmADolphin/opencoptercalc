@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // OpenCopterCalc MCP server (stdio): parts search and drive simulation for AI assistants.
 // Uses the same data/ and js/ modules as the web app.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, dirname } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { KINDS, partDefaults, evaluate, toLink } from '../js/config.js';
+import { KINDS, partDefaults, evaluate, toLink, mergeLibrary, partId } from '../js/config.js';
 import { K } from '../js/physics.js';
 
 const root = new URL('../', import.meta.url);
@@ -13,14 +15,32 @@ export const db = Object.fromEntries(Object.keys(KINDS).map(k => {
   const f = new URL(`data/${k}.json`, root);
   return [k, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []];
 }));
-// Optional extra parts file (same layout as the app's JSON export: { kind: [parts] }).
-if (process.env.OCC_CUSTOM_PARTS) {
-  const extra = JSON.parse(readFileSync(process.env.OCC_CUSTOM_PARTS, 'utf8'));
-  for (const [k, list] of Object.entries(extra)) if (db[k]) db[k].push(...list.map(p => ({ ...p, custom: true })));
+// Own parts library: a JSON file in the layout of the app's export ({ kind: [parts] }), loaded next to the built-in parts.
+// The server can edit it (save_part, delete_part); the web app reads it via "Bibliothek importieren".
+export const libFile = process.env.OCC_CUSTOM_PARTS || join(homedir(), '.opencoptercalc', 'eigene-teile.json');
+const readLib = () => existsSync(libFile) ? JSON.parse(readFileSync(libFile, 'utf8')) : {};
+const useOwn = (k, p) => { db[k] = [{ ...p, custom: true }, ...db[k].filter(x => !(x.custom && x.id === p.id))]; }; // own part first: same id beats the built-in one
+for (const [k, list] of Object.entries(readLib())) if (db[k]) for (const p of list) useOwn(k, p);
+
+export function savePart(k, part) {
+  const r = mergeLibrary(readLib(), { [k]: [part] });
+  if (r.skipped) return { error: 'brand und model sind Pflicht' };
+  mkdirSync(dirname(libFile), { recursive: true });
+  writeFileSync(libFile, JSON.stringify(r.custom, null, 1));
+  const p = r.custom[k].find(x => x.id === (part.id || partId(part))); useOwn(k, p);
+  return { id: p.id, action: r.added ? 'neu' : 'ersetzt', file: libFile };
+}
+export function deletePart(k, id) {
+  const lib = readLib(), n = lib[k]?.length;
+  lib[k] = (lib[k] || []).filter(p => p.id !== id);
+  if (lib[k].length === n) return { error: `"${id}" ist kein eigenes Teil` };
+  writeFileSync(libFile, JSON.stringify(lib, null, 1));
+  db[k] = db[k].filter(p => !(p.custom && p.id === id));
+  return { deleted: id, file: libFile };
 }
 
 const kind = z.enum(Object.keys(KINDS));
-const brief = (k, p) => ({ id: p.id, name: KINDS[k].name(p), ...Object.fromEntries(KINDS[k].cols.filter(c => p[c] != null).map(c => [c, p[c]])) });
+const brief = (k, p) => ({ id: p.id, name: KINDS[k].name(p), ...(p.custom ? { own: true } : {}), ...Object.fromEntries(KINDS[k].cols.filter(c => p[c] != null).map(c => [c, p[c]])) });
 
 export function searchParts({ kind: k, query = '', min = {}, max = {}, limit = 20 }) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -56,7 +76,8 @@ export function simulateBuild(a) {
     const { wh_per_kg, ...own } = spec.overrides || {};
     v[V_KEY[role]] = { ...base, ...own };
     if (role === 'battery' && wh_per_kg) own.weight_g = v.batt.weight_g = Math.round(packWh(v.batt) / wh_per_kg * 1000);
-    edits[LINK_KIND[role]] = { id: spec.id, edits: own };
+    const { id, brand, model, source, notes, custom, ...fields } = p?.custom ? p : {};
+    edits[LINK_KIND[role]] = p?.custom ? { edits: { ...fields, ...own } } : { id: spec.id, edits: own }; // own parts: values instead of the id, the browser may not know it
     if (p) names[k] = KINDS[k].name(p);
   }
   if (errors.length) return { errors };
@@ -149,6 +170,26 @@ export function createServer() {
       measured_groups: z.array(z.enum(Object.keys(MEAS))).optional().describe('was beim Wiegen dran war, Standard alles'),
     },
   }, a => { const r = simulateBuild(a); return r.errors ? { ...json(r), isError: true } : json(r); });
+
+  const partInput = z.record(z.string(), z.union([z.number(), z.string(), z.boolean()]))
+    .describe('Datenblattwerte. Pflicht: brand, model. Feldnamen wie bei get_part, z. B. Motor {"brand":"X","model":"Y","kv":900,"weight_g":120,"source":"https://…"}');
+  server.registerTool('save_part', {
+    title: 'Eigenes Teil speichern',
+    description: `Legt ein Teil in der eigenen Bibliothek an oder ersetzt es (gleiche id). Ohne id wird sie aus Marke und Modell gebildet. Die Datei (${libFile}) lässt sich in der Web-App unter „Bibliothek importieren“ laden. Das Teil ist sofort in search_parts und simulate_build verfügbar.`,
+    inputSchema: { kind, part: partInput },
+  }, ({ kind: k, part }) => { const r = savePart(k, part); return r.error ? { ...json(r), isError: true } : json(r); });
+
+  server.registerTool('delete_part', {
+    title: 'Eigenes Teil löschen',
+    description: 'Entfernt ein Teil aus der eigenen Bibliothek. Eingebaute Teile lassen sich nicht löschen.',
+    inputSchema: { kind, id: z.string() },
+  }, ({ kind: k, id }) => { const r = deletePart(k, id); return r.error ? { ...json(r), isError: true } : json(r); });
+
+  server.registerTool('list_own_parts', {
+    title: 'Eigene Bibliothek anzeigen',
+    description: 'Alle eigenen Teile und der Pfad der Bibliotheksdatei.',
+    inputSchema: {},
+  }, () => json({ file: libFile, parts: readLib() }));
 
   return server;
 }

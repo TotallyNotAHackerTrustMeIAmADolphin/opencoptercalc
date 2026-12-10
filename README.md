@@ -55,7 +55,7 @@ claude mcp add opencoptercalc -- node /pfad/zu/opencoptercalc/mcp/stdio.mjs
 
 Unter Windows den Pfad mit `/` oder doppeltem `\\` schreiben, z. B. `C:/Users/du/opencoptercalc/mcp/stdio.mjs`.
 
-**Eigene Teile:** Die Datei aus „Eigene Teile exportieren“ in der Web-App lädt der Server über die Umgebungsvariable `OCC_CUSTOM_PARTS=/pfad/teile.json` (bei Claude Desktop als `"env": { "OCC_CUSTOM_PARTS": "…" }` neben `args`).
+**Eigene Bibliothek:** Der Server pflegt eigene Teile in einer JSON-Datei, Standard ist `~/.opencoptercalc/eigene-teile.json`. Das Format ist dasselbe wie beim Export der Web-App. Eine andere Datei, z. B. einen Export aus der App, stellst du mit der Umgebungsvariable `OCC_CUSTOM_PARTS=/pfad/teile.json` ein (bei Claude Desktop als `"env": { "OCC_CUSTOM_PARTS": "…" }` neben `args`).
 
 Nach `git pull` hat der Server die neuen Teile beim nächsten Start.
 
@@ -67,12 +67,18 @@ Einfach in normaler Sprache fragen. Der Assistent wählt die Tools selbst, zum B
 - „Rechne meinen Quad mit T-Motor F60 Pro V, 5x4.3x3 und 6S 1300 mAh durch. Gewogen wiegt er 680 g.“
 - „Koax-Hexa für 200 kg Nutzlast, Akku mit 400 Wh/kg. Wie lange fliegt er?“
 - „Welche Motoren mit 900–1100 KV und unter 60 g gibt es?“
+- „Leg mir den Motor aus diesem Datenblatt als eigenes Teil an: …“
 
 | Tool | Zweck |
 |---|---|
 | `search_parts` | Bibliothek durchsuchen: Suchwörter (alle müssen vorkommen) plus Min-/Max-Filter je Feld, z. B. `{"kind":"motors","query":"t-motor","min":{"kv":1700},"max":{"weight_g":35}}` |
 | `get_part` | alle Datenblattwerte und die Quelle eines Teils, dazu die Werte, die das Modell schätzt |
 | `simulate_build` | ganze Konfiguration rechnen: Gewicht je Posten, Flugzeiten, Schub/Gewicht, Ströme, Temperaturen, Warnungen und `app_link` |
+| `save_part` | eigenes Teil anlegen oder ersetzen (gleiche `id`). Pflicht sind `brand` und `model`, die übrigen Felder heißen wie bei `get_part`. Ohne `id` entsteht sie aus Marke und Modell. |
+| `delete_part` | eigenes Teil löschen. Eingebaute Teile bleiben. |
+| `list_own_parts` | alle eigenen Teile und der Pfad der Datei |
+
+Eigene Teile stehen sofort in `search_parts` (markiert mit `own: true`) und in `simulate_build` zur Verfügung. Ein eigenes Teil mit der `id` eines eingebauten Teils ersetzt dieses. In die Web-App kommen sie, wenn du die Datei im Tab „Teile-Bibliothek“ mit „Bibliothek importieren…“ lädst. Ein `app_link` funktioniert auch ohne Import: Er enthält bei eigenen Teilen alle Werte statt der `id`. Wenn ein Teil in die gemeinsame Bibliothek gehört, siehe [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Wichtige Felder von `simulate_build`:
 

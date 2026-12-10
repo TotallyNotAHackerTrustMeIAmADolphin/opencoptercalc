@@ -12,7 +12,7 @@ const call = async (name, args) => { const r = await client.callTool({ name, arg
 
 test('MCP: Tools vorhanden', async () => {
   const { tools } = await client.listTools();
-  assert.deepStrictEqual(tools.map(t => t.name).sort(), ['get_part', 'search_parts', 'simulate_build']);
+  assert.deepStrictEqual(tools.map(t => t.name).sort(), ['delete_part', 'get_part', 'list_own_parts', 'save_part', 'search_parts', 'simulate_build']);
 });
 
 test('MCP: search_parts mit Filter', async () => {
