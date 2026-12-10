@@ -244,7 +244,7 @@ function renderKpis(s, auw) {
     kpi('Flugzeit Schweben', fmt(s.battery.flightHoverMin) + ' min', s.battery.flightHoverMin > 8 ? 'ok' : 'warn'),
     kpi('Flugzeit gemischt', fmt(s.battery.flightMixedMin) + ' min'),
     kpi('Flugzeit Vollgas', fmt(s.battery.flightMaxMin) + ' min'),
-    kpi('Schub/Gewicht', fmt(s.total.thrustWeight, 1) + ' : 1', s.total.thrustWeight >= 2 ? 'ok' : 'bad'),
+    kpi('Schub/Gewicht', fmt(s.total.thrustWeight, 2) + ' : 1', s.total.thrustWeight >= 2 ? 'ok' : s.total.thrustWeight >= 1.5 ? 'warn' : 'bad'),
     kpi('Schwebegas', fmt(h.throttle * 100, 0) + ' %', h.throttle < 0.65 ? 'ok' : h.throttle < 0.8 ? 'warn' : 'bad'),
     kpi('Strom Schweben (gesamt)', fmt(s.total.hoverI) + ' A'),
     maxCurrentKpi(s),

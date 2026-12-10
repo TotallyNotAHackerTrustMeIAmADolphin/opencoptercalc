@@ -161,7 +161,7 @@ function warnings(s, v, w) {
   if (!s.hover.feasible) w.push(['bad', 'Kann nicht schweben: der Antrieb schafft das Abfluggewicht nicht.']);
   else if (s.hover.throttle > 0.8) w.push(['bad', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: keine Reserve zum Steuern (Ziel < 60 %).`]);
   else if (s.hover.throttle > 0.65) w.push(['warn', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: wenig Reserve.`]);
-  if (s.total.thrustWeight < 2) w.push(['warn', `Schub/Gewicht ${fmt(s.total.thrustWeight, 1)}: für sicheres Fliegen mind. 2 empfohlen.`]);
+  if (s.total.thrustWeight < 2) w.push(['warn', `Schub/Gewicht ${fmt(s.total.thrustWeight, 2)}: für sicheres Fliegen mind. 2 empfohlen.`]);
   if (m.maxCurrent_A && s.max.Imotor > m.maxCurrent_A) w.push(['bad', `Motorstrom bei Vollgas ${fmt(s.max.Imotor)} A > Motor-Maximum ${m.maxCurrent_A} A.`]);
   if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
   if (v.esc.contCurrent_A && s.max.Imotor > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.Imotor)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
