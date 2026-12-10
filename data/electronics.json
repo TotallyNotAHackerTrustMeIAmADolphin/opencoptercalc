@@ -98,11 +98,21 @@
   {
     "id": "holybro-pixhawk-6c",
     "brand": "Holybro",
-    "model": "Pixhawk 6C",
+    "model": "Pixhawk 6C (Aluminum Case)",
     "category": "fc",
     "weight_g": 59.3,
     "voltage": "4.9-5.5V (POWER1/POWER2)",
     "source": "https://docs.px4.io/main/en/flight_controller/pixhawk6c"
+  },
+  {
+    "id": "holybro-pixhawk-6c-plastic",
+    "brand": "Holybro",
+    "model": "Pixhawk 6C (Plastic Case)",
+    "category": "fc",
+    "weight_g": 34.6,
+    "voltage": "max. 6V input, USB 4.75-5.25V",
+    "source": "https://docs.holybro.com/autopilot/pixhawk-6c/technical-specification",
+    "note": "Holybro: Weight (Plastic Case) 34.6 g, Aluminum Case 59.3 g; 84.8 x 44 x 12.4 mm. Power consumption not published."
   },
   {
     "id": "holybro-pixhawk-6c-mini",

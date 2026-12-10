@@ -4480,7 +4480,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 51.6 g. X8 / X8 G2 optional prop",
-    "source": "https://www.hobbywing.com/en/products/mfp-30x11"
+    "source": "https://www.hobbywing.com/en/products/mfp-30x11",
+    "tConst": 1.291,
+    "pConst": 1.02,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotor-x8108",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x8-100kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-mfp-30x11s-folding",
@@ -4508,7 +4512,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 89 g. X9 prop (often sold as \"3411\")",
-    "source": "https://www.hobbywing.com/en/products/mfp-34x11"
+    "source": "https://www.hobbywing.com/en/products/mfp-34x11",
+    "tConst": 1.33,
+    "pConst": 0.925,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotor-x9109",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x9-110kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-mfp-36x11-folding",
@@ -4536,7 +4544,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 75.5 g. X9 Plus prop; X9 Plus product page lists total 242±5 g",
-    "source": "https://www.hobbywing.com/en/products/mfp-36x190"
+    "source": "https://www.hobbywing.com/en/products/mfp-36x190",
+    "tConst": 0.847,
+    "pConst": 0.534,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotor-x9-plus112.html",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x9-plus-100kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-mfp-43x14-folding",
@@ -4550,7 +4562,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 146 g. X9 Plus G2L / X11 prop (often sold as \"4314\")",
-    "source": "https://www.hobbywing.com/en/products/mfp-43x14"
+    "source": "https://www.hobbywing.com/en/products/mfp-43x14",
+    "tConst": 1.101,
+    "pConst": 0.822,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotor-x11-plus270",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x11-plus-85kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-mfc-48x17.5-folding",
@@ -4578,7 +4594,11 @@
     "family": "multirotor",
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 293 g. X13 prop",
-    "source": "https://www.hobbywing.com/en/products/mfp-56x20"
+    "source": "https://www.hobbywing.com/en/products/mfp-56x20",
+    "tConst": 1.08,
+    "pConst": 0.788,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotorx13",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 4 manufacturer test-stand rows (hobbywing-xrotor-x13-14s-60kv, hobbywing-xrotor-x13-18s-45kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
   },
   {
     "id": "hobbywing-msc-16x5.4",

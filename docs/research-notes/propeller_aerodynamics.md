@@ -227,3 +227,13 @@ APC PER3 files give predicted (not measured) Ct, Cp, η, thrust, power, torque, 
 
 ### Gaps
 - I found no quantified APC-predicted vs. measured error statistics. APC's 2022 accuracy claim is from the vendor and unverified.
+
+## Große Props (26–56″) aus Hersteller-Prüfstandsdaten (2026-12-10)
+
+Methode: `node tests/prop-fit.mjs 26` fittet pConst/tConst je Prop aus den Zeilen in `tests/thrust-tests.json` (Schub, Drehzahl, Strom, Spannung). Ct kommt direkt aus Schub und Drehzahl, die Wellenleistung aus (I/Gas − Io)·U/min/Kv. Damit hängt der Fit nur von Kv und Io des Motors ab, nicht von Rm.
+
+Ergebnis: Große Carbon-Props landen bei tConst ≈ 1,0–1,3 und pConst ≈ 0,8–1,05. Das ergibt einen Gütegrad FM ≈ 0,65–0,8. Der Carbon-Standard (1,0 / 1,15) liegt bei FM 0,48, also rund 35 % zu viel Schwebeleistung. Unabhängige Gegenprobe am X11-Plus-50-%-Punkt (15,3 kg, 1908 W, 43″): Die ideale Strahlleistung beträgt 1233 W. Mit η ≈ 0,85 für Motor und Regler folgt FM ≈ 0,76.
+
+Eingetragen sind vorerst nur die Hobbywing-MFP-Props (30x11, 34x11, 36x19, 43x14, 56x20). Bei den T-Motor-G- und KDE-Props verbessert der Fit den Strom (mittlere Abweichung bei 50 % Gas 40 → 21 %, bei 100 % 76 → 50 %). Der Vollgas-Schub wird aber zu hoch (17 → 47 %). Ursache ist das Motormodell: Mit gemessenem Prop sagt es bei Vollgas 10–30 % zu viel Drehzahl voraus. Der effektive Widerstand (Gas·U − U/min/Kv)/I_Motor liegt in den Messungen 3–10× über dem Datenblatt-Rm (z. B. U15 II 80 Kv: 0,091 Ω statt 0,017 Ω). Bisher haben sich der zu leichte Standard-Prop und das zu starke Motormodell gegenseitig aufgehoben. Erst wenn das Motormodell bei Vollgas korrigiert ist, kommen die übrigen Fits in die DB.
+
+Offen: ob die Lücke am Regler liegt (100 % Gas ≠ 100 % Tastgrad, FOC-Timing), am Prüfstand (Zuleitung) oder an zu hoch angegebenen Kv-Werten. Der Kv-Ansatz allein erklärt sie nicht: Beim U15 II ergibt sich bei 50 % Gas ein effektiver Kv von 76, bei 100 % von 66.
