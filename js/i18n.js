@@ -67,7 +67,7 @@ const EN = {
   'Akku: Spannung & Strom über die Flugzeit (Schweben)': 'Battery: voltage & current over flight time (hover)', 'Flugzeit im Schwebeflug [min]': 'Hover flight time [min]',
   'Zellspannung unter Last [V]': 'Cell voltage under load [V]',
   'Konstante Schwebeleistung; die Spannung sinkt mit dem Ladestand, deshalb steigt der Strom.': 'Constant hover power; the voltage drops with the charge, so the current rises.',
-  'Flugzeit über Zuladung': 'Flight time over payload', 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)': 'additional payload [g] (up to 80 % hover throttle)',
+  'Flugzeit über Zuladung': 'Flight time over payload', 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)': 'additional payload [g] (up to 80 % hover throttle)', 'Schon ohne Zuladung über 80 % Schwebegas': 'Above 80 % hover throttle even without payload',
   'Schwebeflugzeit [min]': 'Hover flight time [min]', 'Reiseflug: Strom & Flugzeit über Geschwindigkeit': 'Cruise: current & flight time over speed',
   'Geschwindigkeit [km/h]': 'Speed [km/h]', 'Flugzeit [min]': 'Flight time [min]',
   // actions

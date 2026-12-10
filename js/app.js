@@ -277,12 +277,14 @@ function renderDetails(s) {
 
 // ---------- charts (SVG: sharp at any zoom and in print) ----------
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-function chart(el, series, xLabel) {
+function chart(el, series, xLabel, emptyNote) {
   // viewBox in on-screen pixels so text keeps its size; the SVG stays sharp when zoomed or printed.
   const W = el.clientWidth || 640, H = Math.round(Math.min(320, Math.max(220, W * 0.45))), L = 52, R = 52, T = 30, B = 40;
   let o = '';
   const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
     o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
+  series = series.filter(s => s.pts.some(p => Number.isFinite(p[1]))); // a series without values would give NaN axes
+  if (!series.length && emptyNote) txt(W / 2, H / 2, tr(emptyNote), 'middle');
   if (series.length) {
     const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
     const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
@@ -323,7 +325,7 @@ function drawCharts(s) {
     const pay = maxPay * i / 20, r = simulate({ ...s.input, auw_g: s.input.auw_g + pay });
     pts.push([pay, r.hover.feasible && r.hover.throttle <= 0.8 ? r.battery.flightHoverMin : NaN]);
   }
-  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)');
+  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)', 'Schon ohne Zuladung über 80 % Schwebegas');
 }
 
 // ---------- persistence: share link + local saves ----------
