@@ -32,7 +32,7 @@ const EN = {
   'sehr gut': 'very good', 'gut': 'good', 'mittel': 'medium', 'gering': 'poor', 'schlecht': 'bad',
   'Durchmesser ["]': 'Diameter ["]', 'Steigung ["]': 'Pitch ["]', 'Blätter': 'Blades', 'Gewicht/Stück [g]': 'Weight/piece [g]',
   'Akku': 'Battery', 'Zellen S': 'Cells S', 'parallel P': 'parallel P', 'Kapazität Pack [mAh]': 'Pack capacity [mAh]', 'C Dauer': 'C continuous',
-  'Gewicht Pack [g]': 'Pack weight [g]', 'Zellchemie': 'Cell chemistry', 'Nennspannung/Zelle [V]': 'Nominal voltage/cell [V]', 'Ri/Zelle [Ω]': 'Ri/cell [Ω]',
+  'Gewicht Pack [g]': 'Pack weight [g]', 'Energiedichte [Wh/kg]': 'Energy density [Wh/kg]', 'Zellchemie': 'Cell chemistry', 'Nennspannung/Zelle [V]': 'Nominal voltage/cell [V]', 'Ri/Zelle [Ω]': 'Ri/cell [Ω]',
   'Ladezustand': 'Charge state', 'voll': 'full', 'tief': 'low', 'max. Entladung [%]': 'max. discharge [%]',
   'Regler (ESC)': 'ESC', 'Dauerstrom [A]': 'Continuous current [A]', 'Motoren je Einheit': 'Motors per unit', 'Gewicht/Einheit [g]': 'Weight/unit [g]', 'Widerstand [Ω]': 'Resistance [Ω]',
   'nur passende zu den anderen Teilen, nach Flugzeit sortiert': 'only parts matching the others, sorted by flight time', 'kein Treffer': 'no match',

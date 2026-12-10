@@ -117,7 +117,14 @@ function initPartCards() {
       markEdited(card, inp); recompute();
     });
   }
+  // Wh/kg is not stored: it shows capacity × voltage / weight, and typing one sets the pack weight from it.
+  $('#batt-whkg').addEventListener('input', e => {
+    const b = last?.v.batt, d = num(e.target.value), w = $('.card.part[data-kind="batteries"] [data-f="weight_g"]');
+    if (!d || !packWh(b)) return;
+    w.value = Math.round(packWh(b) / d * 1000); w._own = true; markEdited(w.closest('.card'), w); recompute();
+  });
 }
+const packWh = b => b?.cells_s && b.capacity_mAh ? b.capacity_mAh / 1000 * (b.cellVoltage_nom || 3.7) * b.cells_s : 0;
 // S or P changed: pack capacity and weight follow, unless the user typed their own values there.
 function rescalePack(card) {
   const base = state.parts.batteries?.base, f = n => $(`[data-f="${n}"]`, card);
@@ -242,6 +249,8 @@ function recompute() {
     const e = state.extras[inp.dataset.i], w = inp.dataset.k === 'power_W';
     inp.placeholder = !packV || e[inp.dataset.k] != null ? '' : w ? (e.current_A ? `≈ ${fmt(e.current_A * packV, 1)}` : '') : (e.power_W ? `≈ ${fmt(e.power_W / packV, 2)}` : '');
   }
+  const wk = $('#batt-whkg');
+  if (document.activeElement !== wk) wk.value = packWh(v.batt) && v.batt.weight_g ? Math.round(packWh(v.batt) / v.batt.weight_g * 1000) : '';
   renderWeight(items, auw, sim);
   renderKpis(sim, auw);
   renderDetails(sim);
