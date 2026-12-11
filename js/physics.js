@@ -1,7 +1,7 @@
 // Drive physics for multicopters. Pure functions, no DOM: runs in the browser and in Node tests.
 // Model: momentum theory for hover, prop coefficients for static/full throttle,
 // DC motor model (Kv, Io, Rm) behind a PWM ESC, battery with internal resistance.
-// Where each constant in K comes from: docs/rechenmodell-research.md.
+// Where each constant in K comes from: docs/model-research.md.
 
 export const G = 9.80665;
 
@@ -40,7 +40,8 @@ export const K = {
 const cellOcv = s => -1.031 * Math.exp(-35 * s) + 3.685 + 0.2156 * s - 0.1178 * s * s + 0.3201 * s ** 3;
 const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
 
-export const COOLING = { 'sehr gut': 0.75, gut: 1.0, mittel: 1.25, gering: 1.6, schlecht: 2.0 };
+// German keys: values of links and configs saved before the switch to English.
+export const COOLING = { 'very good': 0.75, good: 1.0, medium: 1.25, poor: 1.6, bad: 2.0, 'sehr gut': 0.75, gut: 1.0, mittel: 1.25, gering: 1.6, schlecht: 2.0 };
 
 export function airDensity({ elevation = 0, tempC = 15, qnh = 1013.25 } = {}) {
   const p = qnh * 100 * Math.pow(1 - 2.25577e-5 * elevation, 5.25588);
@@ -98,7 +99,7 @@ export function simulate(cfg, k = K) {
   const kt = 60 / (2 * Math.PI * m.kv);
   const rpmRef = m.kv * (m.ioV || 10);
   const io = rpm => m.io * k.ioFactor * Math.pow(Math.max(rpm, 1) / rpmRef, k.ioExp);
-  const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'gut'] ?? 1);
+  const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'good'] ?? 1);
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
   const propPower = (rpm, c) => c.cp * rho * Math.pow(rpm / gear / 60, 3) * Math.pow(D, 5);

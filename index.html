@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenCopterCalc – Multikopter-Konfigurator &amp; Simulator</title>
+<title data-i18n="app.title">OpenCopterCalc – Multicopter configurator &amp; simulator</title>
 <link rel="stylesheet" href="css/style.css?v=dev">
 <!-- v=dev is replaced by the commit id on deploy, so browsers fetch fresh files after every update -->
-<script type="importmap">{ "imports": { "./js/physics.js": "./js/physics.js?v=dev", "./js/config.js": "./js/config.js?v=dev", "./js/model-notes.js": "./js/model-notes.js?v=dev", "./js/help.js": "./js/help.js?v=dev", "./js/i18n.js": "./js/i18n.js?v=dev" } }</script>
+<script type="importmap">{ "imports": { "./js/physics.js": "./js/physics.js?v=dev", "./js/config.js": "./js/config.js?v=dev", "./js/model-notes.js": "./js/model-notes.js?v=dev", "./js/help.js": "./js/help.js?v=dev", "./js/i18n.js": "./js/i18n.js?v=dev", "./locales/en.js": "./locales/en.js?v=dev", "./locales/de.js": "./locales/de.js?v=dev" } }</script>
 </head>
 <body>
 <header>
   <h1>OpenCopterCalc</h1>
-  <p class="sub">Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Typisch ca. 12 % Abweichung zu Herstellermessungen, Details im Tab Rechenmodell.</p>
+  <p class="sub" data-i18n="app.subtitle">Multicopter configurator and drive simulator. Open source, parts database in the repo. Typically about 12 % off manufacturer measurements, details in the Model tab.</p>
   <p class="print-only" id="print-link"></p>
   <nav>
-    <button data-tab="config" class="active">Konfigurator</button>
-    <button data-tab="library">Teile-Bibliothek</button>
-    <button data-tab="about">Rechenmodell</button>
+    <button data-tab="config" class="active" data-i18n="nav.config">Configurator</button>
+    <button data-tab="library" data-i18n="nav.library">Parts library</button>
+    <button data-tab="about" data-i18n="nav.model">Model</button>
   </nav>
 </header>
 
@@ -25,134 +25,134 @@
   <div class="layout">
     <div class="col-config">
       <div class="card" id="card-general">
-        <h2>Allgemein</h2>
-        <label class="title-field">Titel der Konfiguration <input id="g-title" type="text" placeholder="z. B. Hexa 600 mit 8-Zoll-Props" maxlength="80"></label>
-        <div class="title-field load-row"><select id="saved-configs"><option value="">Konfiguration laden…</option></select>
-          <button id="btn-del-saved" class="small" type="button" hidden>Gespeicherte löschen</button></div>
+        <h2 data-i18n="general.title">General</h2>
+        <label class="title-field"><span data-i18n="general.configTitle">Configuration title</span> <input id="g-title" type="text" placeholder="e.g. Hexa 600 with 8-inch props" data-i18n-placeholder="general.configTitlePlaceholder" maxlength="80"></label>
+        <div class="title-field load-row"><select id="saved-configs"><option value="" data-i18n="general.loadConfig">Load configuration…</option></select>
+          <button id="btn-del-saved" class="small" type="button" hidden data-i18n="general.deleteSaved">Delete saved</button></div>
         <p id="drone-info" class="src" hidden></p>
         <div class="grid3">
-          <label>Rotoren <select id="g-rotors"><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
-          <label>Anordnung <select id="g-coax"><option value="flat">flach</option><option value="coax">koaxial</option></select></label>
-          <label>Getriebe <input id="g-gear" type="number" step="0.1" value="1"></label>
-          <label>Bauform (Luftwiderstand) <select id="g-design"><option value="low drag">windschnittig</option><option value="with fairing">mit Haube</option><option value="Race">Race</option><option value="Freestyle">Freestyle</option><option value="standard" selected>Standard</option><option value="ducted">mit Ducts (Whoop)</option><option value="small Gimbal">mit kleinem Gimbal</option><option value="large Gimbal">mit großem Gimbal</option></select></label>
+          <label><span data-i18n="general.rotors">Rotors</span> <select id="g-rotors"><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
+          <label><span data-i18n="general.layout">Layout</span> <select id="g-coax"><option value="flat" data-i18n="general.flat">flat</option><option value="coax" data-i18n="general.coaxial">coaxial</option></select></label>
+          <label><span data-i18n="general.gear">Gear ratio</span> <input id="g-gear" type="number" step="0.1" value="1"></label>
+          <label><span data-i18n="general.design">Body shape (drag)</span> <select id="g-design"><option value="low drag" data-i18n="design.lowDrag">low drag</option><option value="with fairing" data-i18n="design.withFairing">with fairing</option><option value="Race" data-i18n="design.race">Race</option><option value="Freestyle" data-i18n="design.freestyle">Freestyle</option><option value="standard" selected data-i18n="design.standard">Standard</option><option value="ducted" data-i18n="design.ducted">with ducts (whoop)</option><option value="small Gimbal" data-i18n="design.smallGimbal">with small gimbal</option><option value="large Gimbal" data-i18n="design.largeGimbal">with large gimbal</option></select></label>
         </div>
-        <h3>Umgebung</h3>
+        <h3 data-i18n="general.environment">Environment</h3>
         <div class="grid3">
-          <label>Flugplatzhöhe [m] <input id="env-elev" type="number" value="500"></label>
-          <label>Lufttemperatur [°C] <input id="env-temp" type="number" value="25"></label>
-          <label>Luftdruck QNH [hPa] <input id="env-qnh" type="number" value="1013"></label>
+          <label><span data-i18n="env.elevation">Field elevation [m]</span> <input id="env-elev" type="number" value="500"></label>
+          <label><span data-i18n="env.temp">Air temperature [°C]</span> <input id="env-temp" type="number" value="25"></label>
+          <label><span data-i18n="env.qnh">Air pressure QNH [hPa]</span> <input id="env-qnh" type="number" value="1013"></label>
         </div>
       </div>
 
       <div class="card part" data-kind="frames">
-        <h2>Rahmen</h2>
+        <h2 data-i18n="part.frame">Frame</h2>
         <div class="picker"></div>
         <div class="fields grid3">
-          <label>Gewicht [g] <input data-f="weight_g" type="number"></label>
-          <label>Achsabstand [mm] <input data-f="wheelbase_mm" type="number"></label>
-          <label>max. Prop ["] <input data-f="maxProp_in" type="number" step="0.1"></label>
+          <label><span data-i18n="field.weight">Weight [g]</span> <input data-f="weight_g" type="number"></label>
+          <label><span data-i18n="field.wheelbase">Wheelbase [mm]</span> <input data-f="wheelbase_mm" type="number"></label>
+          <label><span data-i18n="field.maxProp">max. prop ["]</span> <input data-f="maxProp_in" type="number" step="0.1"></label>
         </div>
       </div>
 
       <div class="card part" data-kind="motors">
-        <h2>Motor</h2>
+        <h2 data-i18n="part.motor">Motor</h2>
         <div class="picker"></div>
         <div class="fields grid3">
-          <label>Kv [U/min/V] <input data-f="kv" type="number"></label>
-          <label>Leerlaufstrom Io [A] <input data-f="io_A" type="number" step="0.01"></label>
-          <label>@ Spannung [V] <input data-f="io_V" type="number" step="0.1"></label>
-          <label>Widerstand Rm [Ω] <input data-f="rm_ohm" type="number" step="0.001"></label>
-          <label>Gewicht [g] <input data-f="weight_g" type="number" step="0.1"></label>
-          <label>max. Strom [A] <input data-f="maxCurrent_A" type="number" step="0.1"></label>
-          <label>max. Leistung [W] <input data-f="maxPower_W" type="number"></label>
-          <label>Kühlung <select data-f="cooling"><option value="sehr gut">sehr gut</option><option value="gut" selected>gut</option><option value="mittel">mittel</option><option value="gering">gering</option><option value="schlecht">schlecht</option></select></label>
+          <label><span data-i18n="field.kv">Kv [rpm/V]</span> <input data-f="kv" type="number"></label>
+          <label><span data-i18n="field.io">No-load current Io [A]</span> <input data-f="io_A" type="number" step="0.01"></label>
+          <label><span data-i18n="field.ioV">@ voltage [V]</span> <input data-f="io_V" type="number" step="0.1"></label>
+          <label><span data-i18n="field.rm">Resistance Rm [Ω]</span> <input data-f="rm_ohm" type="number" step="0.001"></label>
+          <label><span data-i18n="field.weight">Weight [g]</span> <input data-f="weight_g" type="number" step="0.1"></label>
+          <label><span data-i18n="field.maxCurrent">max. current [A]</span> <input data-f="maxCurrent_A" type="number" step="0.1"></label>
+          <label><span data-i18n="field.maxPower">max. power [W]</span> <input data-f="maxPower_W" type="number"></label>
+          <label><span data-i18n="field.cooling">Cooling</span> <select data-f="cooling"><option value="very good" data-i18n="cooling.veryGood">very good</option><option value="good" selected data-i18n="cooling.good">good</option><option value="medium" data-i18n="cooling.medium">medium</option><option value="poor" data-i18n="cooling.poor">poor</option><option value="bad" data-i18n="cooling.bad">bad</option></select></label>
         </div>
       </div>
 
       <div class="card part" data-kind="props">
-        <h2>Propeller</h2>
+        <h2 data-i18n="part.prop">Propeller</h2>
         <div class="picker"></div>
         <div class="fields grid3">
-          <label>Durchmesser ["] <input data-f="diameter_in" type="number" step="0.1"></label>
-          <label>Steigung ["] <input data-f="pitch_in" type="number" step="0.1"></label>
-          <label>Blätter <input data-f="blades" type="number" min="2" max="6"></label>
-          <label>Gewicht/Stück [g] <input data-f="weight_g" type="number" step="0.1"></label>
+          <label><span data-i18n="field.diameter">Diameter ["]</span> <input data-f="diameter_in" type="number" step="0.1"></label>
+          <label><span data-i18n="field.pitch">Pitch ["]</span> <input data-f="pitch_in" type="number" step="0.1"></label>
+          <label><span data-i18n="field.blades">Blades</span> <input data-f="blades" type="number" min="2" max="6"></label>
+          <label><span data-i18n="field.weightPiece">Weight/piece [g]</span> <input data-f="weight_g" type="number" step="0.1"></label>
           <label>PConst <input data-f="pConst" type="number" step="0.01"></label>
           <label>TConst <input data-f="tConst" type="number" step="0.01"></label>
         </div>
       </div>
 
       <div class="card part" data-kind="batteries">
-        <h2>Akku</h2>
+        <h2 data-i18n="part.battery">Battery</h2>
         <div class="picker"></div>
         <div class="fields grid3">
-          <label>Zellen S <input data-f="cells_s" type="number" min="1"></label>
-          <label>parallel P <input data-f="cells_p" type="number" min="1"></label>
-          <label>Kapazität Pack [mAh] <input data-f="capacity_mAh" type="number"></label>
-          <label>C Dauer <input data-f="c_cont" type="number"></label>
-          <label>Gewicht Pack [g] <input data-f="weight_g" type="number"></label>
-          <label>Energiedichte [Wh/kg] <input id="batt-whkg" type="number" step="1"></label>
-          <label>Zellchemie <select data-f="chemistry"><option selected>LiPo</option><option>LiHV</option><option>Li-Ion</option></select></label>
-          <label>Nennspannung/Zelle [V] <input data-f="cellVoltage_nom" type="number" step="0.01"></label>
-          <label>Ri/Zelle [Ω] <input data-f="ri_cell_ohm" type="number" step="0.0001"></label>
-          <label>Ladezustand <select data-f="chargeState"><option value="full">voll</option><option value="normal" selected>normal</option><option value="low">tief</option></select></label>
-          <label>max. Entladung [%] <input data-f="maxDischarge" type="number" value="85"></label>
+          <label><span data-i18n="field.cellsS">Cells S</span> <input data-f="cells_s" type="number" min="1"></label>
+          <label><span data-i18n="field.cellsP">parallel P</span> <input data-f="cells_p" type="number" min="1"></label>
+          <label><span data-i18n="field.capacity">Pack capacity [mAh]</span> <input data-f="capacity_mAh" type="number"></label>
+          <label><span data-i18n="field.cCont">C continuous</span> <input data-f="c_cont" type="number"></label>
+          <label><span data-i18n="field.packWeight">Pack weight [g]</span> <input data-f="weight_g" type="number"></label>
+          <label><span data-i18n="field.energyDensity">Energy density [Wh/kg]</span> <input id="batt-whkg" type="number" step="1"></label>
+          <label><span data-i18n="field.chemistry">Cell chemistry</span> <select data-f="chemistry"><option selected>LiPo</option><option>LiHV</option><option>Li-Ion</option></select></label>
+          <label><span data-i18n="field.cellVoltage">Nominal voltage/cell [V]</span> <input data-f="cellVoltage_nom" type="number" step="0.01"></label>
+          <label><span data-i18n="field.riCell">Ri/cell [Ω]</span> <input data-f="ri_cell_ohm" type="number" step="0.0001"></label>
+          <label><span data-i18n="field.chargeState">Charge state</span> <select data-f="chargeState"><option value="full" data-i18n="charge.full">full</option><option value="normal" selected data-i18n="charge.normal">normal</option><option value="low" data-i18n="charge.low">low</option></select></label>
+          <label><span data-i18n="field.maxDischarge">max. discharge [%]</span> <input data-f="maxDischarge" type="number" value="85"></label>
         </div>
       </div>
 
       <div class="card part" data-kind="escs">
-        <h2>Regler (ESC)</h2>
+        <h2 data-i18n="part.esc">ESC</h2>
         <div class="picker"></div>
         <div class="fields grid3">
-          <label>Dauerstrom [A] <input data-f="contCurrent_A" type="number"></label>
-          <label>Motoren je Einheit <input data-f="motorsPerUnit" type="number" min="1"></label>
-          <label>Gewicht/Einheit [g] <input data-f="weight_g" type="number" step="0.1"></label>
-          <label>Widerstand [Ω] <input data-f="ri_ohm" type="number" step="0.0001"></label>
+          <label><span data-i18n="field.contCurrent">Continuous current [A]</span> <input data-f="contCurrent_A" type="number"></label>
+          <label><span data-i18n="field.motorsPerUnit">Motors per unit</span> <input data-f="motorsPerUnit" type="number" min="1"></label>
+          <label><span data-i18n="field.weightUnit">Weight/unit [g]</span> <input data-f="weight_g" type="number" step="0.1"></label>
+          <label><span data-i18n="field.escRi">Resistance [Ω]</span> <input data-f="ri_ohm" type="number" step="0.0001"></label>
         </div>
       </div>
 
       <div class="card" id="card-extras">
-        <h2>Elektronik, Nutzlast &amp; Kleinteile</h2>
+        <h2 data-i18n="extras.title">Electronics, payload &amp; small parts</h2>
         <div class="picker" id="extras-picker"></div>
-        <table class="items" id="extras-table"><thead><tr><th>Teil</th><th>Anz.</th><th>g/Stück</th><th>Strom [A]</th><th>Leistung [W]</th><th></th></tr></thead><tbody></tbody></table>
-        <button id="extras-add-custom" class="small">+ freie Zeile (z. B. Nutzlast)</button>
-        <h3>Kabel, Stecker, Schrauben</h3>
+        <table class="items" id="extras-table"><thead><tr><th data-i18n="extras.part">Part</th><th data-i18n="extras.qty">Qty</th><th data-i18n="extras.gPiece">g/piece</th><th data-i18n="extras.current">Current [A]</th><th data-i18n="extras.power">Power [W]</th><th></th></tr></thead><tbody></tbody></table>
+        <button id="extras-add-custom" class="small" data-i18n="extras.addRow">+ free row (e.g. payload)</button>
+        <h3 data-i18n="misc.title">Wires, connectors, screws</h3>
         <div class="grid3">
-          <label>Pauschale [% der Teile] <input id="misc-pct" type="number" value="5" step="0.5"></label>
-          <label>oder fix [g] <input id="misc-fixed" type="number" placeholder="leer = Pauschale"></label>
+          <label><span data-i18n="misc.pct">Lump sum [% of parts]</span> <input id="misc-pct" type="number" value="5" step="0.5"></label>
+          <label><span data-i18n="misc.fixed">or fixed [g]</span> <input id="misc-fixed" type="number" placeholder="empty = lump sum" data-i18n-placeholder="misc.fixedPlaceholder"></label>
         </div>
       </div>
 
       <div class="card" id="card-measured">
-        <h2>Gewogenes Gewicht (optional)</h2>
-        <p class="src">Schon etwas gewogen? Gewicht eintragen und anhaken, was auf der Waage lag. Alles nicht Angehakte wird aus den Teilen dazugerechnet.</p>
-        <div class="grid3"><label>Gewogen [g] <input id="meas-g" type="number" min="0" placeholder="leer = aus Teilen"></label></div>
+        <h2 data-i18n="meas.title">Measured weight (optional)</h2>
+        <p class="src" data-i18n="meas.intro">Already weighed something? Enter the weight and tick what was on the scale. Everything not ticked is added from the parts.</p>
+        <div class="grid3"><label><span data-i18n="meas.weighed">Measured [g]</span> <input id="meas-g" type="number" min="0" placeholder="empty = from parts" data-i18n-placeholder="meas.placeholder"></label></div>
         <div class="checks" id="meas-incl">
-          <label><input type="checkbox" value="frame" checked> Rahmen</label>
-          <label><input type="checkbox" value="escs,extras" checked> Elektronik (Regler, FC, Nutzlast)</label>
-          <label><input type="checkbox" value="misc" checked> Kabel &amp; Kleinteile</label>
-          <label><input type="checkbox" value="motors" checked> Motoren</label>
-          <label><input type="checkbox" value="props" checked> Propeller</label>
-          <label><input type="checkbox" value="battery" checked> Akku</label>
+          <label><input type="checkbox" value="frame" checked> <span data-i18n="part.frame">Frame</span></label>
+          <label><input type="checkbox" value="escs,extras" checked> <span data-i18n="meas.electronics">Electronics (ESCs, FC, payload)</span></label>
+          <label><input type="checkbox" value="misc" checked> <span data-i18n="meas.misc">Wires &amp; small parts</span></label>
+          <label><input type="checkbox" value="motors" checked> <span data-i18n="meas.motors">Motors</span></label>
+          <label><input type="checkbox" value="props" checked> <span data-i18n="part.prop">Propeller</span></label>
+          <label><input type="checkbox" value="battery" checked> <span data-i18n="part.battery">Battery</span></label>
         </div>
       </div>
     </div>
 
     <div class="col-results">
       <div class="card" id="warnings"></div>
-      <div class="card"><h2>Ergebnis</h2><div id="kpis" class="kpis"></div></div>
-      <div class="card"><h2>Gewicht: woher kommt es?</h2><div id="weight"></div></div>
-      <div class="card"><h2>Details</h2><div id="details"></div></div>
-      <div class="card"><h2>Prüfstand: Schub &amp; Strom über Gas</h2><div class="chart" id="chart-throttle"></div></div>
-      <div class="card"><h2>Flugzeit über Zuladung</h2><div class="chart" id="chart-payload"></div></div>
-      <div class="card"><h2>Reichweite: Flugzeit &amp; Strecke über Geschwindigkeit</h2><div class="chart" id="chart-cruise"></div><p class="src">Geradeausflug in gleicher Höhe bei Windstille; grün hinterlegt: Geschwindigkeiten mit mindestens 95 % der besten Reichweite.</p></div>
-      <div class="card"><h2>Motor bei Volllast über Strom</h2><div class="chart" id="chart-motor"></div><p class="src">Spannung am Motor wie bei Vollgas, Strom durchgestimmt (wie mit größerem oder kleinerem Prop). Temperatur im Dauerbetrieb.</p></div>
+      <div class="card"><h2 data-i18n="card.result">Result</h2><div id="kpis" class="kpis"></div></div>
+      <div class="card"><h2 data-i18n="card.weight">Weight: where does it come from?</h2><div id="weight"></div></div>
+      <div class="card"><h2 data-i18n="card.details">Details</h2><div id="details"></div></div>
+      <div class="card"><h2 data-i18n="chart.throttle.title">Test stand: thrust &amp; current over throttle</h2><div class="chart" id="chart-throttle"></div></div>
+      <div class="card"><h2 data-i18n="chart.payload.title">Flight time over payload</h2><div class="chart" id="chart-payload"></div></div>
+      <div class="card"><h2 data-i18n="chart.cruise.title">Range: flight time &amp; distance over speed</h2><div class="chart" id="chart-cruise"></div><p class="src" data-i18n="chart.cruise.note">Level straight flight in still air; green band: speeds with at least 95 % of the best range.</p></div>
+      <div class="card"><h2 data-i18n="chart.motor.title">Motor at full load over current</h2><div class="chart" id="chart-motor"></div><p class="src" data-i18n="chart.motor.note">Motor voltage as at full throttle, current swept (as with a larger or smaller prop). Temperature in continuous operation.</p></div>
       <div class="card actions">
-        <button id="btn-share" class="primary">Link zu dieser Konfiguration kopieren</button>
-        <button id="btn-print" title="Öffnet den Druckdialog, dort „Als PDF speichern“ wählen">PDF exportieren</button>
-        <button id="btn-export">Export (JSON)</button>
-        <button id="btn-import">Import (JSON)</button><input type="file" id="import-file" accept=".json,application/json" hidden>
-        <button id="btn-save">Konfiguration lokal speichern</button>
+        <button id="btn-share" class="primary" data-i18n="action.share">Copy link to this configuration</button>
+        <button id="btn-print" title="Opens the print dialog; choose &quot;Save as PDF&quot; there" data-i18n-title="action.printTitle"><span data-i18n="action.print">Export PDF</span></button>
+        <button id="btn-export" data-i18n="action.exportJson">Export (JSON)</button>
+        <button id="btn-import" data-i18n="action.importJson">Import (JSON)</button><input type="file" id="import-file" accept=".json,application/json" hidden>
+        <button id="btn-save" data-i18n="action.save">Save configuration locally</button>
       </div>
     </div>
   </div>
@@ -160,33 +160,33 @@
 
 <section id="tab-library" class="tab">
   <div class="card">
-    <h2>Teile-Bibliothek</h2>
-    <p>Alle Teile stammen aus <code>data/*.json</code> im Repository, jedes mit Quell-Link zum Herstellerdatenblatt. Eigene Teile werden in deinem Browser gespeichert. Über „Als GitHub-Issue vorschlagen“ landen sie in der gemeinsamen Datenbank.</p>
+    <h2 data-i18n="nav.library">Parts library</h2>
+    <p data-i18n-html="lib.intro.html">All parts come from <code>data/*.json</code> in the repository, each with a source link to the manufacturer datasheet. Your own parts are stored in your browser. Use "Suggest as GitHub issue" to add them to the shared database.</p>
     <div class="grid3">
-      <label>Kategorie <select id="lib-kind"></select></label>
-      <label>Suche <input id="lib-search" placeholder="Marke, Modell, Kv…"></label>
+      <label><span data-i18n="lib.category">Category</span> <select id="lib-kind"></select></label>
+      <label><span data-i18n="lib.search">Search</span> <input id="lib-search" placeholder="brand, model, Kv…" data-i18n-placeholder="lib.searchPlaceholder"></label>
     </div>
     <div class="tablewrap"><table id="lib-table" class="lib"></table></div>
   </div>
   <div class="card">
-    <h2>Eigenes Teil hinzufügen</h2>
+    <h2 data-i18n="lib.addOwn">Add your own part</h2>
     <form id="custom-form"><p id="custom-editing" class="src"></p><div class="grid3" id="custom-fields"></div>
-      <button type="submit">Im Browser speichern</button>
-      <button type="button" id="custom-issue">Als GitHub-Issue vorschlagen</button>
+      <button type="submit" data-i18n="lib.saveBrowser">Save in browser</button>
+      <button type="button" id="custom-issue" data-i18n="lib.suggestIssue">Suggest as GitHub issue</button>
     </form>
-    <h3>Meine eigenen Teile</h3>
+    <h3 data-i18n="lib.myParts">My own parts</h3>
     <div id="custom-list"></div>
-    <h3>Bibliothek importieren und exportieren</h3>
-    <p class="src">Eine Bibliothek ist eine JSON-Datei der Form <code>{ "frames": [...], "motors": [...], "props": [...], "batteries": [...], "escs": [...], "electronics": [...] }</code>, jedes Teil mindestens mit <code>brand</code> und <code>model</code>. Ein Teil mit gleicher <code>id</code> ersetzt das vorhandene. Die exportierte Gesamtbibliothek ist eine Vorlage mit allen Feldern.</p>
-    <button id="custom-export" class="small">Eigene Teile exportieren</button>
-    <button id="lib-export" class="small">Ganze Bibliothek exportieren</button>
-    <button id="custom-import-btn" class="small">Bibliothek importieren…</button><input type="file" id="custom-import" accept=".json,application/json" hidden>
-    <label class="small check"><input type="checkbox" id="lib-own-only"> Eingebaute Teile ausblenden, nur die eigene Bibliothek nutzen</label>
+    <h3 data-i18n="lib.importExport">Import and export library</h3>
+    <p class="src" data-i18n-html="lib.format.html">A library is a JSON file of the form <code>{ "frames": [...], "motors": [...], "props": [...], "batteries": [...], "escs": [...], "electronics": [...] }</code>, each part with at least <code>brand</code> and <code>model</code>. A part with the same <code>id</code> replaces the existing one. The exported whole library is a template with all fields.</p>
+    <button id="custom-export" class="small" data-i18n="lib.exportOwn">Export own parts</button>
+    <button id="lib-export" class="small" data-i18n="lib.exportAll">Export whole library</button>
+    <button id="custom-import-btn" class="small" data-i18n="lib.import">Import library…</button><input type="file" id="custom-import" accept=".json,application/json" hidden>
+    <label class="small check"><input type="checkbox" id="lib-own-only"> <span data-i18n="lib.ownOnly">Hide built-in parts, use only the own library</span></label>
     <div id="lib-file">
-      <h3>Bibliotheksdatei</h3>
-      <p class="src">Verbindet die eigenen Teile mit einer JSON-Datei, z. B. der des MCP-Servers (<code>~/.opencoptercalc/eigene-teile.json</code>). Die App liest sie bei jedem Start und schreibt jede Änderung hinein. Geht nur in Chrome und Edge.</p>
+      <h3 data-i18n="lib.file">Library file</h3>
+      <p class="src" data-i18n-html="lib.file.html">Connects the own parts to a JSON file, e.g. the one of the MCP server (<code>~/.opencoptercalc/eigene-teile.json</code>). The app reads it on every start and writes every change into it. Chrome and Edge only.</p>
       <span id="lib-file-status" class="src"></span>
-      <button id="lib-file-connect" class="small">Datei verbinden…</button> <button id="lib-file-allow" class="small" hidden>Zugriff erlauben</button> <button id="lib-file-disconnect" class="small" hidden>Trennen</button>
+      <button id="lib-file-connect" class="small" data-i18n="lib.connect">Connect file…</button> <button id="lib-file-allow" class="small" hidden data-i18n="lib.allow">Allow access</button> <button id="lib-file-disconnect" class="small" hidden data-i18n="lib.disconnect">Disconnect</button>
     </div>
   </div>
 </section>
@@ -196,7 +196,7 @@
 </section>
 </main>
 
-<footer>Alle Angaben ohne Gewähr. Teiledaten aus Herstellerangaben, Quelle je Teil verlinkt. Fehler gefunden? <a id="repo-link" href="#">Issue aufmachen</a>.</footer>
+<footer data-i18n-html="footer.html">No warranty. Part data from manufacturer specs, source linked per part. Found a mistake? <a id="repo-link" href="#">Open an issue</a>.</footer>
 <script type="module" src="js/app.js?v=dev"></script>
 </body>
 </html>

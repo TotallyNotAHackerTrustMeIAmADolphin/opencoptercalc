@@ -228,27 +228,27 @@ APC PER3 files give predicted (not measured) Ct, Cp, η, thrust, power, torque, 
 ### Gaps
 - I found no quantified APC-predicted vs. measured error statistics. APC's 2022 accuracy claim is from the vendor and unverified.
 
-## Große Props (26–56″) aus Hersteller-Prüfstandsdaten (2026-12-10)
+## Large props (26–56″) from manufacturer test-stand data (2026-12-10)
 
-Methode: `node tests/prop-fit.mjs 26` fittet pConst/tConst je Prop aus den Zeilen in `tests/thrust-tests.json` (Schub, Drehzahl, Strom, Spannung). Ct kommt direkt aus Schub und Drehzahl, die Wellenleistung aus (I/Gas − Io)·U/min/Kv. Damit hängt der Fit nur von Kv und Io des Motors ab, nicht von Rm.
+Method: `node tests/prop-fit.mjs 26` fits pConst/tConst per prop from the rows in `tests/thrust-tests.json` (thrust, RPM, current, voltage). Ct comes directly from thrust and RPM, shaft power from (I/throttle − Io)·RPM/Kv. The fit therefore depends only on the motor's Kv and Io, not on Rm.
 
-Ergebnis: Große Carbon-Props landen bei tConst ≈ 1,0–1,3 und pConst ≈ 0,8–1,05. Das ergibt einen Gütegrad FM ≈ 0,65–0,8. Der Carbon-Standard (1,0 / 1,15) liegt bei FM 0,48, also rund 35 % zu viel Schwebeleistung. Unabhängige Gegenprobe am X11-Plus-50-%-Punkt (15,3 kg, 1908 W, 43″): Die ideale Strahlleistung beträgt 1233 W. Mit η ≈ 0,85 für Motor und Regler folgt FM ≈ 0,76.
+Result: large carbon props land at tConst ≈ 1.0–1.3 and pConst ≈ 0.8–1.05. That gives a figure of merit FM ≈ 0.65–0.8. The carbon default (1.0 / 1.15) sits at FM 0.48, i.e. roughly 35 % too much hover power. Independent cross-check at the X11 Plus 50 % point (15.3 kg, 1908 W, 43″): the ideal momentum-theory power is 1233 W. With η ≈ 0.85 for motor and ESC, FM ≈ 0.76 follows.
 
-Eingetragen sind vorerst nur die Hobbywing-MFP-Props (30x11, 34x11, 36x19, 43x14, 56x20). Bei den T-Motor-G- und KDE-Props verbessert der Fit den Strom (mittlere Abweichung bei 50 % Gas 40 → 21 %, bei 100 % 76 → 50 %). Der Vollgas-Schub wird aber zu hoch (17 → 47 %). Ursache ist das Motormodell: Mit gemessenem Prop sagt es bei Vollgas 10–30 % zu viel Drehzahl voraus. Der effektive Widerstand (Gas·U − U/min/Kv)/I_Motor liegt in den Messungen 3–10× über dem Datenblatt-Rm (z. B. U15 II 80 Kv: 0,091 Ω statt 0,017 Ω). Bisher haben sich der zu leichte Standard-Prop und das zu starke Motormodell gegenseitig aufgehoben. Erst wenn das Motormodell bei Vollgas korrigiert ist, kommen die übrigen Fits in die DB.
+For now only the Hobbywing MFP props (30x11, 34x11, 36x19, 43x14, 56x20) are entered. For the T-Motor G and KDE props the fit improves current (mean deviation at 50 % throttle 40 → 21 %, at 100 % 76 → 50 %). But full-throttle thrust becomes too high (17 → 47 %). The cause is the motor model: with a measured prop it predicts 10–30 % too much RPM at full throttle. The effective resistance (throttle·U − RPM/Kv)/I_motor in the measurements is 3–10× the datasheet Rm (e.g. U15 II 80 Kv: 0.091 Ω instead of 0.017 Ω). So far the too-light default prop and the too-strong motor model have cancelled each other out. Only once the motor model is corrected at full throttle will the remaining fits go into the DB.
 
-Offen: ob die Lücke am Regler liegt (100 % Gas ≠ 100 % Tastgrad, FOC-Timing), am Prüfstand (Zuleitung) oder an zu hoch angegebenen Kv-Werten. Der Kv-Ansatz allein erklärt sie nicht: Beim U15 II ergibt sich bei 50 % Gas ein effektiver Kv von 76, bei 100 % von 66.
+Open: whether the gap lies in the ESC (100 % throttle ≠ 100 % duty cycle, FOC timing), in the test stand (supply leads) or in overstated Kv values. The Kv approach alone does not explain it: for the U15 II the effective Kv is 76 at 50 % throttle and 66 at 100 %.
 
-### Nachtrag: Vollgas-Korrektur im Motormodell (2026-12-10)
+### Addendum: full-throttle correction in the motor model (2026-12-10)
 
-Ein Ausgleich über alle 124 Prüfstandszeilen mit Io/Rm zeigt: Die Lücke ist kein Widerstand. Ein Modell U/min/Kv = dMax·d·U − k·I·Rm ergibt bei Vollgas k ≈ 0 und dMax ≈ 0,73–0,86 je Hersteller (T-Motor 0,72, KDE 0,85, MAD 0,86). Der Fehlbetrag wächst mit dem Gas: Bei 50 % liegt der effektive Tastgrad bei 0,93·d, bei 100 % bei 0,82. Das Modell rechnet jetzt mit d_eff = d·(1 − 0,17·d^1,4) und Akkustrom = d_eff·I_Motor (wie ein lastabhängig kleinerer Kv, keine Zusatzwärme im Regler; die Variante „Verlust im Regler“ trifft den Strom schlechter). Die Ursache bleibt offen (Regler-Maximaltastgrad, FOC-Feldschwächung, Ankerrückwirkung); die Prüfstandsspannungen sind gemessen, ein Zuleitungsabfall erklärt es also nicht.
+A fit over all 124 test-stand rows with Io/Rm shows: the gap is not resistance. A model RPM/Kv = dMax·d·U − k·I·Rm gives k ≈ 0 at full throttle and dMax ≈ 0.73–0.86 depending on manufacturer (T-Motor 0.72, KDE 0.85, MAD 0.86). The shortfall grows with throttle: at 50 % the effective duty cycle is 0.93·d, at 100 % it is 0.82. The model now uses d_eff = d·(1 − 0.17·d^1.4) and battery current = d_eff·I_motor (like a load-dependent lower Kv, no extra heat in the ESC; the "loss in the ESC" variant matches current worse). The cause remains open (ESC maximum duty cycle, FOC field weakening, armature reaction); the test-stand voltages are measured, so a supply-lead drop does not explain it.
 
-Mit der Korrektur sind alle gleichnamigen T-Motor-, KDE- und Hobbywing-Props gefittet (22 Einträge). Ergebnis `node tests/thrust-validate.mjs`, Mittelwert / mittlerer Betrag:
+With the correction, all same-named T-Motor, KDE and Hobbywing props are fitted (22 entries). Result of `node tests/thrust-validate.mjs`, mean / mean absolute:
 
-| | Schub | Strom | Drehzahl |
+| | Thrust | Current | RPM |
 |---|---|---|---|
-| vorher, Vollgas | +17 / 18 % | +72 / 72 % | +18 / 18 % |
-| jetzt, Vollgas | −3 / 13 % | −8 / 14 % | +1 / 6 % |
-| vorher, Teillast | −3 / 11 % | +34 / 36 % | +7 / 9 % |
-| jetzt, Teillast | 0 / 14 % | +1 / 17 % | +1 / 6 % |
+| before, full throttle | +17 / 18 % | +72 / 72 % | +18 / 18 % |
+| now, full throttle | −3 / 13 % | −8 / 14 % | +1 / 6 % |
+| before, part throttle | −3 / 11 % | +34 / 36 % | +7 / 9 % |
+| now, part throttle | 0 / 14 % | +1 / 17 % | +1 / 6 % |
 
-Die Hobbywing-Komplettantriebe (Io/Rm geschätzt) treffen jetzt bei Vollgas Schub −10 bis +14 % statt +28 bis +62 % (Ausreißer X9 110 Kv).
+The Hobbywing complete power units (Io/Rm estimated) now hit full-throttle thrust within −10 to +14 % instead of +28 to +62 % (outlier X9 110 Kv).

@@ -11,7 +11,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.016,
     "source": "https://www.rcscomponents.kiev.ua/datasheets/INR21700P42A-V4-80092.pdf",
-    "note": "Molicel Product Data Sheet (Kopie bei Distributor). Kapazitaet typisch (min. 4000 mAh), Gewicht max., 45 A Dauerentladung ohne angegebene Temperaturbedingung. Ri = DC (10A/1s) typisch 16 mOhm; AC 1kHz typisch 10 mOhm."
+    "note": "Molicel Product Data Sheet (copy at distributor). Capacity typical (min 4000 mAh), weight max, 45 A continuous discharge without stated temperature condition. Ri = DC (10A/1s) typical 16 mOhm; AC 1kHz typical 10 mOhm."
   },
   {
     "id": "molicel-inr21700-p45b",
@@ -25,7 +25,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.008,
     "source": "https://www.kronium.cz/uploads/p45b-datasheet.pdf",
-    "note": "Molicel Cell Specification INR21700P45B-01 Ver. 0.2 (Entwurf, Kopie bei Haendler). Kapazitaet typisch (min. 4350 mAh), Gewicht max., 45 A max. Dauerentladung (Zelloberflaeche bis 80 C zulaessig). Ri = AC 1kHz, Maximalwert bei Auslieferung (<=8 mOhm, 30% SOC); kein DC-Wert im Dokument."
+    "note": "Molicel Cell Specification INR21700P45B-01 Ver. 0.2 (draft, copy at retailer). Capacity typical (min 4350 mAh), weight max, 45 A max continuous discharge (cell surface up to 80 C allowed). Ri = AC 1kHz, max value at delivery (<=8 mOhm, 30% SOC); no DC value in document."
   },
   {
     "id": "molicel-inr21700-p50b",
@@ -39,7 +39,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.0128,
     "source": "https://www.fsaeonline.com/content/Molicel-TDS--INR-21700-P50B-80122.pdf",
-    "note": "Molicel Product Data Sheet Version 1.1. Kapazitaet typisch (min. 4850 mAh), Gewicht max., 60 A Dauerentladung mit 80 C Abschaltung (kein Wert ohne Abschaltung angegeben). Ri = DC (50% SOC) typisch 12.8 mOhm; AC (30% SOC) 6.5 mOhm."
+    "note": "Molicel Product Data Sheet Version 1.1. Capacity typical (min 4850 mAh), weight max, 60 A continuous discharge with 80 C cutoff (no value without cutoff given). Ri = DC (50% SOC) typical 12.8 mOhm; AC (30% SOC) 6.5 mOhm."
   },
   {
     "id": "samsung-inr21700-40t",
@@ -53,7 +53,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.012,
     "source": "https://piekarz.pl/pdf/50840",
-    "note": "Samsung SDI Specification of Product Ver. 0.0 (Tentative, Dez. 2017). Kapazitaet = Minimum Standardentladung 0.2C (kein Typwert im Datenblatt), Gewicht max., 35 A ohne Temperaturabschaltung (45 A nur mit 80 C Abschaltung). Ri = AC 1kHz, Maximalwert (<=12 mOhm)."
+    "note": "Samsung SDI Specification of Product Ver. 0.0 (Tentative, Dec 2017). Capacity = minimum standard discharge 0.2C (no typical value in datasheet), weight max, 35 A without thermal cutoff (45 A only with 80 C cutoff). Ri = AC 1kHz, max value (<=12 mOhm)."
   },
   {
     "id": "samsung-inr21700-50s",
@@ -66,7 +66,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.0163,
     "source": "https://salespot.com.ua/content/files/introduction-of-inr21700-50s_2021_v220210104-66391931.pdf",
-    "note": "Samsung SDI Produktpraesentation 2021 (kein vollstaendiges Datenblatt gefunden). Kapazitaet typisch 0.2C (min. 4800 mAh bei 10A), 25 A ohne Temperaturabschaltung (45 A nur mit 80 C Abschaltung). Ri = DC (1A-10A, 100% SOC) Mittelwert 16.27 mOhm; Spezifikation DC <=22 mOhm, AC 1kHz <=14 mOhm. Gewicht nicht in der Quelle, daher weggelassen. Gewicht nicht im Samsung-Datenblatt; 72,7 g laut Händler NKON: https://www.nkon.nl/en/samsung-inr21700-50s-5000mah-35a.html",
+    "note": "Samsung SDI product presentation 2021 (no full datasheet found). Capacity typical 0.2C (min 4800 mAh at 10A), 25 A without thermal cutoff (45 A only with 80 C cutoff). Ri = DC (1A-10A, 100% SOC) mean 16.27 mOhm; spec DC <=22 mOhm, AC 1kHz <=14 mOhm. Weight not in the Samsung datasheet; 72.7 g per retailer NKON: https://www.nkon.nl/en/samsung-inr21700-50s-5000mah-35a.html",
     "weight_g": 72.7
   },
   {
@@ -80,7 +80,7 @@
     "weight_g": 69,
     "cellVoltage_nom": 3.6,
     "source": "https://static.rapidonline.com/pdf/10-5180_v1.pdf",
-    "note": "Samsung SDI Specification of Product (Tentative, 2018). Kapazitaet = Minimum Standardentladung 0.2C (kein Typwert), Gewicht max., 9.8 A Dauerentladung (14.7 A nicht fuer Dauerbetrieb). Innenwiderstand im Datenblatt nicht angegeben."
+    "note": "Samsung SDI Specification of Product (Tentative, 2018). Capacity = minimum standard discharge 0.2C (no typical value), weight max, 9.8 A continuous discharge (14.7 A not for continuous use). Internal resistance not given in datasheet."
   },
   {
     "id": "lg-inr21700-m50lt",
@@ -94,7 +94,7 @@
     "cellVoltage_nom": 3.69,
     "ri_cell_ohm": 0.023,
     "source": "https://evwest.com/support/21700_M50LT_datasheet.pdf",
-    "note": "LG Chem Product Specification Rev 0 (2020-09-17, nicht final). Datenblatt nennt keine mAh direkt: 4800 mAh = 1C-Bezugswert; Energie nominal 18.2 Wh (min. 17.6 Wh). Gewicht typisch 68.2 +-1.0 g (TBD). 14.4 A (3C) nur bei 10-25 C Umgebung, 7.2 A bei 25-55 C, 2.4 A unter 10 C; Zelloberflaeche max. 70 C. Ri = DC (0.5C/10s, 50% SOC) 23 +-6 mOhm; AC 1kHz 15 +-6 mOhm."
+    "note": "LG Chem Product Specification Rev 0 (2020-09-17, not final). Datasheet gives no mAh directly: 4800 mAh = 1C reference; energy nominal 18.2 Wh (min 17.6 Wh). Weight typical 68.2 +-1.0 g (TBD). 14.4 A (3C) only at 10-25 C ambient, 7.2 A at 25-55 C, 2.4 A below 10 C; cell surface max 70 C. Ri = DC (0.5C/10s, 50% SOC) 23 +-6 mOhm; AC 1kHz 15 +-6 mOhm."
   },
   {
     "id": "murata-us21700vtc6a",
@@ -106,7 +106,7 @@
     "maxCurrent_A": 40,
     "cellVoltage_nom": 3.6,
     "source": "https://cdn.shopify.com/s/files/1/0481/9678/0183/files/US21700VTC6A-Product_information_Ver.0.1_17.12.14.pdf",
-    "note": "Murata Products Information Ver. 0.1 (Tentative, 2017). Kapazitaet nominal 4160 mAh (Nennkapazitaet/rated 4000 mAh, 0.2C bis 2.0 V). 40 A nur mit 80 C Temperaturabschaltung, kein Wert ohne Abschaltung. Gewicht im Dokument nicht ausgefuellt (xx g), daher weggelassen. Ri nur als Bereich AC 1kHz 5-15 mOhm angegeben, daher weggelassen. Gewicht 67,5 g typ. (mit Hülle) aus dem Murata-Datenblatt: https://www.simpower.co.nz/wp-content/uploads/2024/12/Murata_VTC6A-PRODUCT-DATASHEET.pdf",
+    "note": "Murata Products Information Ver. 0.1 (Tentative, 2017). Capacity nominal 4160 mAh (rated 4000 mAh, 0.2C to 2.0 V). 40 A only with 80 C thermal cutoff, no value without cutoff. Weight not filled in in the document (xx g), hence omitted. Ri only given as range AC 1kHz 5-15 mOhm, hence omitted. Weight 67.5 g typ. (with wrap) from the Murata datasheet: https://www.simpower.co.nz/wp-content/uploads/2024/12/Murata_VTC6A-PRODUCT-DATASHEET.pdf",
     "weight_g": 67.5
   },
   {
@@ -121,7 +121,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.0128,
     "source": "https://files.batteryjunction.com/frontend/files/sony_us18650vtc6-2.pdf",
-    "note": "Sony Product Specifications Ver. 0.1 (Tentative, 2015). Kapazitaet nominal (rated/min. 3000 mAh, 0.2C bis 2.0 V), Gewicht typisch 46.6 +-1.5 g, 15 A ohne Temperaturabschaltung (30 A mit 80 C Abschaltung). Ri = AC 1kHz typisch 12.8 mOhm aus Sony Technical Information Rev 0.1: https://www.kronium.cz/uploads/SONY_US18650VTC6.pdf"
+    "note": "Sony Product Specifications Ver. 0.1 (Tentative, 2015). Capacity nominal (rated/min 3000 mAh, 0.2C to 2.0 V), weight typical 46.6 +-1.5 g, 15 A without thermal cutoff (30 A with 80 C cutoff). Ri = AC 1kHz typical 12.8 mOhm from Sony Technical Information Rev 0.1: https://www.kronium.cz/uploads/SONY_US18650VTC6.pdf"
   },
   {
     "id": "molicel-inr18650-p28a",
@@ -135,7 +135,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.02,
     "source": "https://www.rosebatteries.com/hubfs/INR18650P28A-V2-80093.pdf",
-    "note": "Molicel Product Data Sheet. Kapazitaet typisch (min. 2700 mAh), Gewicht typisch, 35 A max. Entladestrom (ohne Temperaturangabe). Ri = DC (10A/1s) 20 mOhm; AC 1kHz max. 20 mOhm."
+    "note": "Molicel Product Data Sheet. Capacity typical (min 2700 mAh), weight typical, 35 A max discharge current (no temperature stated). Ri = DC (10A/1s) 20 mOhm; AC 1kHz max 20 mOhm."
   },
   {
     "id": "molicel-inr18650-p30b",
@@ -149,7 +149,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.017,
     "source": "https://fsaeonline.com/content/INR-18650-P30B-80111.pdf",
-    "note": "Molicel Product Data Sheet Version 1.0. Kapazitaet typisch (min. 2900 mAh), Gewicht max., 30 A Dauerentladung mit 80 C Abschaltung (kein Wert ohne Abschaltung). Ri = DC (50% SOC) typisch 17 mOhm; AC (30% SOC) 8 mOhm."
+    "note": "Molicel Product Data Sheet Version 1.0. Capacity typical (min 2900 mAh), weight max, 30 A continuous discharge with 80 C cutoff (no value without cutoff). Ri = DC (50% SOC) typical 17 mOhm; AC (30% SOC) 8 mOhm."
   },
   {
     "id": "samsung-inr18650-30q",
@@ -163,7 +163,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.026,
     "source": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/samsung_5F00_30q_5F00_data_5F00_sheet.pdf",
-    "note": "Samsung SDI Specification of Product Ver. 0.0 (Tentative, Maerz 2014). Kapazitaet nominal 0.2C (>=3000 mAh; 2900 mAh bei 10A), Gewicht max., 15 A Dauerentladung bei 25 C. Ri = AC 1kHz, Maximalwert (<=26 mOhm). Spaetere Versionen nennen teils 2950 mAh min."
+    "note": "Samsung SDI Specification of Product Ver. 0.0 (Tentative, March 2014). Capacity nominal 0.2C (>=3000 mAh; 2900 mAh at 10A), weight max, 15 A continuous discharge at 25 C. Ri = AC 1kHz, max value (<=26 mOhm). Later versions partly state 2950 mAh min."
   },
   {
     "id": "samsung-inr18650-35e",
@@ -177,7 +177,7 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.035,
     "source": "https://cdn.shopify.com/s/files/1/0613/3327/4870/files/35eDatasheet.pdf",
-    "note": "Samsung SDI Specification of Product Ver. 1.1 (Tentative): min. 3350 mAh, 8 A Dauerentladung (13 A nicht dauerhaft), Gewicht max. 50 g, Ri = AC 1kHz Maximalwert (<=35 mOhm). Typische Kapazitaet 3450 mAh (0.2C) aus Samsung Technical Report Juni 2015: https://static.rapidonline.com/pdf/10-5181_v1.pdf"
+    "note": "Samsung SDI Specification of Product Ver. 1.1 (Tentative): min 3350 mAh, 8 A continuous discharge (13 A not continuous), weight max 50 g, Ri = AC 1kHz max value (<=35 mOhm). Typical capacity 3450 mAh (0.2C) from Samsung Technical Report June 2015: https://static.rapidonline.com/pdf/10-5181_v1.pdf"
   },
   {
     "id": "lg-inr18650-mj1",
@@ -191,7 +191,7 @@
     "cellVoltage_nom": 3.635,
     "ri_cell_ohm": 0.04,
     "source": "https://cdn.shopify.com/s/files/1/0721/2761/1190/files/LG-MJ1.pdf",
-    "note": "LG Chem Product Specification LRB-PS-CY3500_MJ1 Rev 1 (2016-06-30). Kapazitaet nominal (min. 3350 mAh), Gewicht max., 10 A max. Entladestrom. Ri = AC 1kHz, Maximalwert (<=40 mOhm, ohne PTC)."
+    "note": "LG Chem Product Specification LRB-PS-CY3500_MJ1 Rev 1 (2016-06-30). Capacity nominal (min 3350 mAh), weight max, 10 A max discharge current. Ri = AC 1kHz, max value (<=40 mOhm, without PTC)."
   },
   {
     "id": "lg-inr18650-hg2",
@@ -205,6 +205,6 @@
     "cellVoltage_nom": 3.6,
     "ri_cell_ohm": 0.02,
     "source": "https://files.batteryjunction.com/frontend/files/lg-hg2-18650.pdf",
-    "note": "LG Chem Product Specification BCY-PS-HG2-Rev0 (2014-10-13). Kapazitaet nominal, Gewicht max., 20 A Dauerentladung (Zelloberflaeche bis 75 C). Ri = AC 1kHz, Maximalwert (<=20 mOhm, ohne PTC)."
+    "note": "LG Chem Product Specification BCY-PS-HG2-Rev0 (2014-10-13). Capacity nominal, weight max, 20 A continuous discharge (cell surface up to 75 C). Ri = AC 1kHz, max value (<=20 mOhm, without PTC)."
   }
 ]

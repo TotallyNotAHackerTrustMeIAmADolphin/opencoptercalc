@@ -28,5 +28,5 @@ console.log('thrust_tests:', tests.length);
 if (write) {
   for (const k of kinds) writeFileSync(new URL(`data/${k}.json`, root), JSON.stringify(db[k], null, 2) + '\n');
   writeFileSync(new URL(testsFile, root), JSON.stringify(tests, null, 1) + '\n');
-  console.log('geschrieben.');
+  console.log('written.');
 }

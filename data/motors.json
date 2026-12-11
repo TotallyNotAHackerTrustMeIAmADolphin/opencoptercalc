@@ -2589,13 +2589,13 @@
     "cells": "4S",
     "poles": "12N14P",
     "shaft_mm": 4,
-    "note": "Gewicht inkl. Kabel laut T-Motor-Datentabelle; Max.-Werte 180 s",
+    "note": "Weight incl. wires per T-Motor data table; max values 180 s",
     "source": "https://www.premium-modellbau.de/t-motor-antigravity-brushless-motor-mn2806-evo-650kv"
   },
   {
     "id": "hobbywing-xrotor-x6-180kv",
     "brand": "Hobbywing",
-    "model": "XRotor X6 power system (Komplettantrieb, Gewicht inkl. Regler)",
+    "model": "XRotor X6 power system (complete power system, weight incl. ESC)",
     "kv": 180,
     "weight_g": 765,
     "maxCurrent_A": 80,
@@ -2606,7 +2606,7 @@
   {
     "id": "hobbywing-xrotor-x6-plus-150kv",
     "brand": "Hobbywing",
-    "model": "XRotor X6 Plus power system (Komplettantrieb, Gewicht inkl. Regler)",
+    "model": "XRotor X6 Plus power system (complete power system, weight incl. ESC)",
     "kv": 150,
     "weight_g": 790,
     "maxCurrent_A": 80,
@@ -2618,7 +2618,7 @@
   {
     "id": "hobbywing-xrotor-x8-100kv",
     "brand": "Hobbywing",
-    "model": "XRotor X8 power system (8120-100KV) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X8 power system (8120-100KV) (complete power system, weight incl. ESC and prop)",
     "kv": 100,
     "weight_g": 1150,
     "maxCurrent_A": 80,
@@ -2630,7 +2630,7 @@
   {
     "id": "hobbywing-xrotor-x9-110kv",
     "brand": "Hobbywing",
-    "model": "XRotor X9 power system (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X9 power system (complete power system, weight incl. ESC and prop)",
     "kv": 110,
     "weight_g": 1524,
     "maxCurrent_A": 120,
@@ -2643,7 +2643,7 @@
   {
     "id": "hobbywing-xrotor-x9-plus-100kv",
     "brand": "Hobbywing",
-    "model": "XRotor X9 Plus power system (9620-100KV) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X9 Plus power system (9620-100KV) (complete power system, weight incl. ESC and prop)",
     "kv": 100,
     "weight_g": 1760,
     "maxCurrent_A": 150,
@@ -2655,7 +2655,7 @@
   {
     "id": "hobbywing-xrotor-x11-95kv",
     "brand": "Hobbywing",
-    "model": "XRotor X11 power system (14S) (Komplettantrieb, Gewicht inkl. Regler)",
+    "model": "XRotor X11 power system (14S) (complete power system, weight incl. ESC)",
     "kv": 95,
     "weight_g": 2340,
     "maxCurrent_A": 150,
@@ -2667,7 +2667,7 @@
   {
     "id": "hobbywing-xrotor-x11-plus-85kv",
     "brand": "Hobbywing",
-    "model": "XRotor X11 Plus power system (Komplettantrieb, Gewicht inkl. Regler)",
+    "model": "XRotor X11 Plus power system (complete power system, weight incl. ESC)",
     "kv": 85,
     "weight_g": 2490,
     "maxCurrent_A": 150,
@@ -2679,7 +2679,7 @@
   {
     "id": "hobbywing-xrotor-x13-14s-60kv",
     "brand": "Hobbywing",
-    "model": "XRotor X13 power system (14S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X13 power system (14S) (complete power system, weight incl. ESC and prop)",
     "kv": 60,
     "weight_g": 4257,
     "maxCurrent_A": 200,
@@ -2691,7 +2691,7 @@
   {
     "id": "hobbywing-xrotor-x13-18s-45kv",
     "brand": "Hobbywing",
-    "model": "XRotor X13 power system (18S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X13 power system (18S) (complete power system, weight incl. ESC and prop)",
     "kv": 45,
     "weight_g": 4087,
     "maxCurrent_A": 200,
@@ -3777,7 +3777,7 @@
     "cells": "2-4S",
     "stator": "2205",
     "shaft_mm": 5,
-    "note": "Händlerangaben (Amazon). Io und Rm veröffentlicht der Hersteller nicht; bitte selbst eintragen oder messen.",
+    "note": "Retailer data (Amazon). Manufacturer does not publish Io and Rm; please enter or measure yourself.",
     "source": "https://www.amazon.com/Crazepony-DX2205-2300KV-Brushless-Quadcopter/dp/B07B4738T9"
   },
   {
@@ -3791,7 +3791,7 @@
     "cells": "14-15S",
     "poles": "42",
     "source": "https://www.lindinger.at/en/AIRPLANES/ELECTRIC-POWERPLANTS/Motors/HACKER-Q150-6M-V2-kv-87-Brushless-Motor/9802130",
-    "note": "Art.-Nr. 10109094. 150 x 80 mm, empfohlener Regler 160-300 A, Prop 38x12. Ri nicht veröffentlicht; Io ohne Spannungsangabe."
+    "note": "Item no. 10109094. 150 x 80 mm, recommended ESC 160-300 A, prop 38x12. Ri not published; Io without voltage."
   },
   {
     "id": "t-motor-as2820-880kv",
@@ -3807,7 +3807,7 @@
     "cells": "3-4S",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "note": "Gewicht inkl. Kabel; Max.-Werte 180 s; Seite nennt nur Motorabmessung 36.2x62.2 mm, keine Statorgröße",
+    "note": "Weight incl. wires; max values 180 s; page lists only motor dimensions 36.2x62.2 mm, no stator size",
     "source": "https://www.ligpower.com/product/as2820-kv880-motor.html"
   },
   {
@@ -3824,7 +3824,7 @@
     "cells": "3-4S",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "note": "Gewicht inkl. Kabel; Max.-Werte 180 s; Seite nennt nur Motorabmessung 36.2x62.2 mm, keine Statorgröße",
+    "note": "Weight incl. wires; max values 180 s; page lists only motor dimensions 36.2x62.2 mm, no stator size",
     "source": "https://www.ligpower.com/product/as2820-kv1050-motor.html"
   },
   {
@@ -3841,7 +3841,7 @@
     "cells": "3-4S",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "note": "Gewicht inkl. Kabel; Max.-Werte 180 s; Seitentitel nennt 2-4S, Tabelle 3-4S",
+    "note": "Weight incl. wires; max values 180 s; page title says 2-4S, table 3-4S",
     "source": "https://www.ligpower.com/product/as2814-kv900-motor.html"
   },
   {
@@ -3859,7 +3859,7 @@
     "stator": "4014",
     "poles": "18N24P",
     "shaft_mm": 4,
-    "note": "Gewicht inkl. Kabel (150 g ohne); Max.-Werte 180 s",
+    "note": "Weight incl. wires (150 g without); max values 180 s",
     "source": "https://store.tmotor.com/product/mn4014-kv330-motor-navigator-type.html"
   },
   {
@@ -3877,7 +3877,7 @@
     "stator": "4014",
     "poles": "18N24P",
     "shaft_mm": 4,
-    "note": "Gewicht inkl. Kabel (150 g ohne); Max.-Werte 180 s",
+    "note": "Weight incl. wires (150 g without); max values 180 s",
     "source": "https://store.tmotor.com/product/mn4014-kv400-motor-navigator-type.html"
   },
   {
@@ -3894,7 +3894,7 @@
     "cells": "4-6S",
     "poles": "18N24P",
     "shaft_mm": 4,
-    "note": "Io bei 22 V; Gewicht inkl. Kabel; Max.-Werte 180 s; Seite nennt nur Motorabmessung 44.35x19 mm",
+    "note": "Io at 22 V; weight incl. wires; max values 180 s; page lists only motor dimensions 44.35x19 mm",
     "source": "https://www.ligpower.com/product/mn4004-kv300-motor-antigravity-type.html"
   },
   {
@@ -3910,7 +3910,7 @@
     "maxPower_W": 1200,
     "cells": "6-12S",
     "poles": "24N28P",
-    "note": "Io bei 18 V; Gewicht inkl. Kabel; Max.-Werte 180 s; Welle IN 6 mm / OUT 4 mm; Motorgröße 55.6x33.9 mm",
+    "note": "Io at 18 V; weight incl. wires; max values 180 s; shaft IN 6 mm / OUT 4 mm; motor size 55.6x33.9 mm",
     "source": "https://www.ligpower.com/product/mn501-s-kv240-motor-navigator-type.html"
   },
   {
@@ -3927,7 +3927,7 @@
     "cells": "3-4S",
     "poles": "12N14P",
     "shaft_mm": 5,
-    "note": "Gewicht inkl. Kabel; Max.-Werte 180 s laut Tabelle (Beschreibung der Seite nennt 1100 W, widersprüchlich)",
+    "note": "Weight incl. wires; max values 180 s per table (page description says 1100 W, contradictory)",
     "source": "https://www.ligpower.com/product/at2826-long-shaft-fixed-wing-motor.html"
   },
   {
@@ -3944,7 +3944,7 @@
     "cells": "12S",
     "poles": "36N40P",
     "shaft_mm": 30,
-    "note": "Io-Spaltenkopf 'Idle Current(10)'; Max.-Werte laut Tabelle dauerhaft; Motor Phi147x94 mm",
+    "note": "Io column header 'Idle Current(10)'; max values continuous per table; motor Phi147x94 mm",
     "source": "https://www.xoarintl.com/brushless-electric-motors/titan-air/titan-air-TA130-light-weight-pro-series/"
   },
   {
@@ -3962,7 +3962,7 @@
     "stator": "4014",
     "poles": "18N24P",
     "shaft_mm": 4,
-    "note": "Händlerseite StockRC (KDE-Direct-Seite lieferte HTTP 429); Gewicht nur Motor (210 g mit Kabel/Steckern); Max.-Werte 180 s mit Luftstrom",
+    "note": "Retailer page StockRC (KDE Direct page returned HTTP 429); weight motor only (210 g with wires/connectors); max values 180 s with airflow",
     "source": "https://tienda.stockrc.com/KDE-Direct-4014XF-380-Brushless-Motor-24-Pole-380Kv/en"
   },
   {
@@ -3976,7 +3976,7 @@
     "weight_g": 80,
     "cells": "2-6S",
     "shaft_mm": 5,
-    "note": "Io laut Tabelle 0.5 A @11.1 V, 0.5 @14.8 V, 0.6 @18.5 V, 0.7 @22.2 V; 127 mOhm ohne Beschriftung auf der Seite; keine Maximalwerte angegeben",
+    "note": "Io per table 0.5 A @11.1 V, 0.5 @14.8 V, 0.6 @18.5 V, 0.7 @22.2 V; 127 mOhm unlabeled on the page; no max values given",
     "source": "https://www.rctimer.com/rctimer-5010-530kv-multirotor-brushless-motor-p0239.html"
   },
   {
@@ -3987,7 +3987,7 @@
     "weight_g": 33.56,
     "cells": "3-4S",
     "shaft_mm": 5,
-    "note": "Gewicht inkl. langer Kabel; Seite nennt nur KV, Gewicht, Zellen, Welle M5",
+    "note": "Weight incl. long wires; page lists only KV, weight, cells, shaft M5",
     "source": "https://www.rotorama.com/motory/dys-sumguk-2306-2500kv"
   },
   {
@@ -4000,7 +4000,7 @@
     "cells": "4-6S",
     "stator": "2207",
     "shaft_mm": 5,
-    "note": "Evelta nennt 4-6S (andere Händler 3-4S); Stator 22.0x7.0 mm",
+    "note": "Evelta lists 4-6S (other retailers 3-4S); stator 22.0x7.0 mm",
     "source": "https://evelta.com/wei2207-2600kv-brushless-motor-cw-for-multicopter-quadcopter-drone/"
   },
   {
@@ -4012,7 +4012,7 @@
     "cells": "3-4S",
     "poles": "9N12P",
     "shaft_mm": 5,
-    "note": "Gewicht ohne Kabel; Seite nennt keine Elektrikwerte",
+    "note": "Weight without wires; page lists no electrical values",
     "source": "https://www.rotorama.com/motory/hglrc-flame-hf1407-3600kv"
   },
   {
@@ -4025,7 +4025,7 @@
     "stator": "1103",
     "poles": "9N12P",
     "shaft_mm": 1.5,
-    "note": "Händlerseite; Gewicht mit kurzen Kabeln; Stator 11x3 mm; keine Elektrikwerte",
+    "note": "Retailer page; weight with short wires; stator 11x3 mm; no electrical values",
     "source": "https://www.unmannedtechshop.co.uk/products/iflight-xing-nano-1103-2-3s-brushless-motor-8000kv"
   },
   {
@@ -4036,7 +4036,7 @@
     "weight_g": 150,
     "cells": "3-4S",
     "stator": "2216",
-    "note": "Händlerseite; Gewicht aus Produktdaten (0.15 kg); Stator 22xx x 16 mm; keine Elektrikwerte",
+    "note": "Retailer page; weight from product data (0.15 kg); stator 22xx x 16 mm; no electrical values",
     "source": "https://www.flyingtech.co.uk/product/holybro-brushless-motor-2216-920kv-cw-ccw"
   },
   {
@@ -4050,7 +4050,7 @@
     "cells": "1S",
     "stator": "0702",
     "shaft_mm": 1,
-    "note": "Dual-Kugellager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "note": "Dual ball bearings; weight column lists 1.59 g and 1.50 g for three versions (Champion with ball bearings heavier). For Air65 II.",
     "source": "https://betafpv.com/products/0702-brushless-motors-2026"
   },
   {
@@ -4064,7 +4064,7 @@
     "cells": "1S",
     "stator": "0702",
     "shaft_mm": 1,
-    "note": "Messing-Gleitlager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "note": "Brass bushings; weight column lists 1.59 g and 1.50 g for three versions (Champion with ball bearings heavier). For Air65 II.",
     "source": "https://betafpv.com/products/0702-brushless-motors-2026"
   },
   {
@@ -4078,13 +4078,13 @@
     "cells": "1S",
     "stator": "0702",
     "shaft_mm": 1,
-    "note": "Messing-Gleitlager; Gewichtsspalte nennt 1,59 g und 1,50 g für drei Versionen (Champion mit Kugellagern schwerer). Für Air65 II.",
+    "note": "Brass bushings; weight column lists 1.59 g and 1.50 g for three versions (Champion with ball bearings heavier). For Air65 II.",
     "source": "https://betafpv.com/products/0702-brushless-motors-2026"
   },
   {
     "id": "hobbywing-h15md-plus-31kv",
     "brand": "Hobbywing",
-    "model": "H15MD Plus motor (Koax-Antrieb, je Motor)",
+    "model": "H15MD Plus motor (coax system, per motor)",
     "kv": 31,
     "weight_g": 4100,
     "maxPower_W": 15200,
@@ -4097,7 +4097,7 @@
   {
     "id": "hobbywing-h15md-45kv",
     "brand": "Hobbywing",
-    "model": "H15MD motor 15623-45KV (Koax-Antrieb, je Motor)",
+    "model": "H15MD motor 15623-45KV (coax system, per motor)",
     "kv": 45,
     "weight_g": 2800,
     "maxPower_W": 7000,
@@ -4109,7 +4109,7 @@
   {
     "id": "hobbywing-h15md-35kv",
     "brand": "Hobbywing",
-    "model": "H15MD motor 15623-35KV (Koax-Antrieb, je Motor)",
+    "model": "H15MD motor 15623-35KV (coax system, per motor)",
     "kv": 35,
     "weight_g": 2800,
     "maxPower_W": 7000,
@@ -4121,7 +4121,7 @@
   {
     "id": "hobbywing-xrotor-x15-18s-45kv",
     "brand": "Hobbywing",
-    "model": "XRotor X15 power system (18S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+    "model": "XRotor X15 power system (18S) (complete power system, weight incl. ESC and prop)",
     "kv": 45,
     "weight_g": 5908,
     "maxCurrent_A": 300,
@@ -4137,7 +4137,7 @@
     "model": "ECO II 2004",
     "kv": 2000,
     "weight_g": 16.6,
-    "note": "Gewicht ohne Kabel",
+    "note": "Weight without wires",
     "source": "https://pyrodrone.com/products/emax-eco-ii-2004-brushless-motor-2000kv"
   },
   {
@@ -4168,7 +4168,7 @@
     "model": "SmooX Plus 1507",
     "kv": 3800,
     "weight_g": 16.8,
-    "note": "Gewicht mit 3 cm Kabel",
+    "note": "Weight with 3 cm wires",
     "source": "https://www.myfpvstore.com/it19"
   },
   {
@@ -4177,7 +4177,7 @@
     "model": "GTS V3 1804",
     "kv": 2450,
     "weight_g": 12,
-    "note": "Gewicht mit 3 cm Kabel",
+    "note": "Weight with 3 cm wires",
     "source": "https://www.rotorama.com/product/rcinpower-gts-v3-1804-2450kv"
   },
   {
@@ -4202,7 +4202,7 @@
     "model": "JohnnyFPV 2306 Cinematic V2",
     "kv": 2250,
     "weight_g": 28,
-    "note": "Gewicht mit kurzen Kabeln, für alle Kv-Varianten angegeben",
+    "note": "Weight with short wires, stated for all Kv variants",
     "source": "https://newbeedrone.com/a/p/products/lumenier-2306-johnnyfpv-cinematic-v2-motor-1750kv"
   },
   {
@@ -4214,7 +4214,7 @@
     "io_V": 10,
     "rm_ohm": 0.195,
     "weight_g": 9.34,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://store.tmotor.com/goods-1121-F1404.html"
   },
   {
@@ -4223,7 +4223,7 @@
     "model": "F1507",
     "kv": 2700,
     "weight_g": 14.8,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://www.rotorama.com/akce/t-motor-f1507-2700kv"
   },
   {
@@ -4233,7 +4233,7 @@
     "kv": 3800,
     "rm_ohm": 0.081,
     "weight_g": 15,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://www.rotorama.com/motory/t-motor-f1507"
   },
   {
@@ -4243,7 +4243,7 @@
     "kv": 3000,
     "rm_ohm": 0.09,
     "weight_g": 16.4,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://wrekd.com/products/t-motor-f2004-3000kv-motors"
   },
   {
@@ -4255,7 +4255,7 @@
     "io_V": 10,
     "rm_ohm": 0.235,
     "weight_g": 19.7,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://www.racedayquads.com/products/t-motor-2203-5-1500kv-micro-motor"
   },
   {
@@ -4264,7 +4264,7 @@
     "model": "F2203.5",
     "kv": 2850,
     "weight_g": 19.7,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://wrekd.com/products/t-motor-f2203-5-2850kv-motors"
   },
   {
@@ -4273,7 +4273,7 @@
     "model": "2004",
     "kv": 3000,
     "weight_g": 16.6,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://www.rotorama.com/motory/betafpv-2004-3000kv"
   },
   {
@@ -4282,7 +4282,7 @@
     "model": "ECO Micro 1404",
     "kv": 4800,
     "weight_g": 8.6,
-    "note": "Gewicht ohne Kabel",
+    "note": "Weight without wires",
     "source": "https://www.readymaderc.com/products/details/emax-eco-micro-1404-4800kv"
   },
   {
@@ -4291,7 +4291,7 @@
     "model": "Freestyle Spec FS2208",
     "kv": 2500,
     "weight_g": 34.3,
-    "note": "Gewicht ohne Kabel",
+    "note": "Weight without wires",
     "source": "https://wrekd.com/products/emax-freestyle-spec-brushless-performance-motor-fs-2208-2500kv"
   },
   {
@@ -4347,7 +4347,7 @@
     "model": "TC 1404",
     "kv": 4600,
     "weight_g": 8.7,
-    "note": "Gewicht inkl. Kabel",
+    "note": "Weight incl. wires",
     "source": "https://www.rotorama.com/product/brotherhobby-tc-1404-4600kv"
   },
   {
@@ -4356,7 +4356,7 @@
     "model": "TC 2004",
     "kv": 1950,
     "weight_g": 14.9,
-    "note": "Gewicht mit kurzen Kabeln, für alle Kv-Varianten angegeben",
+    "note": "Weight with short wires, stated for all Kv variants",
     "source": "https://newbeedrone.com/a/p/products/brotherhobby-tc2004-ultralight-motor-1700-1950-2100-3150-kv"
   },
   {
@@ -4365,7 +4365,7 @@
     "model": "TC 2004",
     "kv": 3150,
     "weight_g": 14.9,
-    "note": "Gewicht mit kurzen Kabeln",
+    "note": "Weight with short wires",
     "source": "https://wrekd.com/products/brotherhobby-tc-2004-3150kv-micro-motor"
   },
   {
@@ -4374,7 +4374,7 @@
     "model": "VY 1507",
     "kv": 3100,
     "weight_g": 16.3,
-    "note": "Gewicht mit 16 cm Kabeln",
+    "note": "Weight with 16 cm wires",
     "source": "https://pyrodrone.com/products/brother-hobby-avenger-1507-vy-choose-kv"
   },
   {

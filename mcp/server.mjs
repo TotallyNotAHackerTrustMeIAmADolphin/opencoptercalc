@@ -9,6 +9,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { KINDS, partDefaults, evaluate, toLink, mergeLibrary, partId } from '../js/config.js';
 import { K } from '../js/physics.js';
+import { t } from '../js/i18n.js';
 
 const root = new URL('../', import.meta.url);
 export const db = Object.fromEntries(Object.keys(KINDS).map(k => {
@@ -16,7 +17,7 @@ export const db = Object.fromEntries(Object.keys(KINDS).map(k => {
   return [k, existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : []];
 }));
 // Own parts library: a JSON file in the layout of the app's export ({ kind: [parts] }), loaded next to the built-in parts.
-// The server can edit it (save_part, delete_part); the web app reads it via "Bibliothek importieren".
+// The server can edit it (save_part, delete_part); the web app reads it via "Import library…" or connects it as its library file.
 export const libFile = process.env.OCC_CUSTOM_PARTS || join(homedir(), '.opencoptercalc', 'eigene-teile.json');
 const readLib = () => existsSync(libFile) ? JSON.parse(readFileSync(libFile, 'utf8')) : {};
 const useOwn = (k, p) => { db[k] = [{ ...p, custom: true }, ...db[k].filter(x => !(x.custom && x.id === p.id))]; }; // own part first: same id beats the built-in one
@@ -24,16 +25,16 @@ for (const [k, list] of Object.entries(readLib())) if (db[k]) for (const p of li
 
 export function savePart(k, part) {
   const r = mergeLibrary(readLib(), { [k]: [part] });
-  if (r.skipped) return { error: 'brand und model sind Pflicht' };
+  if (r.skipped) return { error: 'brand and model are required' };
   mkdirSync(dirname(libFile), { recursive: true });
   writeFileSync(libFile, JSON.stringify(r.custom, null, 1));
   const p = r.custom[k].find(x => x.id === (part.id || partId(part))); useOwn(k, p);
-  return { id: p.id, action: r.added ? 'neu' : 'ersetzt', file: libFile };
+  return { id: p.id, action: r.added ? 'added' : 'replaced', file: libFile };
 }
 export function deletePart(k, id) {
   const lib = readLib(), n = lib[k]?.length;
   lib[k] = (lib[k] || []).filter(p => p.id !== id);
-  if (lib[k].length === n) return { error: `"${id}" ist kein eigenes Teil` };
+  if (lib[k].length === n) return { error: `"${id}" is not an own part` };
   writeFileSync(libFile, JSON.stringify(lib, null, 1));
   db[k] = db[k].filter(p => !(p.custom && p.id === id));
   return { deleted: id, file: libFile };
@@ -54,7 +55,7 @@ export function searchParts({ kind: k, query = '', min = {}, max = {}, limit = 2
 }
 
 const APP_URL = 'https://totallynotahackertrustmeiamadolphin.github.io/opencoptercalc/';
-// Same groups as the "gewogen mit" checkboxes in the app (regler and elektronik are one box there).
+// Same groups as the "measured weight" checkboxes in the app (ESCs and electronics are one box there).
 const MEAS = { frame: 'frame', motors: 'motors', props: 'props', escs_extras: 'escs,extras', battery: 'battery', misc: 'misc' };
 const LINK_KIND = { frame: 'frames', motor: 'motors', prop: 'props', battery: 'batteries', esc: 'escs' };
 const packWh = b => b.cells_s && b.capacity_mAh ? b.capacity_mAh / 1000 * (b.cellVoltage_nom || 3.7) * b.cells_s : 0; // as js/app.js
@@ -70,7 +71,7 @@ export function simulateBuild(a) {
   for (const [role, k] of Object.entries(ROLE)) {
     const spec = a[role] || {};
     const p = spec.id ? db[k].find(x => x.id === spec.id) : null;
-    if (spec.id && !p) errors.push(`${role}: unbekannte id "${spec.id}" (search_parts nutzen)`);
+    if (spec.id && !p) errors.push(`${role}: unknown id "${spec.id}" (use search_parts)`);
     const base = p ? partDefaults(k, p) : {};
     if (p) for (const f of Object.keys(base)) if (p[f] == null && !(f in (spec.overrides || {}))) estimated.push(`${role}.${f}`);
     const { wh_per_kg, ...own } = spec.overrides || {};
@@ -83,8 +84,8 @@ export function simulateBuild(a) {
   if (errors.length) return { errors };
   const extras = (a.extras || []).map(e => {
     const p = e.id ? db.electronics.find(x => x.id === e.id) : null;
-    if (e.id && !p) errors.push(`extras: unbekannte id "${e.id}"`);
-    return { name: e.name || (p ? KINDS.electronics.name(p) : 'Nutzlast'), qty: e.qty ?? 1, weight_g: e.weight_g ?? p?.weight_g ?? 0,
+    if (e.id && !p) errors.push(`extras: unknown id "${e.id}"`);
+    return { name: e.name || (p ? KINDS.electronics.name(p) : t('extras.payload')), qty: e.qty ?? 1, weight_g: e.weight_g ?? p?.weight_g ?? 0,
       current_A: e.current_A ?? p?.current_A, power_W: e.power_W ?? p?.power_W, ...(p ? { id: p.id } : {}) };
   });
   if (errors.length) return { errors };
@@ -120,9 +121,9 @@ export function simulateBuild(a) {
 }
 
 const partSpec = z.object({
-  id: z.string().optional().describe('Teile-ID aus search_parts'),
+  id: z.string().optional().describe('part id from search_parts'),
   overrides: z.record(z.string(), z.union([z.number(), z.string()])).optional()
-    .describe('Feldwerte, die das Datenblatt ersetzen oder ergänzen, z. B. {"rm_ohm":0.1} oder {"weight_g":250}. Akku zusätzlich {"wh_per_kg":400}: setzt das Packgewicht aus Kapazität × Spannung / Energiedichte.'),
+    .describe('field values that replace or add to the datasheet, e.g. {"rm_ohm":0.1} or {"weight_g":250}. Battery also {"wh_per_kg":400}: sets the pack weight from capacity × voltage / energy density.'),
 }).optional();
 
 export function createServer() {
@@ -130,64 +131,64 @@ export function createServer() {
   const json = o => ({ content: [{ type: 'text', text: JSON.stringify(o, null, 1) }] });
 
   server.registerTool('search_parts', {
-    title: 'Teile suchen',
-    description: 'Durchsucht die Teile-Bibliothek (Rahmen, Motoren, Propeller, Akkus, Regler, Elektronik). Volltext über Marke/Modell plus numerische Filter.',
+    title: 'Search parts',
+    description: 'Searches the parts library (frames, motors, props, batteries, ESCs, electronics). Full text over brand/model plus numeric filters.',
     inputSchema: {
-      kind, query: z.string().optional().describe('Suchwörter, alle müssen vorkommen, z. B. "t-motor 2207"'),
-      min: z.record(z.string(), z.number()).optional().describe('Untergrenzen je Feld, z. B. {"kv":1700,"cells_s":6}'),
-      max: z.record(z.string(), z.number()).optional().describe('Obergrenzen je Feld, z. B. {"weight_g":35}'),
+      kind, query: z.string().optional().describe('search words, all must match, e.g. "t-motor 2207"'),
+      min: z.record(z.string(), z.number()).optional().describe('lower bounds per field, e.g. {"kv":1700,"cells_s":6}'),
+      max: z.record(z.string(), z.number()).optional().describe('upper bounds per field, e.g. {"weight_g":35}'),
       limit: z.number().int().min(1).max(200).optional(),
     },
   }, a => json(searchParts(a)));
 
   server.registerTool('get_part', {
-    title: 'Teil anzeigen',
-    description: 'Alle Datenblattwerte eines Teils inkl. Quelle, dazu die Werte, die das Rechenmodell für fehlende Angaben schätzt.',
+    title: 'Show part',
+    description: 'All datasheet values of a part including its source, plus the values the model estimates for missing data.',
     inputSchema: { kind, id: z.string() },
   }, ({ kind: k, id }) => {
     const p = db[k].find(x => x.id === id);
-    if (!p) return { ...json({ error: `unbekannte id "${id}"` }), isError: true };
+    if (!p) return { ...json({ error: `unknown id "${id}"` }), isError: true };
     const d = partDefaults(k, p);
     return json({ part: p, model_estimates: Object.fromEntries(Object.keys(d).filter(f => p[f] == null).map(f => [f, d[f]])) });
   });
 
   server.registerTool('simulate_build', {
-    title: 'Antrieb simulieren',
-    description: 'Berechnet eine Multicopter-Konfiguration wie der Web-Konfigurator: aufgeschlüsseltes Abfluggewicht, Flugzeiten, Schub/Gewicht, Schwebegas, Ströme, Temperaturen, Geschwindigkeit, Steigrate und Warnungen. Teile per id (aus search_parts) und/oder overrides angeben. app_link öffnet dieselbe Konfiguration in der Web-App.',
+    title: 'Simulate drive',
+    description: 'Calculates a multicopter configuration like the web configurator: itemized takeoff weight, flight times, thrust/weight, hover throttle, currents, temperatures, speed, climb rate and warnings. Give parts by id (from search_parts) and/or overrides. app_link opens the same configuration in the web app.',
     inputSchema: {
-      title: z.string().optional().describe('Titel für app_link'),
-      rotors: z.number().int().min(3).max(16).optional().describe('Anzahl Motoren insgesamt, Standard 4. Koax-Hexa = 12.'),
-      design: z.enum(Object.keys(K.design)).optional().describe('Bauform für den Luftwiderstand'),
-      coax: z.boolean().optional().describe('je Arm zwei Motoren übereinander (22 % mehr Leistung)'), gear: z.number().positive().optional(),
+      title: z.string().optional().describe('title for app_link'),
+      rotors: z.number().int().min(3).max(16).optional().describe('total number of motors, default 4. Coax hexa = 12.'),
+      design: z.enum(Object.keys(K.design)).optional().describe('body shape for the drag'),
+      coax: z.boolean().optional().describe('two motors stacked per arm (22 % more power)'), gear: z.number().positive().optional(),
       env: z.object({ elevation_m: z.number().optional(), temp_C: z.number().optional(), qnh_hPa: z.number().optional() }).optional()
-        .describe('Standard wie in der App: 500 m, 25 °C, 1013 hPa'),
+        .describe('defaults as in the app: 500 m, 25 °C, 1013 hPa'),
       frame: partSpec, motor: partSpec, prop: partSpec, battery: partSpec, esc: partSpec,
       extras: z.array(z.object({ id: z.string().optional(), name: z.string().optional(), qty: z.number().optional(), weight_g: z.number().optional(), current_A: z.number().optional(), power_W: z.number().optional() }))
-        .optional().describe('Elektronik (id aus search_parts kind=electronics) oder freie Nutzlast {name, weight_g}'),
-      misc_pct: z.number().optional().describe('Kabel/Stecker/Schrauben als % des Teilegewichts, Standard 5'),
-      misc_fixed_g: z.number().optional().describe('stattdessen fester Wert in g'),
-      measured_weight_g: z.number().optional().describe('gewogenes Abfluggewicht: der Rest zu den bekannten Teilen wird eine eigene Zeile, das Abfluggewicht ist genau dieser Wert'),
-      measured_groups: z.array(z.enum(Object.keys(MEAS))).optional().describe('was beim Wiegen dran war, Standard alles'),
+        .optional().describe('electronics (id from search_parts kind=electronics) or free payload {name, weight_g}'),
+      misc_pct: z.number().optional().describe('wires/connectors/screws as % of the parts weight, default 5'),
+      misc_fixed_g: z.number().optional().describe('a fixed value in g instead'),
+      measured_weight_g: z.number().optional().describe('measured takeoff weight: what remains beyond the known parts becomes its own item, and the takeoff weight is exactly this value'),
+      measured_groups: z.array(z.enum(Object.keys(MEAS))).optional().describe('what was on the scale, default everything'),
     },
   }, a => { const r = simulateBuild(a); return r.errors ? { ...json(r), isError: true } : json(r); });
 
   const partInput = z.record(z.string(), z.union([z.number(), z.string(), z.boolean()]))
-    .describe('Datenblattwerte. Pflicht: brand, model. Feldnamen wie bei get_part, z. B. Motor {"brand":"X","model":"Y","kv":900,"weight_g":120,"source":"https://…"}');
+    .describe('datasheet values. Required: brand, model. Field names as in get_part, e.g. motor {"brand":"X","model":"Y","kv":900,"weight_g":120,"source":"https://…"}');
   server.registerTool('save_part', {
-    title: 'Eigenes Teil speichern',
-    description: `Legt ein Teil in der eigenen Bibliothek an oder ersetzt es (gleiche id). Ohne id wird sie aus Marke und Modell gebildet. Die Datei (${libFile}) lässt sich in der Web-App unter „Bibliothek importieren“ laden. Das Teil ist sofort in search_parts und simulate_build verfügbar.`,
+    title: 'Save own part',
+    description: `Adds a part to the own library or replaces it (same id). Without an id it is built from brand and model. The file (${libFile}) can be loaded in the web app with "Import library…". The part is available in search_parts and simulate_build right away.`,
     inputSchema: { kind, part: partInput },
   }, ({ kind: k, part }) => { const r = savePart(k, part); return r.error ? { ...json(r), isError: true } : json(r); });
 
   server.registerTool('delete_part', {
-    title: 'Eigenes Teil löschen',
-    description: 'Entfernt ein Teil aus der eigenen Bibliothek. Eingebaute Teile lassen sich nicht löschen.',
+    title: 'Delete own part',
+    description: 'Removes a part from the own library. Built-in parts cannot be deleted.',
     inputSchema: { kind, id: z.string() },
   }, ({ kind: k, id }) => { const r = deletePart(k, id); return r.error ? { ...json(r), isError: true } : json(r); });
 
   server.registerTool('list_own_parts', {
-    title: 'Eigene Bibliothek anzeigen',
-    description: 'Alle eigenen Teile und der Pfad der Bibliotheksdatei.',
+    title: 'Show own library',
+    description: 'All own parts and the path of the library file.',
     inputSchema: {},
   }, () => json({ file: libFile, parts: readLib() }));
 

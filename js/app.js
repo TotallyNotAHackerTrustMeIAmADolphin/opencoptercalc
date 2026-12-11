@@ -1,8 +1,8 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary, throttleLimit } from './config.js';
-import { RESULT_HELP, applyFieldHelp } from './help.js';
-import { tr, locale, initI18n } from './i18n.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary, throttleLimit, LEGACY_COOLING } from './config.js';
+import { resultHelp, applyFieldHelp } from './help.js';
+import { t, locale, initI18n } from './i18n.js';
 
 const REPO = 'https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc';
 const LS_CUSTOM = 'occ.customParts', LS_SAVED = 'occ.savedConfigs', LS_OWN_ONLY = 'occ.ownLibraryOnly';
@@ -21,7 +21,7 @@ async function loadDB() {
     let list = []; // no-cache = revalidate: the parts data changes more often than the page
     if (localStorage.getItem(LS_OWN_ONLY) !== '1') try { list = await (await fetch(`data/${k}.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no data for', k, e); }
     db[k] = [...list, ...(custom[k] || []).map(p => ({ ...p, custom: true }))];
-    db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'de', { numeric: true }));
+    db[k].sort((a, b) => KINDS[k].name(a).localeCompare(KINDS[k].name(b), 'en', { numeric: true }));
   }), (async () => { try { drones = await (await fetch(`data/drones.json${new URL(import.meta.url).search}`, { cache: 'no-cache' })).json(); } catch (e) { console.warn('no drones', e); } })()]);
 }
 const findPart = (kind, id) => db[kind]?.find(p => p.id === id);
@@ -30,13 +30,13 @@ const findPart = (kind, id) => db[kind]?.find(p => p.id === id);
 const state = { parts: {}, extras: [] };
 
 // Own list instead of a native <select>: some browsers close the native popup right away, and this way search and list are one field.
-// onPick(null) = "eigene Werte".
-function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (frei eingeben)') {
+// onPick(null) = "own values".
+function makePicker(container, kind, onPick, customLabel = t('picker.ownValues')) {
   const [rf, unit] = KINDS[kind].range || [];
-  container.innerHTML = `<div class="combo"><input type="search" placeholder="suchen oder auswählen…${rf ? ` (Bereich z. B. ${{ kv: '1200-1600', diameter_in: '7-9', capacity_mAh: '4000-6000' }[rf]} ${unit}${kind === 'batteries' ? ', 4-6s' : ''})` : ''}" autocomplete="off"><div class="combo-list" hidden></div></div>`;
+  container.innerHTML = `<div class="combo"><input type="search" placeholder="${t('picker.search')}${rf ? t('picker.range', { range: `${{ kv: '1200-1600', diameter_in: '7-9', capacity_mAh: '4000-6000' }[rf]} ${unit === 'in' ? t('unit.inch') : unit}${kind === 'batteries' ? ', 4-6s' : ''}` }) : ''}" autocomplete="off"><div class="combo-list" hidden></div></div>`;
   const [inp, list] = [$('input', container), $('.combo-list', container)];
   let shown = '', hi = 0, items = [], fit = null, onlyFit = false;
-  const label = p => KINDS[kind].name(p) + (p.custom ? ' (eigen)' : '');
+  const label = p => KINDS[kind].name(p) + (p.custom ? t('picker.own') : '');
   // "a-b" with a <= b filters the kind's range field (Kv, prop diameter, capacity); "8040-3" stays a text search.
   const test = (p, w) => {
     const m = rf && w.replace(/,/g, '.').match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/);
@@ -52,9 +52,9 @@ function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (fr
     items = [null, ...found];
     hi = Math.min(hi, items.length - 1);
     const tag = p => { const r = fit?.get(p); return r ? ` <span class="fit ${r.ok ? 'ok' : 'bad'}">${fmt(r.min, 0)} min · ${fmt(r.tw, 1)}:1</span>` : ''; };
-    list.innerHTML = (fit ? `<div class="fit-toggle" data-t>${onlyFit ? '☑' : '☐'} nur passende zu den anderen Teilen, nach Flugzeit sortiert</div>` : '')
+    list.innerHTML = (fit ? `<div class="fit-toggle" data-t>${onlyFit ? '☑' : '☐'} ${t('picker.onlyFit')}</div>` : '')
       + items.map((p, i) => `<div class="${i === hi ? 'hi' : ''}${p ? '' : ' custom'}" data-i="${i}">${p ? label(p) + tag(p) : customLabel}</div>`).join('')
-      + (items.length === 1 ? '<div class="none">kein Treffer</div>' : '');
+      + (items.length === 1 ? `<div class="none">${t('picker.noMatch')}</div>` : '');
     list.hidden = false;
     list.children[hi]?.scrollIntoView({ block: 'nearest' });
   };
@@ -75,9 +75,9 @@ function makePicker(container, kind, onPick, customLabel = '✎ Eigene Werte (fr
   return { set: (id, custom) => { const p = findPart(kind, id); inp.value = shown = p ? label(p) : custom ? customLabel : ''; } };
 }
 
-// "eigener Wert…" for fixed dropdowns: a number field appears next to the select; selVal() returns that number.
+// "custom value…" for fixed dropdowns: a number field appears next to the select; selVal() returns that number.
 function addCustomOption(sel, title) {
-  sel.insertAdjacentHTML('beforeend', '<option value="custom">eigener Wert…</option>');
+  sel.insertAdjacentHTML('beforeend', `<option value="custom">${t('select.customValue')}</option>`);
   const inp = Object.assign(document.createElement('input'), { type: 'number', step: 'any', className: 'custom-val', title, placeholder: title, hidden: true });
   sel.after(inp);
   sel.addEventListener('change', () => { inp.hidden = sel.value !== 'custom'; if (!inp.hidden) inp.focus(); });
@@ -104,12 +104,13 @@ function initPartCards() {
         if (!keepEdits) inp.value = base[f] ?? pageDefault(inp);
         inp.classList.remove('edited'); inp._own = false;
       }
-      src.innerHTML = !p ? (keepEdits ? 'eigene Werte, ohne Herstellerquelle' : '') : `Quelle: ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">Herstellerangabe</a>` : 'keine'}${p.custom ? ' · eigenes Teil' : ''}${kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ' · <span class="tag est">Io/Rm geschätzt</span> aus Kv und Gewicht' : ''}`;
+      src.innerHTML = !p ? (keepEdits ? t('src.ownValues') : '') : t('src.source', { link: p.source ? `<a href="${p.source}" target="_blank" rel="noopener">${t('src.manufacturer')}</a>` : t('src.none') }) + (p.custom ? t('src.ownPart') : '') + (kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ` · <span class="tag est">${t('src.ioRmEstimated')}</span> ${t('src.fromKvWeight')}` : '');
       recompute();
     };
     const picker = makePicker($('.picker', card), kind, p => apply(p, !p));
     card._set = (id, values) => {
       const p = findPart(kind, id); picker.set(id || '', !p && values); apply(p);
+      if (values?.cooling in LEGACY_COOLING) values = { ...values, cooling: LEGACY_COOLING[values.cooling] }; // configs saved before the switch to English
       if (values) for (const inp of $$('[data-f]', card)) if (values[inp.dataset.f] != null) { if (inp.tagName === 'SELECT') setSel(inp, values[inp.dataset.f]); else inp.value = values[inp.dataset.f]; markEdited(card, inp); }
       recompute();
     };
@@ -171,15 +172,15 @@ function initExtras() {
     state.extras.push(dbExtra(p));
     renderExtras(); recompute();
   });
-  $('#extras-add-custom').onclick = () => { state.extras.push({ name: tr('Nutzlast'), qty: 1, weight_g: 100, current_A: 0 }); renderExtras(); recompute(); };
+  $('#extras-add-custom').onclick = () => { state.extras.push({ name: t('extras.payload'), qty: 1, weight_g: 100, current_A: 0 }); renderExtras(); recompute(); };
 }
 function renderExtras() {
   $('#extras-table tbody').innerHTML = state.extras.map((e, i) => `<tr>
     <td>${e.id ? e.name + (e.source ? ` <a href="${e.source}" target="_blank" rel="noopener">↗</a>` : '') : `<input data-i="${i}" data-k="name" value="${e.name}">`}</td>
-    <td><span class="ml">Anz.</span><input type="number" min="0" data-i="${i}" data-k="qty" value="${e.qty}"></td>
-    <td><span class="ml">g/Stück</span><input type="number" step="0.1" data-i="${i}" data-k="weight_g" value="${e.weight_g}"></td>
-    <td><span class="ml">Strom [A]</span><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}"></td>
-    <td><span class="ml">Leistung [W]</span><input type="number" step="0.1" data-i="${i}" data-k="power_W" value="${e.power_W ?? ''}"></td>
+    <td><span class="ml">${t('extras.qty')}</span><input type="number" min="0" data-i="${i}" data-k="qty" value="${e.qty}"></td>
+    <td><span class="ml">${t('extras.gPiece')}</span><input type="number" step="0.1" data-i="${i}" data-k="weight_g" value="${e.weight_g}"></td>
+    <td><span class="ml">${t('extras.current')}</span><input type="number" step="0.01" data-i="${i}" data-k="current_A" value="${e.current_A ?? ''}"></td>
+    <td><span class="ml">${t('extras.power')}</span><input type="number" step="0.1" data-i="${i}" data-k="power_W" value="${e.power_W ?? ''}"></td>
     <td><button class="small" data-del="${i}">✕</button></td></tr>`).join('');
   for (const inp of $$('#extras-table input')) inp.oninput = () => {
     const e = state.extras[inp.dataset.i], k = inp.dataset.k; e[k] = k === 'name' ? inp.value : num(inp.value);
@@ -197,19 +198,18 @@ const partName = kind => { const p = state.parts[kind]; return p?.id ? KINDS[kin
 function renderWeight(items, auw, sim) {
   const groups = {};
   for (const i of items) groups[i.group] = (groups[i.group] || 0) + i.total;
-  const names = { frame: 'Rahmen', motors: 'Motoren', props: 'Propeller', escs: 'Regler', battery: 'Akku', extras: 'Elektronik & Nutzlast', misc: 'Kleinteile', measured: 'Rest der Messung' };
   const bar = Object.entries(groups).filter(([, g]) => g > 0).map(([k, g]) =>
-    `<div style="width:${g / auw * 100}%;background:${COLORS[k]}" title="${names[k]}: ${fmt(g, 0)} g"></div>`).join('');
+    `<div style="width:${g / auw * 100}%;background:${COLORS[k]}" title="${t('group.' + k)}: ${fmt(g, 0)} g"></div>`).join('');
   const rows = items.map(i => `<tr><td><span class="swatch" style="background:${COLORS[i.group]}"></span>${i.label}
-      ${i.missing ? '<span class="tag est">Gewicht fehlt</span>' : ''}${i.estimate ? '<span class="tag est">geschätzt</span>' : ''}
+      ${i.missing ? `<span class="tag est">${t('weight.missing')}</span>` : ''}${i.estimate ? `<span class="tag est">${t('weight.estimated')}</span>` : ''}
       ${i.note ? `<div class="src">${i.note}</div>` : ''}</td>
     <td class="num">${i.qty}</td><td class="num">${fmt(i.unit, 1)}</td><td class="num"><b${i.negative ? ' class="neg"' : ''}>${fmt(i.total, 0)}</b></td><td class="num">${fmt(i.total / auw * 100, 1)} %</td></tr>`).join('');
   const drive = (groups.motors || 0) + (groups.props || 0) + (groups.escs || 0);
   $('#weight').innerHTML = `<div class="wbar">${bar}</div>
-    <table><thead><tr><th>Posten</th><th class="num">Anz.</th><th class="num">g/Stück</th><th class="num">Summe [g]</th><th class="num">Anteil</th></tr></thead>
-    <tbody>${rows}</tbody><tfoot><tr><th>Abfluggewicht</th><th></th><th></th><th class="num">${fmt(auw, 0)}</th><th class="num">100 %</th></tr></tfoot></table>
-    <p class="src">Antrieb (Motoren + Props + Regler): ${fmt(drive, 0)} g · Akku: ${fmt(groups.battery || 0, 0)} g (${fmt((groups.battery || 0) / auw * 100, 0)} %) ·
-    Jedes Gramm mehr kostet im Schwebeflug ca. ${sim ? fmt(sim.hover.pin * sim.input.rotors / auw * 1.5, 2) : '–'} W.</p>`;
+    <table><thead><tr><th>${t('weight.item')}</th><th class="num">${t('extras.qty')}</th><th class="num">${t('extras.gPiece')}</th><th class="num">${t('weight.total')}</th><th class="num">${t('weight.share')}</th></tr></thead>
+    <tbody>${rows}</tbody><tfoot><tr><th>${t('res.takeoffWeight')}</th><th></th><th></th><th class="num">${fmt(auw, 0)}</th><th class="num">100 %</th></tr></tfoot></table>
+    <p class="src">${t('weight.summary', { drive: fmt(drive, 0), battery: fmt(groups.battery || 0, 0), pct: fmt((groups.battery || 0) / auw * 100, 0),
+      watts: sim ? fmt(sim.hover.pin * sim.input.rotors / auw * 1.5, 2) : '–' })}</p>`;
 }
 
 // ---------- compute ----------
@@ -243,7 +243,7 @@ function recompute() {
     const key = `${card.dataset.kind}.${inp.dataset.f}`, est = fields.estimated.includes(key);
     inp.classList.toggle('missing', fields.missing.includes(key));
     inp.classList.toggle('estimated', est);
-    inp.placeholder = est ? `≈ ${v[vKey[card.dataset.kind]][inp.dataset.f]} (geschätzt)` : '';
+    inp.placeholder = est ? t('src.estimatedPlaceholder', { value: v[vKey[card.dataset.kind]][inp.dataset.f] }) : '';
   }
   const packV = v.batt?.cells_s ? (v.batt.cellVoltage_nom || 3.7) * v.batt.cells_s : null; // amps from watts, as config.js does
   for (const inp of $$('#extras-table [data-k="current_A"], #extras-table [data-k="power_W"]')) {
@@ -258,58 +258,59 @@ function recompute() {
   drawCharts(sim);
   $('#warnings').innerHTML = warn.map(([c, t]) => `<div class="${c}">${c === 'bad' ? '⛔' : c === 'warn' ? '⚠️' : 'ℹ️'} ${t}</div>`).join('');
   const title = $('#g-title').value.trim();
-  document.title = (title ? title + ' – ' : '') + tr('OpenCopterCalc – Multikopter-Konfigurator & Simulator');
+  document.title = (title ? title + ' – ' : '') + t('app.title');
   saveHash();
 }
 
-const tip = l => { const t = RESULT_HELP[l.split(' · ')[0]]; return t ? ` title="${esc(t)}"` : ''; };
-function kpi(l, v, cls = '') { return `<div class="kpi ${cls}"${tip(l)}><div class="v">${v}</div><div class="l">${l}</div></div>`; }
+const tip = key => { const h = resultHelp(key); return h ? ` title="${esc(h)}"` : ''; };
+// key: res.* label (its help text is help.<key>); suffix is appended to the label.
+function kpi(key, v, cls = '', suffix = '') { return `<div class="kpi ${cls}"${tip(key)}><div class="v">${v}</div><div class="l">${t(key)}${suffix}</div></div>`; }
 // Full-throttle current against the weakest of motor, ESC and battery limits (same checks as the ⛔ warnings).
 function maxCurrentKpi(s) {
   const { motor, esc, batt } = last.v, rot = s.input.rotors;
-  const limits = [[motor.maxCurrent_A * rot, 'Motoren'], [esc.contCurrent_A * rot, 'Regler'], [batt.c_cont * batt.capacity_mAh / 1000, 'Akku']]
+  const limits = [[motor.maxCurrent_A * rot, 'motors'], [esc.contCurrent_A * rot, 'esc'], [batt.c_cont * batt.capacity_mAh / 1000, 'battery']]
     .filter(([a]) => a > 0).sort((a, b) => a[0] - b[0]);
   const [lim, who] = limits[0] || [];
   const cls = !lim ? '' : s.total.maxI > lim ? 'bad' : s.total.maxI > 0.9 * lim ? 'warn' : 'ok';
-  return kpi(`Strom Vollgas (gesamt)${lim ? ` · max. ${fmt(lim, 0)} A (${who})` : ''}`, fmt(s.total.maxI) + ' A', cls);
+  return kpi('res.fullCurrent', fmt(s.total.maxI) + ' A', cls, lim ? t('res.fullCurrentMax', { a: fmt(lim, 0), who: t('limit.' + who) }) : '');
 }
 function renderKpis(s, auw) {
-  if (!s) { $('#kpis').innerHTML = kpi('Abfluggewicht', fmt(auw, 0) + ' g'); return; }
+  if (!s) { $('#kpis').innerHTML = kpi('res.takeoffWeight', fmt(auw, 0) + ' g'); return; }
   const h = s.hover;
   $('#kpis').innerHTML = [
-    kpi('Abfluggewicht', fmt(auw, 0) + ' g'),
-    kpi('Flugzeit Schweben', fmt(s.battery.flightHoverMin) + ' min', s.battery.flightHoverMin > 8 ? 'ok' : 'warn'),
-    kpi('Flugzeit gemischt', fmt(s.battery.flightMixedMin) + ' min'),
-    kpi('Flugzeit Vollgas', fmt(s.battery.flightMaxMin) + ' min'),
-    kpi('Schub/Gewicht', fmt(s.total.thrustWeight, 2) + ' : 1', s.total.thrustWeight >= 2 ? 'ok' : s.total.thrustWeight >= 1.5 ? 'warn' : 'bad'),
-    kpi('Schwebegas', fmt(h.throttle * 100, 0) + ' %', h.throttle < 0.65 ? 'ok' : h.throttle < 0.8 ? 'warn' : 'bad'),
-    kpi('Strom Schweben (gesamt)', fmt(s.total.hoverI) + ' A'),
+    kpi('res.takeoffWeight', fmt(auw, 0) + ' g'),
+    kpi('res.flightHover', fmt(s.battery.flightHoverMin) + ' min', s.battery.flightHoverMin > 8 ? 'ok' : 'warn'),
+    kpi('res.flightMixed', fmt(s.battery.flightMixedMin) + ' min'),
+    kpi('res.flightFull', fmt(s.battery.flightMaxMin) + ' min'),
+    kpi('res.thrustWeight', fmt(s.total.thrustWeight, 2) + ' : 1', s.total.thrustWeight >= 2 ? 'ok' : s.total.thrustWeight >= 1.5 ? 'warn' : 'bad'),
+    kpi('res.hoverThrottle', fmt(h.throttle * 100, 0) + ' %', h.throttle < 0.65 ? 'ok' : h.throttle < 0.8 ? 'warn' : 'bad'),
+    kpi('res.hoverCurrent', fmt(s.total.hoverI) + ' A'),
     maxCurrentKpi(s),
-    kpi('Effizienz Schweben', fmt(s.total.gPerW, 2) + ' g/W'),
-    kpi('Motortemp. Vollgas', fmt(s.max.temp, 0) + ' °C', s.max.temp < 80 ? 'ok' : 'warn'),
-    kpi('max. Geschwindigkeit', fmt(s.flight.vmaxKmh, 0) + ' km/h'),
-    kpi('Steigrate', fmt(s.flight.roc, 1) + ' m/s'),
+    kpi('res.hoverEfficiency', fmt(s.total.gPerW, 2) + ' g/W'),
+    kpi('res.motorTempFull', fmt(s.max.temp, 0) + ' °C', s.max.temp < 80 ? 'ok' : 'warn'),
+    kpi('res.maxSpeed', fmt(s.flight.vmaxKmh, 0) + ' km/h'),
+    kpi('res.climbRate', fmt(s.flight.roc, 1) + ' m/s'),
   ].join('');
 }
 
 function renderDetails(s) {
   if (!s) { $('#details').innerHTML = ''; return; }
-  const t = (title, rows) => `<div><h3>${title}</h3><table>${rows.map(([l, v, u]) => `<tr${tip(l)}><td>${l}</td><td class="num">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
-  const mot = (p, extra = []) => [['Strom', fmt(p.I, 2), 'A'], ['Spannung', fmt(p.v, 2), 'V'], ['Drehzahl', fmt(p.rpm, 0), 'U/min'],
-    ['el. Leistung', fmt(p.pin, 1), 'W'], ['mech. Leistung', fmt(p.pout, 1), 'W'], ['Wirkungsgrad', fmt(p.eff * 100, 1), '%'], ...extra];
+  const tbl = (title, rows) => `<div><h3>${t(title)}</h3><table>${rows.map(([l, v, u]) => `<tr${tip(l)}><td>${t(l)}</td><td class="num">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
+  const mot = (p, extra = []) => [['det.current', fmt(p.I, 2), 'A'], ['det.voltage', fmt(p.v, 2), 'V'], ['det.speed', fmt(p.rpm, 0), t('unit.rpm')],
+    ['det.elPower', fmt(p.pin, 1), 'W'], ['det.mechPower', fmt(p.pout, 1), 'W'], ['det.efficiency', fmt(p.eff * 100, 1), '%'], ...extra];
   const b = s.battery;
   $('#details').innerHTML = `<div class="details">
-    ${t('Akku', [['Last', fmt(b.loadC, 2), 'C'], ['Spannung unter Last', fmt(b.vLoad, 2), 'V'], ['Nennspannung', fmt(b.vNom, 2), 'V'], ['Energie', fmt(b.energyWh, 1), 'Wh'],
-      ['nutzbare Kapazität', fmt(b.usable_mAh, 0), 'mAh'], ['Ri Pack', fmt(b.riPack * 1000, 1), 'mΩ'],
-      ['Schweben, Entladesimulation', fmt(b.hoverDischarge.min), 'min'], ['Zellspannung am Ende (Schweben)', fmt(b.hoverDischarge.endCellV, 2), 'V']])}
-    ${t('Motor @ Schweben', mot(s.hover, [['Gas (linear)', fmt(s.hover.throttle * 100, 0), '%'], ['Schub/Motor', fmt(s.hover.thrust_g, 0), 'g'], ['Temperatur', fmt(s.hover.temp, 0), '°C'], ['spez. Schub', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
-    ${t('Motor @ Vollgas', mot(s.max, [['Schub/Motor (statisch)', fmt(s.max.thrust_g, 0), 'g'], ['Temperatur', fmt(s.max.temp, 0), '°C']]))}
-    ${t('Motor @ bester Wirkungsgrad', mot(s.opt))}
-    ${t('Gesamt', [['Schwebe-Leistung', fmt(s.total.hoverPin, 0), 'W'], ['Vollgas-Leistung', fmt(s.total.maxPin, 0), 'W'], ['max. Schub', fmt(s.total.maxThrust_g, 0), 'g'],
-      ['max. Zuladung', fmt(s.flight.payloadMax_g, 0), 'g'], ['Rotorfläche', fmt(s.discArea_dm2, 2), 'dm²'], ['Luftdichte', fmt(s.rho, 3), 'kg/m³']])}
-    ${t('Flug', [['max. Neigung', fmt(s.flight.tiltMaxDeg, 0), '°'], ['max. Geschwindigkeit', fmt(s.flight.vmaxKmh, 0), 'km/h'], ['Steigrate', fmt(s.flight.roc, 1), 'm/s'],
-      ['beste Ausdauer bei', fmt(s.flight.enduranceKmh, 0), 'km/h'], ['Flugzeit dabei', fmt(s.flight.enduranceMin), 'min'],
-      ['beste Reichweite bei', fmt(s.flight.rangeSpeedKmh, 0), 'km/h'], ['Reichweite', fmt(s.flight.rangeKm, 1), 'km']])}
+    ${tbl('part.battery', [['det.load', fmt(b.loadC, 2), 'C'], ['det.voltageLoad', fmt(b.vLoad, 2), 'V'], ['det.nominalVoltage', fmt(b.vNom, 2), 'V'], ['det.energy', fmt(b.energyWh, 1), 'Wh'],
+      ['det.usable', fmt(b.usable_mAh, 0), 'mAh'], ['det.riPack', fmt(b.riPack * 1000, 1), 'mΩ'],
+      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V']])}
+    ${tbl('det.motorHover', mot(s.hover, [['det.throttle', fmt(s.hover.throttle * 100, 0), '%'], ['det.thrustMotor', fmt(s.hover.thrust_g, 0), 'g'], ['det.temp', fmt(s.hover.temp, 0), '°C'], ['det.specThrust', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
+    ${tbl('det.motorFull', mot(s.max, [['det.thrustStatic', fmt(s.max.thrust_g, 0), 'g'], ['det.temp', fmt(s.max.temp, 0), '°C']]))}
+    ${tbl('det.motorBest', mot(s.opt))}
+    ${tbl('det.total', [['det.hoverPower', fmt(s.total.hoverPin, 0), 'W'], ['det.fullPower', fmt(s.total.maxPin, 0), 'W'], ['det.maxThrust', fmt(s.total.maxThrust_g, 0), 'g'],
+      ['det.maxPayload', fmt(s.flight.payloadMax_g, 0), 'g'], ['det.discArea', fmt(s.discArea_dm2, 2), 'dm²'], ['det.airDensity', fmt(s.rho, 3), 'kg/m³']])}
+    ${tbl('det.flight', [['det.maxTilt', fmt(s.flight.tiltMaxDeg, 0), '°'], ['res.maxSpeed', fmt(s.flight.vmaxKmh, 0), 'km/h'], ['res.climbRate', fmt(s.flight.roc, 1), 'm/s'],
+      ['det.enduranceAt', fmt(s.flight.enduranceKmh, 0), 'km/h'], ['det.flightThere', fmt(s.flight.enduranceMin), 'min'],
+      ['det.rangeAt', fmt(s.flight.rangeSpeedKmh, 0), 'km/h'], ['det.range', fmt(s.flight.rangeKm, 1), 'km']])}
   </div>`;
 }
 
@@ -324,7 +325,7 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
   const txt = (x, y, t, anchor, color = '#6b7686', extra = '') =>
     o += `<text x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="middle" fill="${color}"${extra}>${esc(t)}</text>`;
   series = series.filter(s => s.pts.some(p => Number.isFinite(p[1]))); // a series without values would give NaN axes
-  if (!series.length && emptyNote) txt(W / 2, H / 2, tr(emptyNote), 'middle');
+  if (!series.length && emptyNote) txt(W / 2, H / 2, emptyNote, 'middle');
   if (series.length) {
     const xs = series[0].pts.map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
     const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
@@ -368,34 +369,34 @@ function drawCharts(s) {
   // Range: flight time and distance over cruise speed; the band marks speeds within 5 % of the best range.
   const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000, f = s.flight;
   const km = pc.map(p => p.V * 3.6 * usable / p.I), best = Math.max(...km), inBand = pc.filter((p, i) => km[i] >= best * 0.95).map(p => p.V * 3.6);
-  chart(cc, [{ label: 'Flugzeit [min]', color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) },
-             { label: 'Reichweite [km]', color: '#d97706', pts: pc.map((p, i) => [p.V * 3.6, km[i]]) }], 'Geschwindigkeit [km/h]', 'Kein Vorwärtsflug möglich',
+  chart(cc, [{ label: t('chart.flightTime'), color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) },
+             { label: t('chart.range'), color: '#d97706', pts: pc.map((p, i) => [p.V * 3.6, km[i]]) }], t('chart.speed'), t('chart.noForward'),
         { band: inBand.length ? [Math.min(...inBand), Math.max(...inBand)] : null,
-          marks: [{ x: f.rangeSpeedKmh, label: 'beste Reichweite', color: '#d97706' }, { x: f.enduranceKmh, label: 'längste Flugzeit', color: '#16a34a' },
-                  { x: f.vmaxKmh, label: 'max. Geschwindigkeit', color: '#64748b' }] });
+          marks: [{ x: f.rangeSpeedKmh, label: t('chart.bestRange'), color: '#d97706' }, { x: f.enduranceKmh, label: t('chart.longest'), color: '#16a34a' },
+                  { x: f.vmaxKmh, label: t('res.maxSpeed'), color: '#64748b' }] });
   // Motor at full-throttle voltage over current, like a motor test bench sweep.
   const mc = s.motorCurve, mm = s.input.motor, peak = mc.reduce((a, b) => (b.eff > a.eff ? b : a));
-  chart(cm, [{ label: 'el. Leistung [W]', color: '#2563eb', axis: 0, pts: mc.map(p => [p.I, p.pin]) },
-             { label: 'Wellenleistung [W]', color: '#0891b2', axis: 0, pts: mc.map(p => [p.I, p.pout]) },
-             { label: 'Verlustleistung [W]', color: '#ea580c', axis: 0, pts: mc.map(p => [p.I, p.loss]) },
-             { label: 'Wirkungsgrad [%]', color: '#16a34a', axis: 1, pts: mc.map(p => [p.I, p.eff * 100]) },
-             { label: 'Gehäusetemp. [°C]', color: '#9333ea', axis: 1, pts: mc.map(p => [p.I, p.temp]) },
-             { label: 'kritische Temp. 80 °C', color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], 'Motorstrom [A]', '',
-        { yLabels: ['Leistung [W]', 'Wirkungsgrad [%] · Temp. [°C]'], marks: [{ x: s.max.Imotor, label: 'Volllast', color: '#2563eb' }, { x: peak.I, label: 'bester Wirkungsgrad', color: '#16a34a' },
-                  { x: mm.maxCurrent_A, label: 'max. Strom', color: '#dc2626' }] });
+  chart(cm, [{ label: t('chart.elPower'), color: '#2563eb', axis: 0, pts: mc.map(p => [p.I, p.pin]) },
+             { label: t('chart.shaftPower'), color: '#0891b2', axis: 0, pts: mc.map(p => [p.I, p.pout]) },
+             { label: t('chart.loss'), color: '#ea580c', axis: 0, pts: mc.map(p => [p.I, p.loss]) },
+             { label: t('chart.efficiency'), color: '#16a34a', axis: 1, pts: mc.map(p => [p.I, p.eff * 100]) },
+             { label: t('chart.caseTemp'), color: '#9333ea', axis: 1, pts: mc.map(p => [p.I, p.temp]) },
+             { label: t('chart.critTemp'), color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], t('chart.motorCurrent'), '',
+        { yLabels: [t('chart.power'), t('chart.effTemp')], marks: [{ x: s.max.Imotor, label: t('chart.fullLoad'), color: '#2563eb' }, { x: peak.I, label: t('chart.bestEff'), color: '#16a34a' },
+                  { x: mm.maxCurrent_A, label: t('chart.maxCurrent'), color: '#dc2626' }] });
   const tc = s.curve, lim = throttleLimit(s, last.v);
-  chart(ct, [{ label: 'Schub gesamt [g]', color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
-             { label: 'Strom gesamt [A]', color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], 'Gas [%]', '',
-        { marks: [{ x: s.hover.throttle * 100, label: 'Schweben', color: '#16a34a' },
-                  ...(lim ? [{ x: lim.d * 100, label: `Dauerlimit ${lim.who}`, color: '#dc2626' }] : [])] });
+  chart(ct, [{ label: t('chart.totalThrust'), color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
+             { label: t('chart.totalCurrent'), color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], t('chart.throttle'), '',
+        { marks: [{ x: s.hover.throttle * 100, label: t('chart.hover'), color: '#16a34a' },
+                  ...(lim ? [{ x: lim.d * 100, label: t('chart.limit', { who: t('limit.' + lim.who) }), color: '#dc2626' }] : [])] });
   const pts = [];
   const maxPay = Math.max(50, s.flight.payloadMax_g);
   for (let i = 0; i <= 20; i++) {
     const pay = maxPay * i / 20, r = simulate({ ...s.input, auw_g: s.input.auw_g + pay }), ok = r.hover.feasible && r.hover.throttle <= 0.8;
     pts.push([pay, ok ? r.battery.flightHoverMin : NaN, ok ? r.hover.throttle * 100 : NaN]);
   }
-  chart(cp, [{ label: 'Schwebeflugzeit [min]', color: '#16a34a', pts },
-             { label: 'Schwebegas [%]', color: '#64748b', pts: pts.map(p => [p[0], p[2]]) }], 'zusätzliche Zuladung [g] (bis 80 % Schwebegas)', 'Schon ohne Zuladung über 80 % Schwebegas');
+  chart(cp, [{ label: t('chart.hoverTime'), color: '#16a34a', pts },
+             { label: t('chart.hoverThrottle'), color: '#64748b', pts: pts.map(p => [p[0], p[2]]) }], t('chart.payload'), t('chart.payloadEmpty'));
 }
 
 // ---------- persistence: share link + local saves ----------
@@ -423,8 +424,8 @@ function showDrone() {
   box.hidden = !d;
   if (!d) return;
   const bat = id => esc(KINDS.batteries.name(findPart('batteries', id) || { brand: '', model: id }));
-  const ft = d.flightTime_min ? ` · ${tr('Flugzeit')} ${Math.floor(d.flightTime_min)}:${String(Math.round(d.flightTime_min % 1 * 60)).padStart(2, '0')} min ${tr('mit')} ${bat(d.flightTimeBattery)}` : '';
-  box.innerHTML = `${tr('Herstellerangabe')}: ${fmt(d.weight_g, 1)} g ${tr('ohne Akku')}${ft} · <a href="${esc(d.source)}" target="_blank" rel="noopener">${tr('Quelle')}</a><br>${tr('Empfohlene Akkus')}: ` +
+  const ft = d.flightTime_min ? t('drone.flightTime', { time: `${Math.floor(d.flightTime_min)}:${String(Math.round(d.flightTime_min % 1 * 60)).padStart(2, '0')}`, battery: bat(d.flightTimeBattery) }) : '';
+  box.innerHTML = `${t('drone.info', { weight: fmt(d.weight_g, 1) })}${ft} · <a href="${esc(d.source)}" target="_blank" rel="noopener">${t('drone.source')}</a><br>${t('drone.recommended')}: ` +
     d.batteries.map(id => `<button class="small" type="button" data-bat="${esc(id)}">${bat(id)}</button>`).join(' ');
   for (const b of $$('[data-bat]', box)) b.onclick = () => { $('.card.part[data-kind="batteries"]')._set(b.dataset.bat, {}); recompute(); };
 }
@@ -444,14 +445,14 @@ function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => hist
 function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(location.hash.slice(1))); return true; } } catch (e) { console.warn('bad link', e); } return false; }
 
 function initActions() {
-  $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = 'Link kopiert ✓'; setTimeout(() => $('#btn-share').textContent = 'Link zu dieser Konfiguration kopieren', 1500); };
+  $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = t('action.copied'); setTimeout(() => $('#btn-share').textContent = t('action.share'), 1500); };
   const fillSaved = () => {
-    const saved = Object.keys(JSON.parse(localStorage.getItem(LS_SAVED) || '{}')), group = (label, opts) => opts.length ? `<optgroup label="${tr(label)}">${opts.join('')}</optgroup>` : '';
-    $('#saved-configs').innerHTML = `<option value="">${tr('Konfiguration laden…')}</option>` +
-      group('Fertige Drohnen', drones.map(d => `<option value="drone:${esc(d.id)}">${esc(droneName(d))}</option>`)) +
-      group('Lokal gespeichert', saved.map(k => `<option value="saved:${esc(k)}">${esc(k)}</option>`));
+    const saved = Object.keys(JSON.parse(localStorage.getItem(LS_SAVED) || '{}')), group = (label, opts) => opts.length ? `<optgroup label="${t(label)}">${opts.join('')}</optgroup>` : '';
+    $('#saved-configs').innerHTML = `<option value="">${t('general.loadConfig')}</option>` +
+      group('saved.drones', drones.map(d => `<option value="drone:${esc(d.id)}">${esc(droneName(d))}</option>`)) +
+      group('saved.local', saved.map(k => `<option value="saved:${esc(k)}">${esc(k)}</option>`));
   };
-  $('#btn-save').onclick = () => { const name = prompt(tr('Name der Konfiguration?'), $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
+  $('#btn-save').onclick = () => { const name = prompt(t('saved.namePrompt'), $('#g-title').value.trim()); if (!name) return; const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); saved[name] = snapshot(); localStorage.setItem(LS_SAVED, JSON.stringify(saved)); fillSaved(); };
   $('#saved-configs').onchange = e => {
     const [type, key] = [e.target.value.split(':')[0], e.target.value.slice(e.target.value.indexOf(':') + 1)];
     const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'), d = type === 'drone' && drones.find(x => x.id === key);
@@ -460,7 +461,7 @@ function initActions() {
   };
   $('#btn-del-saved').onclick = () => {
     const key = $('#saved-configs').value.replace(/^saved:/, '');
-    if (!confirm(tr('Gespeicherte Konfiguration löschen?') + `\n${key}`)) return;
+    if (!confirm(t('saved.deleteConfirm') + `\n${key}`)) return;
     const saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}'); delete saved[key]; localStorage.setItem(LS_SAVED, JSON.stringify(saved));
     fillSaved(); $('#btn-del-saved').hidden = true;
   };
@@ -468,8 +469,8 @@ function initActions() {
   fillSaved();
   const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
   window.addEventListener('beforeprint', () => {
-    const t = $('#g-title').value.trim(), a = Object.assign(document.createElement('a'), { href: linkNow(), textContent: 'Konfiguration im Rechner öffnen' });
-    $('#print-link').replaceChildren(...(t ? [Object.assign(document.createElement('b'), { textContent: t }), ' · '] : []), `Stand ${new Date().toLocaleString(locale)} · `, a);
+    const title = $('#g-title').value.trim(), a = Object.assign(document.createElement('a'), { href: linkNow(), textContent: t('print.open') });
+    $('#print-link').replaceChildren(...(title ? [Object.assign(document.createElement('b'), { textContent: title }), ' · '] : []), t('print.asOf', { date: new Date().toLocaleString(locale) }), a);
   });
   $('#btn-print').onclick = () => window.print();
   $('#btn-export').onclick = () => {
@@ -483,7 +484,7 @@ function initActions() {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     // accepts the export above ({config}) or a bare snapshot
     try { const d = JSON.parse(await f.text()), s = d.config || d; if (!Array.isArray(s?.g)) throw 0; restore(s); }
-    catch { alert(tr('Datei ist kein gültiger OpenCopterCalc-Export.')); }
+    catch { alert(t('action.importInvalid')); }
   };
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => last && drawCharts(last.sim), 120); });
   applyFieldHelp();
@@ -492,7 +493,7 @@ function initActions() {
 }
 
 // ---------- library ----------
-const FIELD_LABELS = { brand: 'Marke', model: 'Modell', source: 'Quelle (URL)' };
+const FIELD_LABELS = { brand: 'lib.field.brand', model: 'lib.field.model', source: 'lib.field.source' };
 const download = (name, text) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 const getCustom = () => JSON.parse(localStorage.getItem(LS_CUSTOM) || '{}');
 // Own parts go to localStorage and, when a library file is connected, into that file as well (then reload).
@@ -525,34 +526,34 @@ function initLibFile() {
   });
   if (!window.showOpenFilePicker) { $('#lib-file').hidden = true; return; }
   const name = libFile?.name;
-  $('#lib-file-status').textContent = { ok: `${tr('Verbunden mit')} ${name}.`, prompt: `${name}: ${tr('Zugriff erneut erlauben, bis dahin gilt die Kopie im Browser.')}`,
-    error: `${name}: ${tr('Datei nicht lesbar, wird nicht überschrieben.')}`, '': tr('Nicht verbunden.') }[libState];
+  $('#lib-file-status').textContent = { ok: t('lib.connected', { name }), prompt: t('lib.prompt', { name }),
+    error: t('lib.unreadable', { name }), '': t('lib.notConnected') }[libState];
   $('#lib-file-allow').hidden = libState !== 'prompt'; $('#lib-file-disconnect').hidden = !libState;
   $('#lib-file-connect').onclick = async () => {
     let h; try { [h] = await showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] }); } catch { return; } // picker closed
     if (await h.requestPermission({ mode: 'readwrite' }) !== 'granted') return;
     let merged; try { const f = parseLib(await (await h.getFile()).text()); merged = Object.keys(f).length ? mergeLibrary(getCustom(), f).custom : getCustom(); } // file wins on the same id, parts only in the browser stay
-    catch { return alert(tr('Datei ist keine Teile-Bibliothek.')); }
+    catch { return alert(t('lib.notLibrary')); }
     await libHandle.set(h); libFile = h; libState = 'ok'; await setCustom(merged);
   };
   $('#lib-file-allow').onclick = async () => { if (await libFile.requestPermission({ mode: 'readwrite' }) === 'granted') location.reload(); };
   $('#lib-file-disconnect').onclick = async () => { await libHandle.set(null); location.reload(); };
 }
 function initLibrary() {
-  $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${d.label} (${db[k].length})</option>`).join('')
-    + `<option value="drones">Fertige Drohnen (${drones.length})</option>`;
-  const field = c => `<label>${FIELD_LABELS[c] || c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`;
+  $('#lib-kind').innerHTML = Object.entries(KINDS).map(([k, d]) => `<option value="${k}">${t('kind.' + k)} (${db[k].length})</option>`).join('')
+    + `<option value="drones">${t('lib.drones', { count: drones.length })}</option>`;
+  const field = c => `<label>${FIELD_LABELS[c] ? t(FIELD_LABELS[c]) : c}<input name="${c}" ${['brand', 'model'].includes(c) ? 'required' : ''}></label>`;
   // ready-made drones (data/drones.json): a name links to their parts; a new one is proposed from what is set up in the configurator
   const renderDrones = q => {
     const rows = drones.filter(d => q.every(w => JSON.stringify(d).toLowerCase().includes(w)));
-    $('#lib-table').innerHTML = `<thead><tr><th>Drohne</th><th>weight_g</th><th>flightTime_min</th><th>Quelle</th></tr></thead><tbody>` +
+    $('#lib-table').innerHTML = `<thead><tr><th>${t('lib.drone')}</th><th>weight_g</th><th>flightTime_min</th><th>${t('lib.source')}</th></tr></thead><tbody>` +
       rows.map(d => `<tr><td><a href="#" data-drone="${esc(d.id)}">${esc(droneName(d))}</a></td><td>${d.weight_g ?? ''}</td><td>${d.flightTime_min ?? ''}</td>
         <td>${d.source ? `<a href="${esc(d.source)}" target="_blank" rel="noopener">↗</a>` : ''}</td></tr>`).join('') + '</tbody>';
     for (const a of $$('#lib-table [data-drone]')) a.onclick = e => {
       e.preventDefault(); const d = drones.find(x => x.id === a.dataset.drone);
       restore({ ...fromLink(d.link), title: droneName(d) }); $('nav button[data-tab="config"]').click();
     };
-    $('#custom-fields').innerHTML = `<p class="src" style="grid-column:1 / -1">${tr('Die Teile kommen aus dem Konfigurator: Drohne dort zusammenstellen, dann hier Name, Gewicht und Herstellerlink eintragen und vorschlagen.')}</p>`
+    $('#custom-fields').innerHTML = `<p class="src" style="grid-column:1 / -1">${t('lib.droneNote')}</p>`
       + ['brand', 'model', 'weight_g', 'flightTime_min', 'source'].map(field).join('');
     $('#custom-form button[type=submit]').hidden = true;
     delete $('#custom-form').dataset.edit; $('#custom-editing').textContent = '';
@@ -563,12 +564,12 @@ function initLibrary() {
     $('#custom-form button[type=submit]').hidden = false;
     const cols = KINDS[kind].cols;
     const rows = db[kind].filter(p => q.every(w => JSON.stringify(p).toLowerCase().includes(w)));
-    $('#lib-table').innerHTML = `<thead><tr><th>Teil</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>Quelle</th></tr></thead><tbody>` +
-      rows.map(p => `<tr><td>${KINDS[kind].name(p)}${p.custom ? '<span class="tag custom">eigen</span>' : ''}</td>${cols.map(c => `<td>${p[c] ?? ''}</td>`).join('')}
+    $('#lib-table').innerHTML = `<thead><tr><th>${t('lib.part')}</th>${cols.map(c => `<th>${c}</th>`).join('')}<th>${t('lib.source')}</th></tr></thead><tbody>` +
+      rows.map(p => `<tr><td>${KINDS[kind].name(p)}${p.custom ? `<span class="tag custom">${t('lib.own')}</span>` : ''}</td>${cols.map(c => `<td>${p[c] ?? ''}</td>`).join('')}
         <td>${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">↗</a>` : ''}</td></tr>`).join('') + '</tbody>';
     // every other field the parts of this kind use (e.g. poles, ri_cell_ohm, tConst/pConst) goes into the fold-out
     const base = ['brand', 'model', ...cols, 'source'], more = [...new Set(db[kind].flatMap(Object.keys))].filter(c => !base.includes(c) && !['id', 'custom'].includes(c));
-    $('#custom-fields').innerHTML = base.map(field).join('') + (more.length ? `<details class="more"><summary>${tr('Weitere Felder')}</summary><div class="grid3">${more.map(field).join('')}</div></details>` : '');
+    $('#custom-fields').innerHTML = base.map(field).join('') + (more.length ? `<details class="more"><summary>${t('lib.moreFields')}</summary><div class="grid3">${more.map(field).join('')}</div></details>` : '');
     delete $('#custom-form').dataset.edit; $('#custom-editing').textContent = '';
     renderCustomList(edit);
   };
@@ -576,7 +577,7 @@ function initLibrary() {
     $('#lib-kind').value = k; render();
     for (const inp of $$('#custom-fields input')) inp.value = p[inp.name] ?? '';
     const det = $('#custom-fields details'); if (det) det.open = $$('input', det).some(i => i.value !== '');
-    $('#custom-form').dataset.edit = p.id; $('#custom-editing').textContent = `${tr('Du bearbeitest')}: ${KINDS[k].name(p)}`;
+    $('#custom-form').dataset.edit = p.id; $('#custom-editing').textContent = t('lib.editing', { name: KINDS[k].name(p) });
     $('#custom-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   $('#lib-kind').onchange = render; $('#lib-search').oninput = render;
@@ -591,22 +592,22 @@ function initLibrary() {
   $('#custom-issue').onclick = () => {
     const { kind, p } = formPart(); delete p.id;
     // a link alone is enough: the maintainer fills in the values from the datasheet
-    if (!p.source && !(p.brand && p.model)) return alert(tr('Bitte mindestens einen Link (Quelle) oder Marke und Modell angeben.'));
+    if (!p.source && !(p.brand && p.model)) return alert(t('lib.needSource'));
     if (kind === 'drones') {
       p.link = toLink(snapshot());
-      const body = `Neue fertige Drohne für \`data/drones.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nTeile im Rechner: ${location.origin + location.pathname}#${p.link}`;
-      return window.open(`${REPO}/issues/new?labels=neue-drohne&title=${encodeURIComponent(`Neue Drohne: ${`${p.brand || ''} ${p.model || ''}`.trim() || p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
+      const body = `New ready-made drone for \`data/drones.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nParts in the calculator: ${location.origin + location.pathname}#${p.link}`;
+      return window.open(`${REPO}/issues/new?labels=new-drone&title=${encodeURIComponent(`New drone: ${`${p.brand || ''} ${p.model || ''}`.trim() || p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
     }
-    const body = `Neues Teil für \`data/${kind}.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nBitte Link zum Herstellerdatenblatt in \`source\` angeben.`;
-    window.open(`${REPO}/issues/new?labels=neues-teil&title=${encodeURIComponent(`Neues Teil: ${p.brand || p.model ? `${p.brand || ''} ${p.model || ''}`.trim() : p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
+    const body = `New part for \`data/${kind}.json\`:\n\n\`\`\`json\n${JSON.stringify(p, null, 2)}\n\`\`\`\n\nPlease put the link to the manufacturer datasheet in \`source\`.`;
+    window.open(`${REPO}/issues/new?labels=new-part&title=${encodeURIComponent(`New part: ${p.brand || p.model ? `${p.brand || ''} ${p.model || ''}`.trim() : p.source}`)}&body=${encodeURIComponent(body)}`, '_blank');
   };
-  $('#custom-export').onclick = () => download('meine-teile.json', JSON.stringify(getCustom(), null, 2));
-  $('#lib-export').onclick = () => download('opencoptercalc-bibliothek.json', JSON.stringify(Object.fromEntries(Object.keys(KINDS).map(k => [k, db[k].map(({ custom, ...p }) => p)])), null, 2));
+  $('#custom-export').onclick = () => download('my-parts.json', JSON.stringify(getCustom(), null, 2));
+  $('#lib-export').onclick = () => download('opencoptercalc-library.json', JSON.stringify(Object.fromEntries(Object.keys(KINDS).map(k => [k, db[k].map(({ custom, ...p }) => p)])), null, 2));
   $('#custom-import-btn').onclick = () => $('#custom-import').click();
   $('#custom-import').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    let r; try { r = mergeLibrary(getCustom(), JSON.parse(await f.text())); } catch { return alert(tr('Datei ist keine Teile-Bibliothek.')); }
-    if (!confirm(`${f.name}: ${r.added} ${tr('neu')}, ${r.replaced} ${tr('ersetzt')}, ${r.skipped} ${tr('übersprungen (ohne Marke oder Modell)')}. ${tr('Übernehmen?')}`)) return;
+    let r; try { r = mergeLibrary(getCustom(), JSON.parse(await f.text())); } catch { return alert(t('lib.notLibrary')); }
+    if (!confirm(t('lib.importConfirm', { file: f.name, added: r.added, replaced: r.replaced, skipped: r.skipped }))) return;
     saveCustom(r.custom);
   };
   $('#lib-own-only').checked = localStorage.getItem(LS_OWN_ONLY) === '1';
@@ -616,7 +617,7 @@ function initLibrary() {
 function renderCustomList(edit) {
   const custom = getCustom();
   const items = Object.entries(custom).flatMap(([k, l]) => KINDS[k] ? l.map((p, i) => ({ k, i, p })) : []);
-  $('#custom-list').innerHTML = items.length ? '<ul>' + items.map(({ k, i, p }) => `<li>${KINDS[k].label}: ${esc(KINDS[k].name(p))} <button class="small" data-edit data-k="${k}" data-i="${i}">${tr('bearbeiten')}</button> <button class="small" data-del data-k="${k}" data-i="${i}">${tr('löschen')}</button></li>`).join('') + '</ul>' : `<p class="src">${tr('noch keine')}</p>`;
+  $('#custom-list').innerHTML = items.length ? '<ul>' + items.map(({ k, i, p }) => `<li>${t('kind.' + k)}: ${esc(KINDS[k].name(p))} <button class="small" data-edit data-k="${k}" data-i="${i}">${t('lib.edit')}</button> <button class="small" data-del data-k="${k}" data-i="${i}">${t('lib.delete')}</button></li>`).join('') + '</ul>' : `<p class="src">${t('lib.noneYet')}</p>`;
   for (const b of $$('#custom-list [data-edit]')) b.onclick = () => edit(b.dataset.k, custom[b.dataset.k][+b.dataset.i]);
   for (const b of $$('#custom-list [data-del]')) b.onclick = () => { custom[b.dataset.k].splice(+b.dataset.i, 1); setCustom(custom); };
 }
@@ -630,11 +631,11 @@ function initTabs() {
 }
 async function boot() {
   initTabs();
-  initI18n(); // after initTabs, so the language button keeps its own click handler
+  initI18n(); // after initTabs: the language picker sits in the nav but is no tab
   $('#repo-link').href = REPO + '/issues';
-  $('#about').innerHTML = aboutHtml;
+  $('#about').innerHTML = aboutHtml();
   await loadDB();
-  for (const [sel, t] of [['#g-rotors', 'Anzahl Rotoren'], ['#g-design', 'Widerstandsfaktor (Standard = 1)'], ['select[data-f="cooling"]', 'Faktor Wärmewiderstand (gut = 1)'], ['select[data-f="chargeState"]', 'Ruhespannung/Zelle [V]']]) addCustomOption($(sel), t);
+  for (const [sel, key] of [['#g-rotors', 'custom.rotors'], ['#g-design', 'custom.design'], ['select[data-f="cooling"]', 'custom.cooling'], ['select[data-f="chargeState"]', 'custom.restVoltage']]) addCustomOption($(sel), t(key));
   initPartCards(); initExtras(); initActions(); initLibrary();
   if (!loadHash()) restore(DEFAULTS.example(db));
 }
