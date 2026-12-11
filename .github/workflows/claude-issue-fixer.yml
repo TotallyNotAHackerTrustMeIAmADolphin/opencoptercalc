@@ -1,0 +1,37 @@
+name: Claude issue fixer
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  fix:
+    # Only act on issues from trusted people, so strangers can't steer Claude with write access.
+    if: contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            A new issue was opened in ${{ github.repository }}: #${{ github.event.issue.number }}.
+            Read it with `gh issue view ${{ github.event.issue.number }}`.
+            If it describes a bug or a clear, small change, fix it on a new branch
+            named `claude/issue-${{ github.event.issue.number }}`, run any existing
+            tests/build, and open a pull request whose body contains
+            "Fixes #${{ github.event.issue.number }}".
+            If it is unclear, a question, or too large, do not change code: leave a
+            short comment on the issue explaining what is needed instead.
+          claude_args: |
+            --allowedTools "Bash,Edit,Write,Read,Glob,Grep"
