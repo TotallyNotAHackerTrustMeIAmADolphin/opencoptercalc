@@ -19,7 +19,8 @@ Die Teile-Bibliothek liegt als JSON in `data/` (eine Datei pro Teile-Art). Jeder
 ## Wege
 
 1. **Ohne Git:** In der App unter „Teile-Bibliothek“ ein eigenes Teil anlegen. Es wird lokal im Browser gespeichert und kann per „Als Issue vorschlagen“ eingereicht werden.
-2. **Pull Request:** Eintrag in die passende JSON-Datei einfügen und `npm test` laufen lassen. Der Test prüft Schema, doppelte IDs, Quellen und Plausibilität (z. B. die Energiedichte von Akkus).
+2. **Nur Links:** Viele Teile auf einmal? Ein Issue „Teile-Liste (nur Links)“ öffnen und die Produktseiten einfügen, ein Link pro Zeile. Die Einträge werden daraus erstellt.
+3. **Pull Request:** Eintrag in die passende JSON-Datei einfügen und `npm test` laufen lassen. Der Test prüft Schema, doppelte IDs, Quellen und Plausibilität (z. B. die Energiedichte von Akkus).
 
 ## Rechenmodell
 
