@@ -1,41 +1,85 @@
-# OpenCopterCalc
+<div align="center">
 
-Multicopter configurator and simulator in the browser: pick parts from an open library and calculate hover, full throttle, flight time, temperatures, thrust curve and flight performance. On top of that, a **traceable weight breakdown**: every gram is assigned to a part, and estimates are marked as such.
+# 🚁 OpenCopterCalc
 
-**Live:** https://totallynotahackertrustmeiamadolphin.github.io/opencoptercalc/
+**Know how your multicopter flies before you buy a single part.**
 
-> **Missing your motor, prop or battery?** The library only grows through contributions. Add the part in the app under "Parts library" and click "Suggest as GitHub issue". A link to the datasheet is enough, we take care of the rest. Every part helps everyone building something similar. Details: [Contributing parts](#contributing-parts).
+Configure a build from an open parts library and get hover and full-throttle points, flight time, temperatures, thrust/weight, top speed and a gram-by-gram weight breakdown. It runs in your browser, or your AI assistant can call it over MCP.
 
-The interface is in English; German is available via the language picker. More languages can be added, see [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language).
+[**▶ Open the app**](https://totallynotahackertrustmeiamadolphin.github.io/opencoptercalc/) · [MCP server](#-ask-your-ai-assistant-mcp) · [How accurate is it?](#-accuracy-no-marketing) · [Contribute parts](CONTRIBUTING.md)
 
-## Features
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![No build step](https://img.shields.io/badge/build-none-brightgreen) ![Parts](https://img.shields.io/badge/parts-1%2C180%2B-orange) ![MCP](https://img.shields.io/badge/MCP-ready-purple)
 
-- Configurator for frame, motor, propeller, battery, ESC and electronics, with library search. Every value can be overridden; changed values are highlighted in yellow.
-- Flat or coaxial (two motors per arm), any number of rotors, gearing, frame style, field elevation and temperature.
-- Battery via energy density: the field "Energy density [Wh/kg]" shows capacity × voltage / weight. Entering a value sets the pack weight, handy for batteries that don't exist yet.
-- Weighed takeoff weight: whatever the scale shows beyond the known parts becomes its own "Measured rest" line. Tick what was attached when weighing.
-- Results: hover and full-throttle operating points, efficiency optimum, motor temperature, flight time (full throttle, mixed, hover, discharge simulation), thrust/weight, max tilt, speed, climb rate, payload, cruise power curve with best-endurance and best-range speeds.
-- Warnings, e.g. for overloaded motors, ESCs or batteries, too little reserve, or props too large for the frame.
-- Weight as a stacked bar plus a table with shares. Wires and small parts get their own line instead of being hidden.
-- Your own parts (stored locally in the browser, editable), suggested to the repo via an issue (a link to the datasheet is enough). In Chrome and Edge they can be linked to a JSON file that the MCP server also maintains.
-- Upload your own library as JSON (`{ "frames": [...], "motors": [...], … }`). It extends the built-in parts; a part with the same `id` is replaced. Optionally, a switch hides the built-in parts. Export your own parts or the whole library as a template.
-- Export a configuration as JSON and import it again.
-- Save configurations and share them via link. The link contains all values, so it gives the same numbers even after the database changes.
-- Print view (also as PDF) with link and date; export of all inputs and results as JSON.
-- Every selection also offers "custom value…", e.g. rotor count, frame-style factor, cooling or state of charge.
-- "Model" tab: all formulas and constants explained openly.
+</div>
 
-Runs fully static, with no build step and no server. Start locally with e.g. `npx serve .` or `python -m http.server`. A server is needed because the parts are loaded via `fetch`.
+> **Missing your motor, prop or battery?** The library only grows through contributions. Add the part in the app under "Parts library" and click "Suggest as GitHub issue". A datasheet link is enough, we take care of the rest. [How to contribute ↓](#-contributing)
 
-## MCP server (for Claude & other AI assistants)
+---
 
-The same parts library and calculation model are available as an [MCP](https://modelcontextprotocol.io) server. With it, an assistant searches parts, runs the numbers on power systems and gives you a link that opens the configuration in the web app. The same inputs give the same numbers in server and app.
+## Why OpenCopterCalc?
+
+- **🔍 Nothing hidden.** Every gram belongs to a named part. Estimates are marked as estimates. Every formula and constant is explained in the app's *Model* tab.
+- **📏 Measured against reality.** The model is checked against manufacturer test-stand data, and the error is published (about 12 % median).
+- **📚 Open library.** 290+ motors, 490+ props, 240+ batteries, plus ESCs, frames and electronics. Every value has a source.
+- **🔗 Links that stay correct.** A shared link contains all values, so it shows the same numbers even after the database changes.
+- **🤖 Built for AI assistants.** The same model runs as an MCP server, so Claude and other assistants can search parts and run the numbers for you.
+- **⚡ Zero setup.** Static site. No account, no backend, no build step.
+
+## ✨ Features
+
+**Configure**
+- Frame, motor, prop, battery, ESC and electronics, with library search. Override any value; changed values are highlighted.
+- Flat or coaxial, any number of rotors, gearing, frame style, field elevation and temperature.
+- Batteries by energy density (Wh/kg): enter a value and the pack weight follows. Handy for cells that don't exist yet.
+- Weighed takeoff weight: whatever the scale shows beyond the known parts becomes a "Measured rest" line.
+- Every dropdown also offers "custom value…".
+
+**Results**
+- Hover, full-throttle and best-efficiency operating points, motor temperature.
+- Flight time: full throttle, mixed, hover, and a discharge simulation.
+- Thrust/weight, max tilt, speed, climb rate, payload, and a cruise power curve with best-endurance and best-range speeds.
+- Warnings for overloaded motors, ESCs and batteries, too little reserve, or props too big for the frame.
+- Weight as a stacked bar and a table. Wires and small parts get their own line.
+
+**Share & save**
+- Save configurations, share by link, export/import as JSON, print or save as PDF.
+- Your own parts are stored in the browser. Suggest them to the repo with one issue (a datasheet link is enough).
+- Upload your own library JSON (`{ "frames": [...], "motors": [...], … }`) to extend or replace the built-in parts.
+- In Chrome and Edge, link your parts to a JSON file that the MCP server also writes to.
+
+English and German UI; [adding a language](CONTRIBUTING.md#adding-a-language) is easy.
+
+## 🚀 Run it locally
+
+No build step. Any static server works (one is needed because parts load via `fetch`):
+
+```bash
+npx serve .
+```
+
+```bash
+python -m http.server
+```
+
+## 🤖 Ask your AI assistant (MCP)
+
+The same parts library and model are available as an [MCP](https://modelcontextprotocol.io) server. Your assistant searches parts, runs the numbers and gives you a link that opens the build in the web app. Same inputs, same numbers, in the server and in the app.
+
+> *"Find me a 7" long-range power system with more than 20 min flight time and give me the link."*
+>
+> *"Run the numbers on my quad with a T-Motor F60 Pro V, 5x4.3x3 and 6S 1300 mAh. It weighs 680 g on the scale."*
+>
+> *"Coax hexa for 200 kg payload, battery at 400 Wh/kg. How long does it fly?"*
+>
+> *"Which motors with 900–1100 KV and under 60 g are there?"*
+>
+> *"Create the motor from this datasheet as my own part: …"*
 
 ### Setup
 
-Requirements: [Node.js](https://nodejs.org) version 20 or later, and git.
+Requires [Node.js](https://nodejs.org) 20+ and git.
 
-```
+```bash
 git clone https://github.com/TotallyNotAHackerTrustMeIAmADolphin/opencoptercalc
 cd opencoptercalc
 npm install
@@ -43,11 +87,11 @@ npm install
 
 **Claude Code:**
 
-```
+```bash
 claude mcp add opencoptercalc -- node /path/to/opencoptercalc/mcp/stdio.mjs
 ```
 
-**Claude Desktop and other clients:** add it to the MCP configuration (in Claude Desktop: Settings → Developer → Edit Config), then restart the client:
+**Claude Desktop and other clients:** add this to the MCP config (Claude Desktop: Settings → Developer → Edit Config), then restart:
 
 ```json
 {
@@ -57,21 +101,12 @@ claude mcp add opencoptercalc -- node /path/to/opencoptercalc/mcp/stdio.mjs
 }
 ```
 
-On Windows, write the path with `/` or doubled `\\`, e.g. `C:/Users/you/opencoptercalc/mcp/stdio.mjs`.
+On Windows, use `/` or doubled `\\` in the path, e.g. `C:/Users/you/opencoptercalc/mcp/stdio.mjs`.
 
-**Your own library:** the server keeps your own parts in a JSON file, by default `~/.opencoptercalc/eigene-teile.json`. The format is the same as the web app's export. To use a different file, e.g. an export from the app, set the environment variable `OCC_CUSTOM_PARTS=/path/parts.json` (in Claude Desktop as `"env": { "OCC_CUSTOM_PARTS": "…" }` next to `args`).
+**Your own library:** the server keeps your parts in `~/.opencoptercalc/eigene-teile.json` (same format as the web app's export). To use another file, set `OCC_CUSTOM_PARTS=/path/parts.json` (in Claude Desktop: `"env": { "OCC_CUSTOM_PARTS": "…" }` next to `args`). After `git pull`, new parts load on the next server start.
 
-After `git pull`, the server picks up the new parts on its next start.
-
-### Usage
-
-Just ask in plain language. The assistant picks the tools itself, for example:
-
-- "Find me a 7" long-range power system with more than 20 min flight time and give me the link."
-- "Run the numbers on my quad with a T-Motor F60 Pro V, 5x4.3x3 and 6S 1300 mAh. It weighs 680 g on the scale."
-- "Coax hexa for 200 kg payload, battery at 400 Wh/kg. How long does it fly?"
-- "Which motors with 900–1100 KV and under 60 g are there?"
-- "Create the motor from this datasheet as my own part: …"
+<details>
+<summary><b>Tools, fields and file sync: reference</b></summary>
 
 | Tool | Purpose |
 |---|---|
@@ -108,41 +143,45 @@ const r = simulateBuild({ rotors: 4, motor: { id: '…' }, prop: { id: '…' }, 
 console.log(r.summary, r.app_link);
 ```
 
-## Accuracy
+</details>
 
-Compared against 128 test-stand points from manufacturer measurements (`node tests/thrust-validate.mjs`, as of December 2026):
+## 🎯 Accuracy, no marketing
 
-- Thrust and current are typically off by 12 % (median), RPM by 7 %. Slightly better at full throttle (about 10 %), slightly worse at part throttle (about 13 %).
-- Only about 60 % of the points are within ±15 %. The large outliers (20 to 80 %) are almost all large motors with 29- to 36-inch props.
-- For flight time there are no real flight measurements in the repo yet. The literature expects about ±10 %, and ±20 to 30 % for range.
+Checked against 128 manufacturer test-stand points (`node tests/thrust-validate.mjs`, December 2026):
 
-What characterizes the model:
-- **Weight:** every part is listed individually, without hidden per-rotor surcharges, plus a visible "Wires, connectors, screws" line (default 5 %, adjustable).
-- **Losses:** motor and ESC losses are fitted to 210 test-stand runs (resistance ×1.9 and no-load current ×2 relative to the datasheet, small full-throttle derating).
-- **"Mixed" flight time:** our own, openly documented definition, see the "Model" tab.
-- **From the literature:**
-  - Cruise power curve from Glauert momentum theory with profile power. It gives the best-endurance and best-range speeds.
-  - Battery discharge simulation with open-circuit voltage and internal resistance over state of charge.
-  - Coaxial loss of 22 %.
-  - Separate internal resistance for Li-ion.
+| | Typical error (median) |
+|---|---|
+| Thrust and current | 12 % (about 10 % at full throttle, 13 % at part throttle) |
+| RPM | 7 % |
+| Within ±15 % | about 60 % of points |
 
-  Derivation, formulas and sources are in [docs/model-research.md](docs/model-research.md).
+The big outliers (20–80 %) are almost all large motors with 29–36" props. There are no real flight logs in the repo yet; the literature expects about ±10 % for flight time and ±20–30 % for range. **Got flight logs? They would help a lot.**
 
-Tests: `npm test`. It checks sub-models of the calculation model for plausibility, as well as schema and plausibility of the parts data.
+**What's in the model**
+- **Weight:** each part listed on its own, no hidden per-rotor surcharges, plus a visible "Wires, connectors, screws" line (default 5 %).
+- **Losses:** motor and ESC losses fitted to 210 test-stand runs (resistance ×1.9, no-load current ×2 vs. datasheet, small full-throttle derating). At full throttle, measured RPM reaches only 75–90 % of throttle × voltage × Kv, and these losses explain most of that.
+- **From the literature:** Glauert momentum theory with profile power for the cruise curve, a battery discharge simulation (open-circuit voltage and internal resistance over state of charge), 22 % coaxial loss, separate internal resistance for Li-ion.
+- **"Mixed" flight time:** our own definition, documented in the *Model* tab.
 
-Comparison with manufacturer test-stand data: `node tests/thrust-validate.mjs` compares the model with the measurement series in `tests/thrust-tests.json` (150 rows, mostly T-Motor, Hobbywing and KDE). Current state: mean deviation thrust 14 %, RPM 7 %, current 15 %. At full throttle, the measured RPMs reach only 75–90 % of what throttle × voltage × Kv would suggest. Most of that is explained by copper and no-load losses, which are considerably larger in reality than the datasheet values (fit to test-stand runs, see `docs/model-research.md`).
+Full derivation and sources: [docs/model-research.md](docs/model-research.md).
 
-## Contributing parts
+## 🧪 Tests
 
-Every part you submit makes the calculation better for everyone. We especially need large motors, props over 20 inches and Li-ion packs, plus test-stand measurements for `tests/thrust-tests.json`.
+```bash
+npm test
+```
 
-How to submit:
+Checks the sub-models for plausibility and the parts data for schema and plausibility. `node tests/thrust-validate.mjs` compares the model with the test-stand series in `tests/thrust-tests.json` (150 rows, mostly T-Motor, Hobbywing and KDE).
 
-1. **Without Git:** add your own part in the app and click "Suggest as GitHub issue". This needs a (free) GitHub account.
+## 🤝 Contributing
+
+New parts are very welcome: every part you submit makes the numbers better for everyone building something similar. We especially need large motors, props over 20 inches and Li-ion packs, plus test-stand measurements for `tests/thrust-tests.json`.
+
+1. **Without Git:** add your own part in the app under "Parts library" and click "Suggest as GitHub issue" (needs a free GitHub account).
 2. **Pull request:** add the entry to `data/*.json` and run `npm test`.
 
-Important: every value needs a source, nothing is guessed. Everything else is in [CONTRIBUTING.md](CONTRIBUTING.md).
+The rule is simple: **every value needs a source, nothing is guessed.** Details in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## License
+## 📄 License
 
-MIT. Parts data comes from the linked manufacturer and retailer information.
+MIT. Parts data comes from the linked manufacturer and retailer pages.
