@@ -4,6 +4,8 @@ Multicopter-Konfigurator und -Simulator im Browser: Teile aus einer offenen Bibl
 
 **Live:** https://totallynotahackertrustmeiamadolphin.github.io/opencoptercalc/
 
+> **Fehlt dein Motor, Prop oder Akku?** Die Bibliothek wächst nur durch Beiträge. Teil in der App unter „Teile-Bibliothek“ anlegen und auf „Als GitHub-Issue vorschlagen“ klicken. Ein Link zum Datenblatt reicht, den Rest übernehmen wir. Jedes Teil hilft allen, die ähnlich bauen. Details: [Teile beitragen](#teile-beitragen).
+
 ## Funktionen
 
 - Konfigurator für Rahmen, Motor, Propeller, Akku, Regler und Elektronik, mit Suche in der Bibliothek. Jeder Wert ist überschreibbar, geänderte Werte sind gelb markiert.
@@ -130,7 +132,14 @@ Abgleich mit Prüfstandsdaten der Hersteller: `node tests/thrust-validate.mjs` v
 
 ## Teile beitragen
 
-Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Kurz: Jeder Wert braucht eine Quelle, nichts wird geraten.
+Jedes Teil, das du einreichst, macht die Rechnung für alle besser. Besonders gesucht sind Großmotoren, Props über 20 Zoll und Li-Ion-Packs, dazu Prüfstandsmessungen für `tests/thrust-tests.json`.
+
+So geht's:
+
+1. **Ohne Git:** In der App ein eigenes Teil anlegen und „Als GitHub-Issue vorschlagen“ klicken. Dafür brauchst du ein (kostenloses) GitHub-Konto.
+2. **Per Pull Request:** Eintrag in `data/*.json` ergänzen und `npm test` laufen lassen.
+
+Wichtig: Jeder Wert braucht eine Quelle, nichts wird geraten. Alles Weitere steht in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Lizenz
 
