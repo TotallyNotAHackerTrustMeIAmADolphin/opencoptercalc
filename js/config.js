@@ -1,6 +1,6 @@
 // DOM-free configuration logic shared by the web app and the MCP server:
 // part defaults, itemized weight, simulate() input and warnings.
-import { locale } from './i18n.js';
+import { t, locale } from './i18n.js';
 import { simulate } from './physics.js';
 import { DEFAULTS, estimateCellRi, estimateEscRi, estimateMotorRm, estimateMotorIo, propDefaults } from './model-notes.js';
 
@@ -10,13 +10,14 @@ function battName(p) {
   return [`${p.brand} ${p.model}`, !/\d\s*m?Ah\b/i.test(p.model) && p.capacity_mAh && `${p.capacity_mAh} mAh`,
     !/\dC\b/i.test(p.model) && c && `${+c.toFixed(c < 10 ? 1 : 0)}C`].filter(Boolean).join(' · ');
 }
+// Display name of a kind: t(`kind.${kind}`).
 export const KINDS = {
-  frames: { label: 'Rahmen', name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
-  motors: { label: 'Motoren', name: p => `${p.brand} ${p.model} ${p.kv}Kv`, range: ['kv', 'Kv'], cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
-  props: { label: 'Propeller', name: p => `${p.brand} ${p.model}`, range: ['diameter_in', 'Zoll'], cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
-  batteries: { label: 'Akkus', name: battName, range: ['capacity_mAh', 'mAh'], cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
-  escs: { label: 'Regler', name: p => `${p.brand} ${p.model}`, cols: ['type', 'motorsPerUnit', 'contCurrent_A', 'burstCurrent_A', 'cells', 'weight_g'] },
-  electronics: { label: 'Elektronik', name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
+  frames: { name: p => `${p.brand} ${p.model}`, cols: ['wheelbase_mm', 'arms', 'weight_g', 'maxProp_in', 'type'] },
+  motors: { name: p => `${p.brand} ${p.model} ${p.kv}Kv`, range: ['kv', 'Kv'], cols: ['kv', 'io_A', 'io_V', 'rm_ohm', 'weight_g', 'maxCurrent_A', 'maxPower_W', 'cells', 'stator'] },
+  props: { name: p => `${p.brand} ${p.model}`, range: ['diameter_in', 'in'], cols: ['diameter_in', 'pitch_in', 'blades', 'weight_g', 'material', 'family'] },
+  batteries: { name: battName, range: ['capacity_mAh', 'mAh'], cols: ['chemistry', 'cells_s', 'cells_p', 'capacity_mAh', 'c_cont', 'weight_g'] },
+  escs: { name: p => `${p.brand} ${p.model}`, cols: ['type', 'motorsPerUnit', 'contCurrent_A', 'burstCurrent_A', 'cells', 'weight_g'] },
+  electronics: { name: p => `${p.brand} ${p.model}`, cols: ['category', 'weight_g', 'power_W', 'current_A', 'voltage'] },
 };
 
 export const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '–' : v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -52,12 +53,12 @@ export function partDefaults(kind, p) {
 export function weightItems(v, opt) {
   const rot = v.rotors, items = [], n = opt.names || {};
   const add = (group, label, qty, unit, note) => items.push({ group, label, qty, unit, total: qty * (unit || 0), note, missing: unit == null });
-  add('frame', n.frames || 'Rahmen', 1, v.frame.weight_g);
-  add('motors', n.motors || 'Motor', rot, v.motor.weight_g);
-  add('props', n.props || 'Propeller', rot, v.prop.weight_g);
+  add('frame', n.frames || t('part.frame'), 1, v.frame.weight_g);
+  add('motors', n.motors || t('part.motor'), rot, v.motor.weight_g);
+  add('props', n.props || t('part.prop'), rot, v.prop.weight_g);
   const per = v.esc.motorsPerUnit || 1;
-  add('escs', n.escs || 'Regler', Math.ceil(rot / per), v.esc.weight_g, per > 1 ? `${per} Motoren je Einheit` : '');
-  add('battery', n.batteries || 'Akku', 1, v.batt.weight_g);
+  add('escs', n.escs || t('part.esc'), Math.ceil(rot / per), v.esc.weight_g, per > 1 ? t('item.perUnit', { count: per }) : '');
+  add('battery', n.batteries || t('part.battery'), 1, v.batt.weight_g);
   for (const e of opt.extras || []) add('extras', e.name, e.qty || 0, e.weight_g);
   // opt.measured = { g, incl: [groups] }: the weighed groups keep their known part weights,
   // and whatever the scale shows beyond them becomes one "rest" item, so the total equals the scale.
@@ -66,44 +67,44 @@ export function weightItems(v, opt) {
   const fixed = opt.miscFixed ?? null, pct = opt.miscPct ?? 5;
   if (!inM('misc')) {
     const misc = fixed ?? parts * pct / 100;
-    items.push({ group: 'misc', label: 'Kabel, Stecker, Schrauben, Kleinteile', qty: 1, unit: misc, total: misc,
-      note: fixed != null ? 'fester Wert' : `Schätzung: ${pct} % von ${fmt(parts, 0)} g`, estimate: fixed == null });
+    items.push({ group: 'misc', label: t('item.misc'), qty: 1, unit: misc, total: misc,
+      note: fixed != null ? t('item.fixed') : t('item.estimate', { pct, g: fmt(parts, 0) }), estimate: fixed == null });
   }
   if (m) {
-    for (const i of items) if (inM(i.group)) Object.assign(i, { missing: false, note: i.missing ? 'Gewicht unbekannt, steckt im Rest der Messung' : i.note });
+    for (const i of items) if (inM(i.group)) Object.assign(i, { missing: false, note: i.missing ? t('item.unknownInRest') : i.note });
     const known = items.reduce((s, i) => s + (inM(i.group) ? i.total : 0), 0), rest = m.g - known;
-    items.push({ group: 'measured', label: inM('misc') ? 'Kabel, Kleinteile & Rest (aus Messung)' : 'Rest der Messung', qty: 1, unit: rest, total: rest,
-      note: `gewogen ${fmt(m.g, 0)} g − bekannte Teile ${fmt(known, 0)} g` + (rest < 0 ? ': Teile sind schwerer als gewogen, Angaben prüfen' : ''), negative: rest < 0 });
+    items.push({ group: 'measured', label: inM('misc') ? t('item.miscRest') : t('group.measured'), qty: 1, unit: rest, total: rest,
+      note: t('item.measured', { g: fmt(m.g, 0), known: fmt(known, 0) }) + (rest < 0 ? t('item.heavier') : ''), negative: rest < 0 });
   }
   return items;
 }
 
-// Weight, simulation and warnings for one configuration. warn entries are [level, text], level = info | warn | bad.
+// Weight, simulation and warnings for one configuration. warn entries are [level, text, key], level = info | warn | bad, key = warn.* name.
 export function evaluate(v, opt = {}) {
   const items = weightItems(v, opt);
   const auw = items.reduce((s, i) => s + i.total, 0);
   const warn = [];
   // Own parts (no database entry) get the same estimates as database parts for values left empty.
-  // [label, key in v, field, part kind]; fields lists 'kind.field' of empty inputs for the UI to highlight.
-  const NEED = [['Motor Kv', 'motor', 'kv', 'motors'], ['Motor Io', 'motor', 'io_A', 'motors'], ['Motor Rm', 'motor', 'rm_ohm', 'motors'],
-    ['Prop-Durchmesser', 'prop', 'diameter_in', 'props'], ['Prop-Steigung', 'prop', 'pitch_in', 'props'], ['Akku-Zellen', 'batt', 'cells_s', 'batteries'],
-    ['Akku-Kapazität', 'batt', 'capacity_mAh', 'batteries'], ['Akku Ri', 'batt', 'ri_cell_ohm', 'batteries'], ['Regler-Widerstand', 'esc', 'ri_ohm', 'escs']];
+  // [need.* message, key in v, field, part kind]; fields lists 'kind.field' of empty inputs for the UI to highlight.
+  const NEED = [['motorKv', 'motor', 'kv', 'motors'], ['motorIo', 'motor', 'io_A', 'motors'], ['motorRm', 'motor', 'rm_ohm', 'motors'],
+    ['propDiameter', 'prop', 'diameter_in', 'props'], ['propPitch', 'prop', 'pitch_in', 'props'], ['batteryCells', 'batt', 'cells_s', 'batteries'],
+    ['batteryCapacity', 'batt', 'capacity_mAh', 'batteries'], ['batteryRi', 'batt', 'ri_cell_ohm', 'batteries'], ['escRi', 'esc', 'ri_ohm', 'escs']];
+  const needList = l => l.map(x => t('need.' + x)).join(', ');
   const fields = { missing: [], estimated: [] };
-  // Own parts (no database entry) get the same estimates as database parts for values left empty.
   const est = [], fill = (key, k, val) => { if (!v[key][k] && val) { v[key][k] = val; const n = NEED.find(x => x[1] === key && x[2] === k); est.push(n[0]); fields.estimated.push(`${n[3]}.${k}`); } };
   fill('esc', 'ri_ohm', estimateEscRi(v.esc.contCurrent_A));
   fill('motor', 'rm_ohm', estimateMotorRm(v.motor.kv, v.motor.weight_g));
   if (!v.motor.io_A) { fill('motor', 'io_A', estimateMotorIo(v.motor.kv, v.motor.weight_g)); if (v.motor.io_A) v.motor.io_V = 10; }
   fill('batt', 'ri_cell_ohm', estimateCellRi(v.batt.capacity_mAh / (v.batt.cells_p || 1), v.batt.chemistry));
-  if (est.length) warn.push(['info', `Geschätzt, weil nicht eingetragen: ${est.join(', ')}.`]);
+  if (est.length) warn.push(['info', t('warn.estimated', { list: needList(est) }), 'estimated']);
   const gaps = NEED.filter(([, key, f]) => !v[key][f]);
   const missing = gaps.map(x => x[0]);
   fields.missing.push(...gaps.map(x => `${x[3]}.${x[2]}`));
   const GROUP_KIND = { frame: 'frames', battery: 'batteries', motors: 'motors', props: 'props', escs: 'escs' };
   for (const it of items) if (it.missing && GROUP_KIND[it.group]) fields.missing.push(`${GROUP_KIND[it.group]}.weight_g`);
-  for (const it of items) if (it.missing) warn.push(['warn', `Gewicht fehlt für „${it.label}“: bitte eintragen, sonst ist das Abfluggewicht zu niedrig.`]);
+  for (const it of items) if (it.missing) warn.push(['warn', t('warn.weightMissing', { item: it.label }), 'weightMissing']);
   let sim = null;
-  if (missing.length) warn.unshift(['info', `Für die Simulation fehlen noch: ${missing.join(', ')}.`]);
+  if (missing.length) warn.unshift(['info', t('warn.missingSim', { list: needList(missing) }), 'missingSim']);
   else {
     const packV = (v.batt.cellVoltage_nom || 3.7) * v.batt.cells_s;
     const accI = (opt.extras || []).reduce((s, e) => s + (e.qty || 0) * (e.current_A ?? (e.power_W ? e.power_W / packV : 0)), 0);
@@ -112,19 +113,19 @@ export function evaluate(v, opt = {}) {
       battery: { S: v.batt.cells_s, P: v.batt.cells_p || 1, cellCap_mAh: v.batt.capacity_mAh / (v.batt.cells_p || 1), cellRi_ohm: v.batt.ri_cell_ohm,
         cellV: v.batt.cellVoltage_nom || 3.7, chargeState: v.batt.chargeState || 'normal', maxDischarge: (v.batt.maxDischarge ?? 85) / 100 },
       esc: { ri_ohm: v.esc.ri_ohm, contCurrent_A: v.esc.contCurrent_A },
-      motor: { kv: v.motor.kv, io: v.motor.io_A, ioV: v.motor.io_V || 10, rm: v.motor.rm_ohm, weight_g: v.motor.weight_g, maxCurrent_A: v.motor.maxCurrent_A, cooling: v.motor.cooling || 'gut' },
+      motor: { kv: v.motor.kv, io: v.motor.io_A, ioV: v.motor.io_V || 10, rm: v.motor.rm_ohm, weight_g: v.motor.weight_g, maxCurrent_A: v.motor.maxCurrent_A, cooling: v.motor.cooling || 'good' },
       prop: { diameter: v.prop.diameter_in, pitch: v.prop.pitch_in, blades: v.prop.blades || 2, pConst: v.prop.pConst || 1.1, tConst: v.prop.tConst || 1.0 },
       frame: { wheelbase_mm: v.frame.wheelbase_mm },
     };
     sim = simulate(input); sim.input = input;
     warnings(sim, v, warn);
   }
-  return { items, auw, missing, fields, warn, sim };
+  return { items, auw, missing: missing.map(x => t('need.' + x)), fields, warn, sim };
 }
 
 // Highest throttle at which no continuous limit is exceeded on the test-stand curve (motor/ESC: phase current, battery: pack current).
 export function throttleLimit(s, v) {
-  const lims = [['Imotor', v.motor.maxCurrent_A, 'Motor'], ['Imotor', v.esc.contCurrent_A, 'Regler'], ['Itotal', v.batt.c_cont * v.batt.capacity_mAh / 1000, 'Akku']];
+  const lims = [['Imotor', v.motor.maxCurrent_A, 'motor'], ['Imotor', v.esc.contCurrent_A, 'esc'], ['Itotal', v.batt.c_cont * v.batt.capacity_mAh / 1000, 'battery']];
   let best = null;
   for (const [f, lim, who] of lims) {
     if (!(lim > 0)) continue;
@@ -174,36 +175,39 @@ export function matchPart(v, opt, kind, p) {
   const burstOk = under(s.max.Imotor, 2 * m.maxCurrent_A) && under(s.max.pin, 2 * m.maxPower_W)
     && under(s.max.Imotor, e.burstCurrent_A || 2 * e.contCurrent_A) && under(s.battery.loadC, b.c_burst || 2 * b.c_cont);
   const ok = s.hover.feasible && s.hover.throttle <= 0.65 && tw >= 2 && v2.prop.diameter_in <= maxD && burstOk
-    && !r.warn.some(([l, t]) => l === 'bad' && !/Vollgas|Akkulast/.test(t));
+    && !r.warn.some(([l, , key]) => l === 'bad' && !FULL_THROTTLE_WARN.includes(key));
   return { min: s.battery.flightHoverMin, tw, ok };
 }
 
+// Over-limit warnings at full throttle: a part candidate may still pass when it stays within its burst rating.
+const FULL_THROTTLE_WARN = ['motorCurrent', 'motorPower', 'escCurrent', 'batteryLoad'];
 function warnings(s, v, w) {
   const m = v.motor;
-  if (!s.hover.feasible) w.push(['bad', 'Kann nicht schweben: der Antrieb schafft das Abfluggewicht nicht.']);
-  else if (s.hover.throttle > 0.8) w.push(['bad', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: keine Reserve zum Steuern (Ziel < 60 %).`]);
-  else if (s.hover.throttle > 0.65) w.push(['warn', `Schwebegas ${fmt(s.hover.throttle * 100, 0)} %: wenig Reserve.`]);
-  if (s.total.thrustWeight < 2) w.push(['warn', `Schub/Gewicht ${fmt(s.total.thrustWeight, 2)}: für sicheres Fliegen mind. 2 empfohlen.`]);
-  if (m.maxCurrent_A && s.max.Imotor > m.maxCurrent_A) w.push(['bad', `Motorstrom bei Vollgas ${fmt(s.max.Imotor)} A > Motor-Maximum ${m.maxCurrent_A} A.`]);
-  if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', `Motorleistung bei Vollgas ${fmt(s.max.pin, 0)} W > Motor-Maximum ${m.maxPower_W} W.`]);
-  if (v.esc.contCurrent_A && s.max.Imotor > v.esc.contCurrent_A) w.push(['bad', `Reglerstrom bei Vollgas ${fmt(s.max.Imotor)} A > Dauerstrom des Reglers ${v.esc.contCurrent_A} A.`]);
-  if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', `Akkulast ${fmt(s.battery.loadC)} C > Dauer-C-Rate ${v.batt.c_cont} C.`]);
-  for (const [who, cells] of [['Motors', m.cells], ['Reglers', v.esc.cells]]) {
+  if (!s.hover.feasible) w.push(['bad', t('warn.cannotHover'), 'cannotHover']);
+  else if (s.hover.throttle > 0.8) w.push(['bad', t('warn.noReserve', { pct: fmt(s.hover.throttle * 100, 0) }), 'noReserve']);
+  else if (s.hover.throttle > 0.65) w.push(['warn', t('warn.littleReserve', { pct: fmt(s.hover.throttle * 100, 0) }), 'littleReserve']);
+  if (s.total.thrustWeight < 2) w.push(['warn', t('warn.thrustWeight', { tw: fmt(s.total.thrustWeight, 2) }), 'thrustWeight']);
+  if (m.maxCurrent_A && s.max.Imotor > m.maxCurrent_A) w.push(['bad', t('warn.motorCurrent', { a: fmt(s.max.Imotor), max: m.maxCurrent_A }), 'motorCurrent']);
+  if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', t('warn.motorPower', { w: fmt(s.max.pin, 0), max: m.maxPower_W }), 'motorPower']);
+  if (v.esc.contCurrent_A && s.max.Imotor > v.esc.contCurrent_A) w.push(['bad', t('warn.escCurrent', { a: fmt(s.max.Imotor), max: v.esc.contCurrent_A }), 'escCurrent']);
+  if (v.batt.c_cont && s.battery.loadC > v.batt.c_cont) w.push(['bad', t('warn.batteryLoad', { c: fmt(s.battery.loadC), max: v.batt.c_cont }), 'batteryLoad']);
+  for (const [who, cells] of [['motor', m.cells], ['esc', v.esc.cells]]) {
     const max = cells && Math.max(...String(cells).match(/\d+/g) || []);
-    if (max && v.batt.cells_s > max) w.push(['bad', `Akku ${v.batt.cells_s}S liegt über der Freigabe des ${who} (${cells}).`]);
+    if (max && v.batt.cells_s > max) w.push(['bad', t('warn.cellRating.' + who, { s: v.batt.cells_s, cells }), 'cellRating']);
   }
   const tl = throttleLimit(s, v);
-  if (tl) w.push(['warn', `Gasbegrenzung empfohlen: max. ${tl.pct} % (Grenze: ${tl.who}). Betaflight/INAV: throttle_limit_type = SCALE, throttle_limit_percent = ${tl.pct}.`]);
-  if (s.max.temp > 80) w.push(['warn', `Motortemperatur bei Dauer-Vollgas ca. ${fmt(s.max.temp, 0)} °C: nur kurz möglich.`]);
+  if (tl) w.push(['warn', t('warn.throttleLimit', { pct: tl.pct, who: t('limit.' + tl.who) }), 'throttleLimit']);
+  if (s.max.temp > 80) w.push(['warn', t('warn.motorTemp', { t: fmt(s.max.temp, 0) }), 'motorTemp']);
   const wb = v.frame.wheelbase_mm, D = v.prop.diameter_in;
-  if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', `Propeller ${D}" ist größer als der Rahmen erlaubt (${v.frame.maxProp_in}").`]);
+  if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', t('warn.propTooLarge', { d: D, max: v.frame.maxProp_in }), 'propTooLarge']);
   else if (wb && D) {
     const arm = wb / 2 * Math.sin(Math.PI / (v.coax ? v.rotors / 2 : v.rotors)) * 2; // spacing between neighbouring arms (coax: two motors per arm)
-    if (D * 25.4 > arm) w.push(['bad', `Props berühren sich: Ø ${fmt(D * 25.4, 0)} mm > Motorabstand ${fmt(arm, 0)} mm.`]);
+    if (D * 25.4 > arm) w.push(['bad', t('warn.propsTouch', { d: fmt(D * 25.4, 0), arm: fmt(arm, 0) }), 'propsTouch']);
   }
 }
 
 // ---------- share link: readable key=value hash (old base64-JSON links still load) ----------
+// The keys stay German (rahmen, akku, gewogen_mit, …): they are the link format, and changing them would break shared links.
 const LINK_KINDS = { frames: 'rahmen', motors: 'motor', props: 'prop', batteries: 'akku', escs: 'regler' };
 const LINK_TOP = [['rotoren', s => s.g, 0], ['anordnung', s => s.g, 1], ['getriebe', s => s.g, 2], ['bauform', s => s.g, 3],
   ['hoehe', s => s.env, 0], ['temp', s => s.env, 1], ['qnh', s => s.env, 2], ['kleinteile_pct', s => s.misc, 0], ['kleinteile_g', s => s.misc, 1], ['gewogen_g', s => s.meas, 0]];
@@ -223,6 +227,8 @@ export function toLink(s) {
   return q.toString().replace(/\+/g, '%20').replace(/%2C/g, ',').replace(/%2B/g, '+');
 }
 
+// Cooling used to be stored with German values; links made before the switch to English still carry them.
+export const LEGACY_COOLING = { 'sehr gut': 'very good', gut: 'good', mittel: 'medium', gering: 'poor', schlecht: 'bad' };
 export function fromLink(hash) {
   if (/^eyJ/.test(hash)) return JSON.parse(decodeURIComponent(escape(atob(hash))));
   const q = new URLSearchParams(hash.replace(/\+/g, '%2B')), s = { g: [], env: [], misc: [], meas: [], extras: [], parts: {} };
@@ -233,6 +239,7 @@ export function fromLink(hash) {
   for (const [kind, k] of Object.entries(LINK_KINDS)) {
     const edits = {};
     for (const [key, v] of q) if (key.startsWith(k + '.')) edits[key.slice(k.length + 1)] = v;
+    if (edits.cooling in LEGACY_COOLING) edits.cooling = LEGACY_COOLING[edits.cooling];
     if (q.has(k) || Object.keys(edits).length) s.parts[kind] = { id: q.get(k) || undefined, edits };
   }
   return s;

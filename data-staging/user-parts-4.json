@@ -15,7 +15,7 @@
       "fitSource": "https://store.tmotor.com/goods.php?id=885",
       "fitNote": "tConst from T-Motor thrust/rpm points (7 kg @ 2300, 15 kg @ 3400, 21 kg @ 4000 rpm, rho 1.225, Ct/0.80); no power data, so pConst keeps the carbon default FM (1.15 * tConst^1.5)",
       "source": "https://store.tmotor.com/goods.php?id=885",
-      "note": "Blatt-Aufdruck 'CFProp V32x12.8L'. 117 g je Einzelblatt. Empfohlen max. 21 kg / 4000 U/min."
+      "note": "Blade marking 'CFProp V32x12.8L'. 117 g per single blade. Recommended max 21 kg / 4000 rpm."
     }
   ],
   "motors": [
@@ -30,7 +30,7 @@
       "cells": "14-15S",
       "poles": "42",
       "source": "https://www.lindinger.at/en/AIRPLANES/ELECTRIC-POWERPLANTS/Motors/HACKER-Q150-6M-V2-kv-87-Brushless-Motor/9802130",
-      "note": "Art.-Nr. 10109094. 150 x 80 mm, empfohlener Regler 160-300 A, Prop 38x12. Ri nicht veröffentlicht; Io ohne Spannungsangabe."
+      "note": "Item no. 10109094. 150 x 80 mm, recommended ESC 160-300 A, prop 38x12. Ri not published; Io without voltage."
     }
   ],
   "escs": [
@@ -44,7 +44,7 @@
       "cells": "4-14S",
       "weight_g": 340,
       "source": "https://hackermotors.us/product/spin-200-pro-opto/",
-      "note": "Dauerstrom 170 A nur bei guter Kühlung und unter 20 °C. Innenwiderstand 2 x 0,8 mOhm, 30 FETs, 120 x 63 x 27 mm ohne Kabel, Optokoppler (kein BEC)."
+      "note": "Continuous 170 A only with good cooling and below 20 °C. Internal resistance 2 x 0.8 mOhm, 30 FETs, 120 x 63 x 27 mm without wires, optocoupler (no BEC)."
     }
   ]
 }

@@ -11,7 +11,7 @@
       "material": "PC",
       "family": "multirotor",
       "source": "https://rotorvillage.ca/hq-prop-8x5-light-grey-bi-blade-8-2cw-2ccw",
-      "note": "Händlerangaben (Rotor Village, UPC 760625796626). Nabe 17,4 mm Durchmesser, 8,4 mm dick, Welle 5 mm. Gewicht ohne Angabe, ob pro Propeller; 10 g passt zu einem einzelnen 8-Zoll-PC-Propeller."
+      "note": "Retailer data (Rotor Village, UPC 760625796626). Hub 17.4 mm diameter, 8.4 mm thick, shaft 5 mm. Weight not stated as per prop; 10 g fits a single 8-inch PC prop."
     }
   ],
   "escs": [
@@ -27,7 +27,7 @@
       "weight_g": 17.58,
       "mounting": "Gorilla 39.5x16 / 30.5x30.5 (Adapter)",
       "source": "https://www.readymaderc.com/products/details/86468-tbs-lucid-4in1-8s-60a-esc",
-      "note": "60 A je Kanal für 60 s, Spitze 85 A für 10 s. 22 g mit Montagewinkeln, 50 x 42 mm, AM32-Firmware, kein BEC."
+      "note": "60 A per channel for 60 s, peak 85 A for 10 s. 22 g with mounting brackets, 50 x 42 mm, AM32 firmware, no BEC."
     }
   ],
   "batteries": [
@@ -42,7 +42,7 @@
       "c_cont": 10,
       "cellVoltage_nom": 3.7,
       "source": "https://racepow.co/products/22-2v-10000mah-21700-lipo-battery-pack",
-      "note": "Gewicht 846 g vom Nutzer gewogen. Racepow-Herstellerseite (22,2 V 10000 mAh 21700): 100 A Dauer, 200 A Puls für max. 2 s, Gewicht max. 920 g; Zelltyp dort nicht genannt. Rotorama verkauft den Pack mit Samsung 50S (899 g) oder Reliance RS50 (830 g, bis 140 A): https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p. 12 Zellen 50S (72,7 g) wiegen allein schon 872 g, mehr als der ganze Pack; mit RS50 (ca. 66 g je Zelle laut Händlern) passt das Gewicht. Die 50S-Variante führt Rotorama als ausgelaufen. Daher sehr wahrscheinlich RS50; ein Datenblatt des Packs mit Zelltyp gibt es nicht.",
+      "note": "Weight 846 g weighed by user. Racepow manufacturer page (22.2 V 10000 mAh 21700): 100 A continuous, 200 A pulse for max 2 s, weight max 920 g; cell type not stated there. Rotorama sells the pack with Samsung 50S (899 g) or Reliance RS50 (830 g, up to 140 A): https://www.rotorama.com/product/racepow-inr21700-rs50-10000mah-6s2p. 12 cells 50S (72.7 g) alone weigh 872 g, more than the whole pack; with RS50 (approx. 66 g per cell per retailers) the weight fits. Rotorama lists the 50S variant as discontinued. Hence very likely RS50; no pack datasheet stating the cell type exists.",
       "weight_g": 846,
       "c_burst": 20
     }

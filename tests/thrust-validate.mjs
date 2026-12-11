@@ -36,7 +36,7 @@ if (process.argv[1]?.endsWith('thrust-validate.mjs')) {
   const rows = validateAll(), f = x => (x == null ? '   –  ' : (x >= 0 ? '+' : '') + x.toFixed(1).padStart(5));
   for (const { t, p, dev } of rows)
     console.log(`${t.motor_id.padEnd(34)} ${t.prop.padEnd(22)} ${String(t.voltage_V).padStart(5)}V ${String(t.throttle_pct).padStart(3)}%  ` +
-      (p ? `Schub ${f(dev.thrust)}%  Strom ${f(dev.current)}%  U/min ${f(dev.rpm)}%${p.propFromDb ? '' : '  (Prop generisch)'}` : 'Motor ohne Io/Rm – übersprungen'));
+      (p ? `thrust ${f(dev.thrust)}%  current ${f(dev.current)}%  rpm ${f(dev.rpm)}%${p.propFromDb ? '' : '  (generic prop)'}` : 'motor without Io/Rm – skipped'));
   const ok = rows.filter(r => r.dev), mean = k => ok.reduce((a, r) => a + Math.abs(r.dev[k] ?? 0), 0) / (ok.length || 1);
-  console.log(`\n${ok.length}/${rows.length} Zeilen gerechnet. Mittlere |Abweichung|: Schub ${mean('thrust').toFixed(1)} %, Strom ${mean('current').toFixed(1)} %, U/min ${mean('rpm').toFixed(1)} %`);
+  console.log(`\n${ok.length}/${rows.length} rows computed. Mean |deviation|: thrust ${mean('thrust').toFixed(1)} %, current ${mean('current').toFixed(1)} %, rpm ${mean('rpm').toFixed(1)} %`);
 }

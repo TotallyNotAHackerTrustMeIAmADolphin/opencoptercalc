@@ -3,7 +3,7 @@
   {
    "id": "hobbywing-xrotor-x6-180kv",
    "brand": "Hobbywing",
-   "model": "XRotor X6 power system (Komplettantrieb, Gewicht inkl. Regler)",
+   "model": "XRotor X6 power system (complete power system, weight incl. ESC)",
    "kv": 180,
    "weight_g": 765,
    "maxCurrent_A": 80,
@@ -14,7 +14,7 @@
   {
    "id": "hobbywing-xrotor-x6-plus-150kv",
    "brand": "Hobbywing",
-   "model": "XRotor X6 Plus power system (Komplettantrieb, Gewicht inkl. Regler)",
+   "model": "XRotor X6 Plus power system (complete power system, weight incl. ESC)",
    "kv": 150,
    "weight_g": 790,
    "maxCurrent_A": 80,
@@ -26,7 +26,7 @@
   {
    "id": "hobbywing-xrotor-x8-100kv",
    "brand": "Hobbywing",
-   "model": "XRotor X8 power system (8120-100KV) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+   "model": "XRotor X8 power system (8120-100KV) (complete power system, weight incl. ESC and prop)",
    "kv": 100,
    "weight_g": 1150,
    "maxCurrent_A": 80,
@@ -38,7 +38,7 @@
   {
    "id": "hobbywing-xrotor-x9-110kv",
    "brand": "Hobbywing",
-   "model": "XRotor X9 power system (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+   "model": "XRotor X9 power system (complete power system, weight incl. ESC and prop)",
    "kv": 110,
    "weight_g": 1524,
    "maxCurrent_A": 120,
@@ -51,7 +51,7 @@
   {
    "id": "hobbywing-xrotor-x9-plus-100kv",
    "brand": "Hobbywing",
-   "model": "XRotor X9 Plus power system (9620-100KV) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+   "model": "XRotor X9 Plus power system (9620-100KV) (complete power system, weight incl. ESC and prop)",
    "kv": 100,
    "weight_g": 1760,
    "maxCurrent_A": 150,
@@ -63,7 +63,7 @@
   {
    "id": "hobbywing-xrotor-x11-95kv",
    "brand": "Hobbywing",
-   "model": "XRotor X11 power system (14S) (Komplettantrieb, Gewicht inkl. Regler)",
+   "model": "XRotor X11 power system (14S) (complete power system, weight incl. ESC)",
    "kv": 95,
    "weight_g": 2340,
    "maxCurrent_A": 150,
@@ -75,7 +75,7 @@
   {
    "id": "hobbywing-xrotor-x11-plus-85kv",
    "brand": "Hobbywing",
-   "model": "XRotor X11 Plus power system (Komplettantrieb, Gewicht inkl. Regler)",
+   "model": "XRotor X11 Plus power system (complete power system, weight incl. ESC)",
    "kv": 85,
    "weight_g": 2490,
    "maxCurrent_A": 150,
@@ -87,7 +87,7 @@
   {
    "id": "hobbywing-xrotor-x13-14s-60kv",
    "brand": "Hobbywing",
-   "model": "XRotor X13 power system (14S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+   "model": "XRotor X13 power system (14S) (complete power system, weight incl. ESC and prop)",
    "kv": 60,
    "weight_g": 4257,
    "maxCurrent_A": 200,
@@ -99,7 +99,7 @@
   {
    "id": "hobbywing-xrotor-x13-18s-45kv",
    "brand": "Hobbywing",
-   "model": "XRotor X13 power system (18S) (Komplettantrieb, Gewicht inkl. Regler und Prop)",
+   "model": "XRotor X13 power system (18S) (complete power system, weight incl. ESC and prop)",
    "kv": 45,
    "weight_g": 4087,
    "maxCurrent_A": 200,
