@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mergeLibrary } from '../js/config.js';
 
-test('eigene Bibliothek: zusammenführen über die ID, ungültige Teile überspringen', () => {
+test('own library: merge by id, skip invalid parts', () => {
   const custom = { motors: [{ id: 'm1', brand: 'A', model: 'B', kv: 1000 }] };
   const r = mergeLibrary(custom, {
-    motors: [{ id: 'm1', brand: 'A', model: 'B', kv: 1200, custom: true }, { brand: 'X', model: 'Y 2', kv: 900 }, { brand: 'ohne Modell' }],
-    unbekannt: [{ brand: 'Q', model: 'R' }],
+    motors: [{ id: 'm1', brand: 'A', model: 'B', kv: 1200, custom: true }, { brand: 'X', model: 'Y 2', kv: 900 }, { brand: 'no model' }],
+    unknown: [{ brand: 'Q', model: 'R' }],
   });
   assert.deepEqual([r.added, r.replaced, r.skipped], [1, 1, 1]);
   assert.equal(r.custom.motors.length, 2);

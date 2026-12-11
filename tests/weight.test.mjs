@@ -5,7 +5,7 @@ import { weightItems } from '../js/config.js';
 const v = { rotors: 6, frame: { weight_g: 400 }, motor: { weight_g: 30 }, prop: { weight_g: 10 }, esc: { weight_g: 15 }, batt: { weight_g: 420 } };
 const sum = items => items.reduce((s, i) => s + i.total, 0);
 
-test('gewogenes Gewicht ersetzt die angehakten Gruppen', () => {
+test('measured weight replaces the ticked groups', () => {
   // weighed frame + electronics + cables, motors/props/battery from parts
   const it = weightItems(v, { miscPct: 5, measured: { g: 600, incl: ['frame', 'escs', 'extras', 'misc'] } });
   assert.equal(sum(it), 600 + 6 * 30 + 6 * 10 + 420);

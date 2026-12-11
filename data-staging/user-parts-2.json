@@ -11,7 +11,7 @@
       "cells": "2-4S",
       "stator": "2205",
       "shaft_mm": 5,
-      "note": "Händlerangaben (Amazon). Io und Rm veröffentlicht der Hersteller nicht; bitte selbst eintragen oder messen.",
+      "note": "Retailer data (Amazon). Manufacturer does not publish Io and Rm; please enter or measure yourself.",
       "source": "https://www.amazon.com/Crazepony-DX2205-2300KV-Brushless-Quadcopter/dp/B07B4738T9"
     }
   ],
@@ -30,7 +30,7 @@
       "cellVoltage_nom": 3.7,
       "connector": "XT90",
       "source": "https://www.galaxus.de/de/s5/product/pichler-lemonrc-xt-4300-148v-35c-lipo-akku-4300-mah-1480-v-rc-akku-24449893",
-      "note": "Maße 136 x 43 x 33 mm (Galaxus)."
+      "note": "Dimensions 136 x 43 x 33 mm (Galaxus)."
     }
   ],
   "props": []

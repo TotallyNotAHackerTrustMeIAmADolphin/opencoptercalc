@@ -1,0 +1,20 @@
+name: Suggest a new part
+description: Add a motor, propeller, battery, ESC, frame or electronics to the library
+title: "[Part] "
+labels: [new-part]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: Type, options: [motors, props, batteries, escs, frames, electronics] }
+    validations: { required: true }
+  - type: textarea
+    id: json
+    attributes:
+      label: JSON entry
+      description: Easiest way is to add your own part in the "Parts library" tab and click "Suggest as issue".
+      render: json
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source (manufacturer or retailer page with the data) }
+    validations: { required: true }

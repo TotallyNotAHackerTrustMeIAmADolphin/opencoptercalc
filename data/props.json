@@ -6103,7 +6103,7 @@
     "material": "PC",
     "family": "multirotor",
     "source": "https://rotorvillage.ca/hq-prop-8x5-light-grey-bi-blade-8-2cw-2ccw",
-    "note": "Händlerangaben (Rotor Village, UPC 760625796626). Nabe 17,4 mm Durchmesser, 8,4 mm dick, Welle 5 mm. Gewicht ohne Angabe, ob pro Propeller; 10 g passt zu einem einzelnen 8-Zoll-PC-Propeller."
+    "note": "Retailer data (Rotor Village, UPC 760625796626). Hub 17.4 mm diameter, 8.4 mm thick, shaft 5 mm. Weight not stated as per prop; 10 g fits a single 8-inch PC prop."
   },
   {
     "id": "t-motor-v32x12.8",
@@ -6120,7 +6120,7 @@
     "fitSource": "https://store.tmotor.com/goods.php?id=885",
     "fitNote": "tConst from T-Motor thrust/rpm points (7 kg @ 2300, 15 kg @ 3400, 21 kg @ 4000 rpm, rho 1.225, Ct/0.80); no power data, so pConst keeps the carbon default FM (1.15 * tConst^1.5)",
     "source": "https://store.tmotor.com/goods.php?id=885",
-    "note": "Blatt-Aufdruck 'CFProp V32x12.8L'. 117 g je Einzelblatt. Empfohlen max. 21 kg / 4000 U/min."
+    "note": "Blade marking 'CFProp V32x12.8L'. 117 g per single blade. Recommended max 21 kg / 4000 rpm."
   },
   {
     "id": "apc-15x10e",
@@ -6176,7 +6176,7 @@
     "weight_g": 17.46,
     "family": "multirotor",
     "source": "https://readymaderc.com/products/details/85965-hq-prop-12x4-5-cw",
-    "note": "Material laut Händlern uneinheitlich (Carbon-Composite bzw. Glasfaser-Nylon)"
+    "note": "Material inconsistent across retailers (carbon composite or glass-fiber nylon)"
   },
   {
     "id": "holybro-10x4.5",
@@ -6213,7 +6213,7 @@
     "material": "PC",
     "family": "fpv",
     "source": "https://betafpv.com/products/gemfan-1219s-3-blade-propellers-1-0mm-shaft",
-    "note": "0,74 g je Satz (4 Stück). Steigung nicht auf der Seite, aus dem Typnamen 1219 (wie gemfan-1219-31mm)."
+    "note": "0.74 g per set (4 pcs). Pitch not on the page, taken from type name 1219 (like gemfan-1219-31mm)."
   },
   {
     "id": "hobbywing-msc-73x21",

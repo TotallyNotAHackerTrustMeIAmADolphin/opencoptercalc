@@ -13,18 +13,18 @@ for (const [kind, req] of Object.entries(REQ)) {
   if (!existsSync(f)) continue;
   test(`data/${kind}.json`, () => {
     const parts = JSON.parse(readFileSync(f, 'utf8'));
-    assert.ok(Array.isArray(parts) && parts.length, 'muss eine nicht-leere Liste sein');
+    assert.ok(Array.isArray(parts) && parts.length, 'must be a non-empty list');
     for (const p of parts) {
       const at = `${kind}/${p.id}`;
-      assert.match(p.id || '', /^[a-z0-9][a-z0-9._-]*$/, `${at}: id nur a-z 0-9 . _ -`);
-      assert.ok(!ids.has(p.id), `${at}: doppelte id`); ids.add(p.id);
-      assert.ok(p.brand && p.model, `${at}: brand und model fehlen`);
-      assert.match(p.source || '', /^https?:\/\//, `${at}: source-URL fehlt`);
-      for (const k of req) assert.ok(typeof p[k] === 'number' && (p[k] > 0 || (k === 'weight_g' && p.integrated === true && p[k] === 0)), `${at}: ${k} fehlt oder ≤ 0`); // integrated: weight sits in the power system's motor entry
-      for (const [k, v] of Object.entries(p)) if (/_(g|mAh|mm|in|A|V|W|ohm)$|^kv$/.test(k)) assert.ok(typeof v === 'number' && v >= 0, `${at}: ${k} muss Zahl sein`);
+      assert.match(p.id || '', /^[a-z0-9][a-z0-9._-]*$/, `${at}: id only a-z 0-9 . _ -`);
+      assert.ok(!ids.has(p.id), `${at}: duplicate id`); ids.add(p.id);
+      assert.ok(p.brand && p.model, `${at}: brand and model missing`);
+      assert.match(p.source || '', /^https?:\/\//, `${at}: source URL missing`);
+      for (const k of req) assert.ok(typeof p[k] === 'number' && (p[k] > 0 || (k === 'weight_g' && p.integrated === true && p[k] === 0)), `${at}: ${k} missing or ≤ 0`); // integrated: weight sits in the power system's motor entry
+      for (const [k, v] of Object.entries(p)) if (/_(g|mAh|mm|in|A|V|W|ohm)$|^kv$/.test(k)) assert.ok(typeof v === 'number' && v >= 0, `${at}: ${k} must be a number`);
       if (kind === 'batteries') { // capacity_mAh is the whole pack, so cells_p is not multiplied in
         const whkg = p.cells_s * 3.7 * p.capacity_mAh / p.weight_g;
-        assert.ok(whkg > 60 && whkg < (p.chemistry === 'Li-Ion' ? 380 : 260), `${at}: ${whkg.toFixed(0)} Wh/kg unplausibel`);
+        assert.ok(whkg > 60 && whkg < (p.chemistry === 'Li-Ion' ? 380 : 260), `${at}: ${whkg.toFixed(0)} Wh/kg implausible`);
       }
     }
   });
@@ -36,8 +36,8 @@ test('data/drones.json: every part of a ready-made drone exists', async () => {
   const parts = Object.fromEntries(Object.keys(REQ).map(k => [k, has(k)]));
   for (const d of JSON.parse(readFileSync(new URL('../data/drones.json', import.meta.url), 'utf8'))) {
     assert.ok(d.id && d.brand && d.model && d.weight_g > 0 && /^https?:\/\//.test(d.source), `${d.id}: id, brand, model, weight_g, source`);
-    for (const [kind, p] of Object.entries(fromLink(d.link).parts)) assert.ok(parts[kind].has(p.id), `${d.id}: ${kind} ${p.id} fehlt`);
-    for (const b of [...d.batteries, d.flightTimeBattery].filter(Boolean)) assert.ok(parts.batteries.has(b), `${d.id}: Akku ${b} fehlt`);
+    for (const [kind, p] of Object.entries(fromLink(d.link).parts)) assert.ok(parts[kind].has(p.id), `${d.id}: ${kind} ${p.id} missing`);
+    for (const b of [...d.batteries, d.flightTimeBattery].filter(Boolean)) assert.ok(parts.batteries.has(b), `${d.id}: battery ${b} missing`);
   }
 });
 
