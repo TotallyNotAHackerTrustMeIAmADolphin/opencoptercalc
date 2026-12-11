@@ -19,7 +19,8 @@ The parts library is stored as JSON in `data/` (one file per part type). Every e
 ## Ways to contribute
 
 1. **Without Git:** in the app under "Parts library", add your own part. It is stored locally in the browser and can be submitted via "Suggest as GitHub issue".
-2. **Pull request:** add the entry to the matching JSON file and run `npm test`. The test checks schema, duplicate IDs, sources and plausibility (e.g. the energy density of batteries).
+2. **Just links:** many parts at once? Open a "Parts list (links only)" issue and paste the product pages, one link per line. The entries are created from them.
+3. **Pull request:** add the entry to the matching JSON file and run `npm test`. The test checks schema, duplicate IDs, sources and plausibility (e.g. the energy density of batteries).
 
 ## Calculation model
 
