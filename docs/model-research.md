@@ -134,6 +134,25 @@ Extended check (December 11, 2026): if runs that were only measured up to 60–9
 - **Current:** Seeker3, model hover 6.0 A against 6–7 A cruise on the reviewer's OSD.
 - **Flight time:** long-range cruise lands close to the model hover time (Rekon3 15 vs 16.0 min, Chimera9 on 4000 mAh 22 vs 23.7). Freestyle times are 40–90 % of hover, depending on the pilot. The model's mixed time is 33–52 % of hover, so it matches aggressive freestyle. Relaxed freestyle on heavy 6S 5" lasts longer than that: Mario 5 6 min vs 3.1, Manta5 SE 5 vs 2.9, Mark5 6–8 vs 4.2. `mixFactor` scales with the full-throttle reserve, so it penalises high-power quads most.
 
+## Check against miniquadtestbench.com (December 15, 2026)
+
+[MiniQuadTestBench](https://www.miniquadtestbench.com/motors/) tested 274 FPV motors (mostly 22xx–23xx) with about 10 props each, on one stand: 4S bench supply (about 16.6 V), Hobbywing XRotor 40A ESC on medium-high timing, inputs held at 1250/1500/1750/2000 µs. Only derived results are taken here. The site gives Kv, weight and "Tested KV" but no Io or Rm, so the model uses `estimateMotorRm`/`estimateMotorIo`; props are generic (`propDefaults` from diameter, pitch and blades). Rows are compared at the measured thrust, using the same path as the app's hover (Ct for rpm, figure of merit for power). 18 rows with physically impossible current were dropped.
+
+| Rows | Thrust per motor | Current, model vs measured | Rpm, model vs measured |
+|---|---|---|---|
+| 25 % input (2607) | 106–208 g (p10–p90), the hover thrust of 450–850 g 5" quads | −5 % median (p10 −22, p90 +17) | +3.5 % |
+| 50 % input (2675) | 307–590 g | +34 % | +4.5 % |
+| 75 % input (1547) | 520–1040 g | +47 % | +3 % |
+| full throttle (2675), `simulate().max` | | −18 % (thrust −33 %) | −14 % |
+
+- **Hover is right.** At hover thrust the model's current and rpm match within a few percent. Rpm +3.5 % means the generic Ct is about 7 % low for these 5" props.
+- **Power above hover is too high.** The model uses one figure of merit per prop (0.46 for a 5x4x3). On the bench the FM rises with thrust (about 0.54 at 440 g, 0.58 at 850 g), as the UIUC Reynolds-number trend predicts. At 2–5× hover thrust the model's shaft power alone exceeds the measured electrical power.
+- **Full throttle is too low,** mainly from the voltage drop: with `rmFactor 1` instead of 1.9, full-throttle current is +1 % and rpm −3.5 % (thrust still −17 %, the low Ct). This conflicts with the earlier test-stand fit, which used datasheet Rm. Here Rm is estimated, and for comparable racing motors with datasheets (T-Hobby F40/F80/V2207) the estimate is 20–40 % above the datasheet value. So the bench says the effective resistance of racing motors is about 1.2–1.5× the datasheet Rm, not 1.9×. Not changed yet.
+- **Kv labels are right on average:** tested/label median 1.000 (p10 0.96, p90 1.03; 86 of 274 motors show exactly the label, possibly copied).
+- **Duty cannot be read from this bench:** at 1250 µs the motors turn at 0.27 × Kv × V, more than a linear 25 % duty allows. The ESC's input-to-duty map (and timing advance) is unknown.
+
+For the hover-throttle gap to reviews (+5 points), the bench rules out the power and Kv sides. Effective resistance of 1.2–1.5× instead of 1.9× and a 7 % higher Ct would lower hover duty by about 2–3 points.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
