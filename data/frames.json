@@ -139,6 +139,17 @@
     "note": "wheelbase 112+-2 mm; 2.5 in prop guards"
   },
   {
+    "id": "happymodel-crux35",
+    "brand": "HappyModel",
+    "model": "Crux35 / Crux35 HD",
+    "wheelbase_mm": 150,
+    "arms": 4,
+    "weight_g": 26,
+    "type": "fpv",
+    "source": "https://wrekd.com/products/happymodel-crux35-crux35-hd-3-5-micro-frame",
+    "note": "main plate 3 mm, top plate 2 mm; stack 20x20 and 25x25 mm; camera mount 14x14 mm"
+  },
+  {
     "id": "angel35-hd",
     "brand": "UAngel",
     "model": "Angel35 HD",
