@@ -551,5 +551,17 @@
     "type": "fpv",
     "source": "https://geprc.com/product/gep-racer-frame/",
     "note": "weight 78+-2 g; page: 5 in prop (not stated as max); 5 mm arms; motor holes 16x16 (fpv24 says 19x19); requested in issue #1"
+  },
+  {
+    "id": "hglrc-rekon3-frame",
+    "brand": "HGLRC",
+    "model": "Rekon3 LR Nano Frame",
+    "wheelbase_mm": 140,
+    "arms": 4,
+    "weight_g": 23,
+    "maxProp_in": 3,
+    "type": "fpv",
+    "note": "3K carbon, 2 mm arms, PETG bottom and middle plates, holder for one 18650 cell, 25.5x25.5 mm FC mount.",
+    "source": "https://www.unmannedtechshop.co.uk/products/hglrc-rekon3-lr-nano-long-range-frame"
   }
 ]

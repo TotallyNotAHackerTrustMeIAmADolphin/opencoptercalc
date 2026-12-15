@@ -837,5 +837,19 @@
     "weight_g": 578,
     "note": "weight without cables; peak 300 A for 3 s",
     "source": "https://www.hobbywing.com/en/products/h15md"
+  },
+  {
+    "id": "hglrc-zeus5-aio-1-2s",
+    "brand": "HGLRC",
+    "model": "Zeus5 AIO 1-2S F411 (FC + 4in1 ESC)",
+    "type": "4in1",
+    "motorsPerUnit": 4,
+    "contCurrent_A": 5,
+    "burstCurrent_A": 6,
+    "cells": "1-2S",
+    "weight_g": 4.2,
+    "mounting": "25.5x25.5",
+    "note": "All-in-one board: FC (F411, WiFi) and 5 A BLHeli_S 4in1 ESC; burst 6 A for 5 s.",
+    "source": "https://www.getfpv.com/hglrc-zeus5-aio-1-2s-f411-5a-flight-controller-w-wifi.html"
   }
 ]

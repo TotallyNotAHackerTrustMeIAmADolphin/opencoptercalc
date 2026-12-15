@@ -4121,6 +4121,24 @@
     "source": "https://de.aliexpress.com/item/1005013201719677.html"
   },
   {
+    "id": "hglrc-aeolus-1202.5-11600kv",
+    "brand": "HGLRC",
+    "model": "Aeolus 1202.5",
+    "kv": 11600,
+    "io_A": 1.3,
+    "io_V": 10,
+    "rm_ohm": 0.135,
+    "weight_g": 4,
+    "maxCurrent_A": 12,
+    "maxPower_W": 88,
+    "cells": "1-2S",
+    "stator": "1202.5",
+    "poles": "9N12P",
+    "shaft_mm": 2,
+    "notes": "Values from the HGLRC datasheet image (Io 1.3 A @10 V, Rm 135 mOhm, 12 A, 88 W). Weight 4 g with 3 cm wires; the page text says 4.6 g. Sold in the Rekon3 as \"Rekon 1202.5 11600KV\".",
+    "source": "https://pyrodrone.com/products/hglrc-aeolus-1202-5-11600kv-micro-motor-red-black"
+  },
+  {
     "id": "iflight-xing-nano-1103-8000kv",
     "brand": "iFlight",
     "model": "XING Nano 1103",

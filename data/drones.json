@@ -46,5 +46,19 @@
     "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
     "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-freestyle-25000kv&prop=gemfan-1219s-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.8&gewogen_mit=frame+escs,extras+misc+motors+props",
     "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
+  },
+  {
+    "id": "hglrc-rekon3-nano-long-range",
+    "brand": "HGLRC",
+    "model": "Rekon3 Nano Long Range",
+    "weight_g": 62.5,
+    "batteries": [
+      "sony-murata-us18650vtc6"
+    ],
+    "flightTime_min": 15,
+    "flightTimeBattery": "sony-murata-us18650vtc6",
+    "link": "rotoren=4&rahmen=hglrc-rekon3-frame&motor=hglrc-aeolus-1202.5-11600kv&prop=gemfan-hurricane-3018-2&akku=sony-murata-us18650vtc6&regler=hglrc-zeus5-aio-1-2s&gewogen_g=62.5&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight 62.5 g without receiver and battery; about 114 g measured with a VTC6 and a Crossfire receiver (Oscar Liang). Flight time is the seller figure (over 15 min). The kit motor is sold as Rekon 1202.5 11600KV; the HGLRC Aeolus 1202.5 11600KV data is used for it.",
+    "source": "https://www.myfpvstore.com/ready-to-fly-drones/rekon3-nano-long-range-fpv-drone/"
   }
 ]
