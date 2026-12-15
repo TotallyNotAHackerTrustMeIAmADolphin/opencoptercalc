@@ -139,6 +139,17 @@
     "note": "wheelbase 112+-2 mm; 2.5 in prop guards"
   },
   {
+    "id": "angel35-hd",
+    "brand": "UAngel",
+    "model": "Angel35 HD",
+    "wheelbase_mm": 150,
+    "arms": 4,
+    "weight_g": 36.8,
+    "type": "fpv",
+    "source": "https://de.aliexpress.com/item/1005009577820585.html",
+    "note": "weight 36.8 g from the seller photo on the scale: carbon plates, arms and screws, without the 3D-printed parts; wheelbase not published, 150 mm is an estimate typical for 3.5 in frames"
+  },
+  {
     "id": "iflight-aos-3.5-v5.1",
     "brand": "iFlight",
     "model": "AOS 3.5 V5.1",
