@@ -33,12 +33,13 @@ export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g
 // Prop power/thrust factors when the part has none of its own: one set for all props, carbon slightly stiffer/costlier.
 // Regression over 212 props measured on test stands (leave-one-prop-out CV:
 // tConst error 17.6 % -> 14.5 %, pConst 19.9 % -> 16.3 %); D clamped to the measured range.
+// Both scaled by 1.10 (tConst) and 1.10^1.5 (pConst, same figure of merit): 10.6k miniquadtestbench rows show generic Ct about 10 % low.
 export function propDefaults(p) {
   const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
   const cf = /carbon/i.test(p.material || '') ? 1 : 0;
   return {
-    tConst: +(1.487 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
-    pConst: +(2.440 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf)).toFixed(3),
+    tConst: +(1.636 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
+    pConst: +(2.815 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf)).toFixed(3),
   };
 }
 

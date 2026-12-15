@@ -153,6 +153,21 @@ Extended check (December 11, 2026): if runs that were only measured up to 60–9
 
 For the hover-throttle gap to reviews (+5 points), the bench rules out the power and Kv sides. Effective resistance of 1.2–1.5× instead of 1.9× and a 7 % higher Ct would lower hover duty by about 2–3 points.
 
+### Refit (December 15, 2026)
+
+Fit on all 10,632 bench rows (25/50/75/100 %), every third motor held out, plus the 176 computable manufacturer rows in `tests/thrust-tests.json`. Errors are medians on the held-out motors.
+
+| Variant | Bench 25 % current / rpm | 50 % current | 75 % current | 100 % thrust / current / rpm | Maker tables mean \|dev\| thrust / current |
+|---|---|---|---|---|---|
+| Model before | −3.5 / +4.3 | +36 | +52 | −34 / −19 / −14 | 18.3 / 19.3 % |
+| Bench only: generic Ct ×1.11, FM ×1.27 at 150 m/s tip speed rising with (tip/150)^0.37, Rm ×0.83 of the estimate | −10 / −1 | +3 | −1 | 0 / −8 / +1 | worse: the 28 props with measured constants go +30–50 % thrust if `ct0`/`fm0` change |
+| Joint fit, generic props only, one Rm factor for datasheet values and one for the estimate | −20 / −1 | 0 | +4 | −1 / −1 / +1 | 23.7 / 19.6 % (log); estimate would have to drop to 0.37×, though datasheet Rm of FPV motors in the library is 0.92× the estimate |
+| Joint fit, Rm factor falling with Kv (1.12 × (Kv/1000)^−0.39) | +1 / 0 | +11 | +5 | −1 / −6 / +1 | current 32 %; whoop tables (Kv ≥ 1000) +77 % current |
+| **Adopted: generic Ct ×1.10 only** | −4 / −1 | +37 | +55 | −31 / −12 / −16 | 17.7 / 20.8 % |
+
+- **Adopted:** `propDefaults` tConst ×1.10 and pConst ×1.10^1.5, so Ct rises 10 % at the same figure of merit. Every variant agreed on Ct (1.10–1.12). The 18 reviewed drones: hover throttle −1 to −2 points, hover time ±0.2 min, mixed time −0.1 to −0.7 min.
+- **Not adopted: lower resistance and figure of merit rising with tip speed.** The bench needs an effective resistance of about 0.85× the estimate (≈ datasheet) for 22xx–23xx FPV motors. Heavy-lift tables need 1.9–2.1× datasheet, and the whoop tables need at least the old value. Within the bench there is no clean trend: by Kv, R/estimate is 0.91, 0.81, 0.89 and 1.10 from 1500 to 4000 Kv. A plausible cause is the bench ESC's medium-high timing advance, which raises rpm under load like a lower resistance. Typical FPV ESCs run similar timing, so FPV builds likely draw less current at high throttle than the model says (bench 50–75 %: model +37–55 %). Fixing that would need an ESC-timing or motor-class input rather than a global constant.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
