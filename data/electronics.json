@@ -262,6 +262,17 @@
     "source": "https://www.speedybee.com/speedybee-tx-ultra/"
   },
   {
+    "id": "lumenier-lux-mini-vtx",
+    "brand": "Lumenier",
+    "model": "LUX Mini 20x20 (analog VTX, 25-800 mW, without cover)",
+    "category": "vtx",
+    "weight_g": 4.46,
+    "current_A": 0.38,
+    "voltage": "7-36V",
+    "note": "5.4 g with cover; current is max at 800 mW (12V input): 95 mA@25mW, 185 mA@200mW, 250 mA@500mW",
+    "source": "https://www.lumenier.com/products/lumenier-lux-mini-5-8ghz-fpv-video-transmitter"
+  },
+  {
     "id": "caddx-polar-camera",
     "brand": "Caddx",
     "model": "Polar",
