@@ -16,7 +16,7 @@ export function predict(t) {
     auw_g: 1, rotors: 1, env: { elevation: 0, tempC: 25 },
     battery: { S: 1, P: 1, cellCap_mAh: 1e6, cellRi_ohm: 0, cellV: t.voltage_V, chargeState: 'normal' },
     esc: { ri_ohm: 0 }, motor: { kv: m.kv, io: m.io_A, ioV: m.io_V || 10, rm: m.rm_ohm, weight_g: m.weight_g },
-    prop: { diameter: pv.diameter_in, pitch: pv.pitch_in, blades: pv.blades ?? 2, pConst: pv.pConst, tConst: pv.tConst },
+    prop: { diameter: pv.diameter_in, pitch: pv.pitch_in, blades: pv.blades ?? 2, pConst: pv.pConst, tConst: pv.tConst, generic: dbProp?.pConst == null },
   });
   const d = (t.throttle_pct ?? 100) / 100;
   const p = d >= 0.999 ? { thrust_g: s.max.thrust_g, I: s.max.I, rpm: s.max.rpm }
