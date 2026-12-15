@@ -6302,5 +6302,79 @@
     "family": "fpv",
     "foldable": true,
     "source": "https://www.defiancerc.com/products/dalprop-fold-f7-7-diy-folding-propellers"
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "gemfan-2218-3",
+    "brand": "Gemfan",
+    "model": "2218 3-blade",
+    "diameter_in": 2.2,
+    "pitch_in": 1.8,
+    "blades": 3,
+    "weight_g": 0.58,
+    "source": "https://www.rotorama.com/product/gemfan-2218"
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "hqprop-dt63mmx4",
+    "brand": "HQProp",
+    "model": "Duct-T63MMX4",
+    "diameter_in": 2.48,
+    "pitch_in": 1.5,
+    "blades": 4,
+    "weight_g": 1.28,
+    "source": "https://www.rotorama.com/product/hqprop-dt63mmx4",
+    "note": "Ducted prop. Weight per prop assumed (source does not say)."
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "hqprop-dt90mmx3",
+    "brand": "HQProp",
+    "model": "Duct-T90MMX3",
+    "diameter_in": 3.54,
+    "pitch_in": 3,
+    "blades": 3,
+    "weight_g": 2.35,
+    "source": "https://www.getfpv.com/hqprop-duct-t90mmx3-polycarbonate-cinewhoop-propeller-set-of-4-gray.html",
+    "note": "Ducted prop."
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "gemfan-5136-3",
+    "brand": "Gemfan",
+    "model": "5136 3-blade",
+    "diameter_in": 5.1,
+    "pitch_in": 3.6,
+    "blades": 3,
+    "source": "https://geprc.com/product/geprc-mark5-o4-pro-wide-x-fpv-drone/",
+    "note": "Bundled with the GEPRC Mark5. Weight not found."
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "hqprop-7.5x3.7x3",
+    "brand": "HQProp",
+    "model": "7.5x3.7x3",
+    "diameter_in": 7.5,
+    "pitch_in": 3.7,
+    "blades": 3,
+    "source": "https://oscarliang.com/geprc-moz7-v2/",
+    "note": "MOZ7 V2 and Chimera7 Pro V2 prop. Weight not found."
+  },
+  {
+    "family": "fpv",
+    "material": "PC",
+    "id": "hqprop-9x4x3",
+    "brand": "HQProp",
+    "model": "9x4x3",
+    "diameter_in": 9,
+    "pitch_in": 4,
+    "blades": 3,
+    "source": "https://shop.iflight.com/Chimera9-ECO-6S-Pro2068",
+    "note": "Chimera9 ECO prop. Weight not found."
   }
 ]

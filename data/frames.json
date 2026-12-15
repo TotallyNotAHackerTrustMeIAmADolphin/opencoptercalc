@@ -563,5 +563,99 @@
     "type": "fpv",
     "note": "3K carbon, 2 mm arms, PETG bottom and middle plates, holder for one 18650 cell, 25.5x25.5 mm FC mount.",
     "source": "https://www.unmannedtechshop.co.uk/products/hglrc-rekon3-lr-nano-long-range-frame"
+  },
+  {
+    "id": "happymodel-mobula8-frame",
+    "brand": "HappyModel",
+    "model": "Mobula8 frame",
+    "wheelbase_mm": 85,
+    "arms": 4,
+    "weight_g": 11.5,
+    "maxProp_in": 2,
+    "type": "fpv",
+    "source": "https://pyrodrone.com/products/happymodel-mobula8-spare-frame"
+  },
+  {
+    "id": "geprc-cinelog25-v2-frame",
+    "brand": "GEPRC",
+    "model": "CineLog25 V2 frame",
+    "wheelbase_mm": 114,
+    "arms": 4,
+    "weight_g": 70.9,
+    "maxProp_in": 2.5,
+    "type": "fpv",
+    "source": "https://rotorvillage.ca/geprc-cinelog25-v2-frame-kit/",
+    "note": "Ducted. 70.9 g ±2 (getfpv: 72.9 g)."
+  },
+  {
+    "id": "betafpv-pavo35-frame",
+    "brand": "BetaFPV",
+    "model": "Pavo35 frame",
+    "wheelbase_mm": 148,
+    "arms": 4,
+    "weight_g": 113.9,
+    "maxProp_in": 3.5,
+    "type": "fpv",
+    "source": "https://betafpv.com/products/pavo35-brushless-whoop-frame",
+    "note": "Ducted."
+  },
+  {
+    "id": "geprc-gep-cl35-v2-frame",
+    "brand": "GEPRC",
+    "model": "GEP-CL35 V2 frame (CineLog35 V2)",
+    "wheelbase_mm": 142,
+    "arms": 4,
+    "weight_g": 133.7,
+    "maxProp_in": 3.5,
+    "type": "fpv",
+    "source": "https://www.getfpv.com/geprc-cl35-cinelog-35-v2-frame-kit.html",
+    "note": "Ducted."
+  },
+  {
+    "id": "flywoo-explorer-lr4-frame",
+    "brand": "Flywoo",
+    "model": "Explorer LR4 frame",
+    "wheelbase_mm": 168,
+    "arms": 4,
+    "weight_g": 52,
+    "maxProp_in": 4,
+    "type": "fpv",
+    "source": "https://flywoo.net/pages/explorer-lr-4-v2-manual",
+    "note": "About 52 g (O4 Pro kit about 54 g). Wheelbase 168 mm for V2 builds per getfpv; one reseller gives about 186 mm for the O4 Pro frame."
+  },
+  {
+    "id": "iflight-nazgul-evoque-f5-v2-frame",
+    "brand": "iFlight",
+    "model": "Nazgul Evoque F5 V2 frame (Squashed X)",
+    "wheelbase_mm": 225,
+    "arms": 4,
+    "weight_g": 240,
+    "maxProp_in": 5.1,
+    "type": "fpv",
+    "source": "https://shop.iflight.com/Evoque-F5-V2-Frame-Kit-Pro1887"
+  },
+  {
+    "id": "geprc-mark5-frame",
+    "brand": "GEPRC",
+    "model": "MARK5 frame",
+    "wheelbase_mm": 225,
+    "arms": 4,
+    "weight_g": 130,
+    "maxProp_in": 5.1,
+    "type": "fpv",
+    "source": "https://newbeedrone.com/products/geprc-gep-mk5-standard-frame",
+    "note": "Standard/Pro kit; the O4 Pro Wide X kit is 165 g."
+  },
+  {
+    "id": "geprc-moz7-v2-frame",
+    "brand": "GEPRC",
+    "model": "GEP-MOZ7 V2 frame",
+    "wheelbase_mm": 336,
+    "arms": 4,
+    "weight_g": 270,
+    "maxProp_in": 7.5,
+    "type": "fpv",
+    "source": "https://rotorvillage.ca/geprc-moz7-v2-frame-kit/",
+    "note": "270 g ±5."
   }
 ]

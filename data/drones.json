@@ -60,5 +60,181 @@
     "link": "rotoren=4&rahmen=hglrc-rekon3-frame&motor=hglrc-aeolus-1202.5-11600kv&prop=gemfan-hurricane-3018-2&akku=sony-murata-us18650vtc6&regler=hglrc-zeus5-aio-1-2s&gewogen_g=62.5&gewogen_mit=frame+escs,extras+misc+motors+props",
     "note": "Weight 62.5 g without receiver and battery; about 114 g measured with a VTC6 and a Crossfire receiver (Oscar Liang). Flight time is the seller figure (over 15 min). The kit motor is sold as Rekon 1202.5 11600KV; the HGLRC Aeolus 1202.5 11600KV data is used for it.",
     "source": "https://www.myfpvstore.com/ready-to-fly-drones/rekon3-nano-long-range-fpv-drone/"
+  },
+  {
+    "id": "betafpv-pavo20-pro",
+    "brand": "BetaFPV",
+    "model": "Pavo20 Pro (O3)",
+    "weight_g": 108,
+    "batteries": [
+      "betafpv-lava-3s-550mah-75c",
+      "betafpv-lava-3s-450mah-75c"
+    ],
+    "flightTime_min": 5,
+    "flightTimeBattery": "betafpv-lava-3s-550mah-75c",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo20-frame&motor=betafpv-lava-1104-7200kv&prop=gemfan-2218-3&akku=betafpv-lava-3s-550mah-75c&regler=betafpv-f4-2-3s-20a-aio-v1&gewogen_g=108&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight with DJI O3, without battery (Oscar Liang; 150 g with the 550). Flight time: about 5 min freestyle on 3S 550 (Oscar Liang); BetaFPV claims 6:40.",
+    "source": "https://oscarliang.com/betafpv-pavo20-pro/"
+  },
+  {
+    "id": "happymodel-mobula8",
+    "brand": "HappyModel",
+    "model": "Mobula8 (O3)",
+    "weight_g": 82,
+    "batteries": [
+      "betafpv-lava-2s-550mah-75c",
+      "betafpv-lava-2s-450mah-75c"
+    ],
+    "flightTime_min": 4,
+    "flightTimeBattery": "betafpv-lava-2s-550mah-75c",
+    "link": "rotoren=4&bauform=ducted&rahmen=happymodel-mobula8-frame&motor=happymodel-ex1103-11000kv&prop=gemfan-hurricane-2023&akku=betafpv-lava-2s-550mah-75c&regler=happymodel-crazyf405-hd-elrs-aio&gewogen_g=82&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "O3 version, without battery (Oscar Liang: 112 g with a 2S 550). About 4 min on 2S 550, 3-3.5 min on 2S 450 (Oscar Liang). The reviewed packs are unbranded; LAVA packs of the same size stand in.",
+    "source": "https://oscarliang.com/happymodel-mobula-8-dji-o3-whoop"
+  },
+  {
+    "id": "geprc-cinelog25-v2",
+    "brand": "GEPRC",
+    "model": "CineLog25 V2",
+    "weight_g": 171,
+    "batteries": [
+      "betafpv-lava-4s-850mah-lipo-battery",
+      "tattu-650mah-4s-14-8v-95c-r-line-lipo-battery-pack-with-xt30-plug"
+    ],
+    "flightTime_min": 6,
+    "flightTimeBattery": "betafpv-lava-4s-850mah-lipo-battery",
+    "link": "rotoren=4&bauform=ducted&rahmen=geprc-cinelog25-v2-frame&motor=geprc-gr1404-4500kv&prop=hqprop-dt63mmx4&akku=betafpv-lava-4s-850mah-lipo-battery&regler=geprc-taker-g4-35a-aio&gewogen_g=171&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Without battery and action camera (GEPRC/Oscar Liang; whether the 171 g excludes the battery is not stated). About 6 min on 4S 850, 4 min on 4S 660 (Oscar Liang). Reviewed packs unbranded; similar packs stand in.",
+    "source": "https://oscarliang.com/geprc-cinelog25-v2/"
+  },
+  {
+    "id": "betafpv-pavo35",
+    "brand": "BetaFPV",
+    "model": "Pavo35 (O3) with GoPro",
+    "weight_g": 428,
+    "batteries": [
+      "betafpv-lava-6s-1100mah-lipo-battery"
+    ],
+    "flightTime_min": 4,
+    "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo35-frame&motor=betafpv-lava-2006-2400kv&prop=gemfan-d90s-3-ducted&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=betafpv-f722-35a-aio-v2&gewogen_g=428&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight as reviewed with a GoPro Hero 11, without battery: 620 g all-up minus the 192 g 1100 pack (274 g without GoPro). About 4 min, hover about 28 % (Oscar Liang). BetaFPV claims 10-12 min without camera.",
+    "source": "https://oscarliang.com/betafpv-pavo35/"
+  },
+  {
+    "id": "geprc-cinelog35-v2",
+    "brand": "GEPRC",
+    "model": "CineLog35 V2 (O3) with GoPro",
+    "weight_g": 440,
+    "batteries": [
+      "tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec"
+    ],
+    "flightTime_min": 6,
+    "flightTimeBattery": "tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec",
+    "link": "rotoren=4&bauform=ducted&rahmen=geprc-gep-cl35-v2-frame&motor=geprc-speedx2-2105.5-2650kv&prop=hqprop-dt90mmx3&akku=tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec&regler=geprc-gep-f722-45a-aio-v2&gewogen_g=440&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "285.8 g (O3 version, GEPRC) plus about 154 g GoPro (assumed, as on the Pavo35 review). \"Up to 6 min\" with a GoPro on 6S 1300 (Oscar Liang; his text names the older 2150KV motor). GEPRC claims 5:00-8:30.",
+    "source": "https://oscarliang.com/geprc-cinelog35-v2/"
+  },
+  {
+    "id": "flywoo-explorer-lr4-o4-pro",
+    "brand": "Flywoo",
+    "model": "Explorer LR4 (O4 Pro)",
+    "weight_g": 168,
+    "batteries": [
+      "betafpv-lava-4s-850mah-lipo-battery",
+      "flywoo-explorer-4s-18650-p30b-3000mah"
+    ],
+    "flightTime_min": 10,
+    "flightTimeBattery": "betafpv-lava-4s-850mah-lipo-battery",
+    "link": "rotoren=4&rahmen=flywoo-explorer-lr4-frame&motor=flywoo-nin-v2-1404-2750kv&prop=gemfan-lr-4024-2&akku=betafpv-lava-4s-850mah-lipo-battery&regler=foxeer-reaper-f4-mini-45a-4in1&gewogen_g=168&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Without battery: 266 g all-up minus a 98 g 4S 850 (Oscar Liang). About 10 min cruising at 45-50 km/h on 4S 850, hover 36 %, 6-7 A at 50 km/h (Oscar Liang). The analog Explorer did 28 min on the 4S P30B pack. The stock Flywoo 45A 4in1 has no published weight; a 10 g Foxeer Reaper 45A mini 4in1 stands in.",
+    "source": "https://oscarliang.com/flywoo-explorer-lr/"
+  },
+  {
+    "id": "iflight-nazgul-evoque-f5-v2-6s",
+    "brand": "iFlight",
+    "model": "Nazgul Evoque F5 V2 6S",
+    "weight_g": 419,
+    "batteries": [
+      "betafpv-lava-6s-1100mah-lipo-battery",
+      "tattu-r-line-version-5-0-1550mah-6s-150c-22-2v-lipo-battery-xt60"
+    ],
+    "flightTime_min": 5.75,
+    "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
+    "link": "rotoren=4&rahmen=iflight-nazgul-evoque-f5-v2-frame&motor=iflight-xing-e-pro-2207-1800kv&prop=iflight-nazgul-f5-5140&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=iflight-blitz-mini-e55-4in1&gewogen_g=419&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (iFlight). Flight time: about 5.75 min cruising and 3.5 min freestyle on a 6S 1100 (The Savvy Spender, read from a search summary only); forum reports about 3.75 min. iFlight claims 11.5 min hover on 6S 1550. The reviewed 1100 pack is unbranded; a LAVA 1100 stands in.",
+    "source": "https://shop.iflight.com/Nazgul-Evoque-F5-V2-6S-Pro1954"
+  },
+  {
+    "id": "geprc-mark5-6s",
+    "brand": "GEPRC",
+    "model": "Mark5 6S (O3)",
+    "weight_g": 414,
+    "batteries": [
+      "tattu-r-line-v4-1550mah-6s-130c-xt60",
+      "tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-xt60"
+    ],
+    "flightTime_min": 11,
+    "flightTimeBattery": "tattu-r-line-v4-1550mah-6s-130c-xt60",
+    "link": "rotoren=4&rahmen=geprc-mark5-frame&motor=geprc-speedx2-2107.5-1960kv&prop=gemfan-5136-3&akku=tattu-r-line-v4-1550mah-6s-130c-xt60&regler=geprc-gep-bl32-50a-4in1&gewogen_g=414&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (GEPRC; Oscar Liang weighed 392 g). The Drone Geek: 10-12 min cruising, 6-8 min freestyle on a Tattu R-Line 1550 130C. GEPRC claims 6-8 min.",
+    "source": "https://oscarliang.com/geprc-mark5/"
+  },
+  {
+    "id": "iflight-chimera7-pro-v2-6s",
+    "brand": "iFlight",
+    "model": "Chimera7 Pro V2 6S",
+    "weight_g": 705,
+    "batteries": [
+      "iflight-fullsend-6s-4000mah-li-ion-xt60h",
+      "iflight-fullsend-6s-3300mah-95c-22-2v-6s1p-lipo-battery-xt60",
+      "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60"
+    ],
+    "flightTime_min": 17,
+    "flightTimeBattery": "iflight-fullsend-6s-4000mah-li-ion-xt60h",
+    "link": "rotoren=4&rahmen=iflight-chimera7-pro-v2-o4&motor=iflight-xing2-2809-1250kv&prop=hqprop-7.5x3.7x3&akku=iflight-fullsend-6s-4000mah-li-ion-xt60h&regler=iflight-blitz-e55-4in1&gewogen_g=705&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (iFlight). 17 min long-range cruise at 25-30 % throttle on the Fullsend 4000 Li-ion (MEPSKING retailer test, not independent). iFlight claims 20 min on 4000, 15 on 3300 LiPo, 30 on the 8000 Li-ion. The O4 frame kit stands in for the frame.",
+    "source": "https://shop.iflight.com/Chimera7-Pro-V2-6S-Pro1947"
+  },
+  {
+    "id": "geprc-moz7-v2-o4-pro",
+    "brand": "GEPRC",
+    "model": "MOZ7 V2 (O4 Pro)",
+    "weight_g": 843,
+    "batteries": [
+      "auline-18650-v45-6s2p-6000mah-22-2v-90a-li-ion-battery-xt60"
+    ],
+    "flightTime_min": 16,
+    "flightTimeBattery": "auline-18650-v45-6s2p-6000mah-22-2v-90a-li-ion-battery-xt60",
+    "link": "rotoren=4&rahmen=geprc-moz7-v2-frame&motor=geprc-speedx2-2809-1450kv&prop=hqprop-7.5x3.7x3&akku=auline-18650-v45-6s2p-6000mah-22-2v-90a-li-ion-battery-xt60&regler=geprc-taker-h60-bls-4in1&gewogen_g=843&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (Oscar Liang; 1480 g with a 6S2P 6000 Li-ion). Just under 16 min and over 15 km cruising at 60-70 km/h in 15-20 mph wind, hover 30 % (Oscar Liang). Pack brand and ESC not named in the review; library parts of the same spec stand in. GEPRC claims 25 min.",
+    "source": "https://oscarliang.com/geprc-moz7-v2/"
+  },
+  {
+    "id": "iflight-chimera9-eco-6s",
+    "brand": "iFlight",
+    "model": "Chimera9 ECO 6S",
+    "weight_g": 721,
+    "batteries": [
+      "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60"
+    ],
+    "flightTime_min": 20,
+    "flightTimeBattery": "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60",
+    "link": "rotoren=4&rahmen=iflight-chimera9-eco&motor=iflight-xing-e-2809-800kv&prop=hqprop-9x4x3&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=721&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (iFlight). Flight time is the iFlight hover claim on the 6S2P 8000 Li-ion (1617 g takeoff); no independent measurement. A sponsored build review reports 22 min on an unnamed 6S 4000.",
+    "source": "https://shop.iflight.com/Chimera9-ECO-6S-Pro2068"
+  },
+  {
+    "id": "iflight-helion-10-o4-6s",
+    "brand": "iFlight",
+    "model": "Helion 10 O4 6S",
+    "weight_g": 1072,
+    "batteries": [
+      "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60"
+    ],
+    "flightTime_min": 30,
+    "flightTimeBattery": "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60",
+    "link": "rotoren=4&rahmen=iflight-helion-10&motor=iflight-xing2-3110-900kv&prop=gemfan-1050-3-cinelifter&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=1072&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "note": "Weight without battery (iFlight). Flight time is the iFlight hover claim on the 8000 Li-ion (26 min cruise); no independent review found. iFlight also claims 26 min hover / 23 min cruise on a 5600 LiPo.",
+    "source": "https://shop.iflight.com/Helion-10-O4-6S-HD-Pro2325"
   }
 ]
