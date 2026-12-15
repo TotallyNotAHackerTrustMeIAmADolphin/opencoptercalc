@@ -169,7 +169,7 @@ export function matchPart(v, opt, kind, p) {
   if (!s) return null;
   const tw = s.total.thrustWeight;
   // Frame size unknown: props larger than the chosen one count as not fitting.
-  const maxD = v.frame.maxProp_in || (!v.frame.wheelbase_mm && v.prop.diameter_in) || Infinity;
+  const maxD = v.frame.maxProp_in + PROP_TOL || (!v.frame.wheelbase_mm && v.prop.diameter_in) || Infinity;
   // Full throttle is short: allowed up to the datasheet burst value, else twice the continuous rating (rule of thumb).
   const { motor: m, esc: e, batt: b } = v2, under = (x, lim) => !(lim > 0) || x <= lim;
   const burstOk = under(s.max.Imotor, 2 * m.maxCurrent_A) && under(s.max.pin, 2 * m.maxPower_W)
@@ -180,6 +180,8 @@ export function matchPart(v, opt, kind, p) {
 }
 
 // Over-limit warnings at full throttle: a part candidate may still pass when it stays within its burst rating.
+// Measured prop sizes (3018 = 3.01") still count as the nominal size the frame is rated for.
+const PROP_TOL = 0.05;
 const FULL_THROTTLE_WARN = ['motorCurrent', 'motorPower', 'escCurrent', 'batteryLoad'];
 function warnings(s, v, w) {
   const m = v.motor;
@@ -199,7 +201,7 @@ function warnings(s, v, w) {
   if (tl) w.push(['warn', t('warn.throttleLimit', { pct: tl.pct, who: t('limit.' + tl.who) }), 'throttleLimit']);
   if (s.max.temp > 80) w.push(['warn', t('warn.motorTemp', { t: fmt(s.max.temp, 0) }), 'motorTemp']);
   const wb = v.frame.wheelbase_mm, D = v.prop.diameter_in;
-  if (v.frame.maxProp_in && D > v.frame.maxProp_in) w.push(['bad', t('warn.propTooLarge', { d: D, max: v.frame.maxProp_in }), 'propTooLarge']);
+  if (v.frame.maxProp_in && D > v.frame.maxProp_in + PROP_TOL) w.push(['bad', t('warn.propTooLarge', { d: D, max: v.frame.maxProp_in }), 'propTooLarge']);
   else if (wb && D) {
     const arm = wb / 2 * Math.sin(Math.PI / (v.coax ? v.rotors / 2 : v.rotors)) * 2; // spacing between neighbouring arms (coax: two motors per arm)
     if (D * 25.4 > arm) w.push(['bad', t('warn.propsTouch', { d: fmt(D * 25.4, 0), arm: fmt(arm, 0) }), 'propsTouch']);
