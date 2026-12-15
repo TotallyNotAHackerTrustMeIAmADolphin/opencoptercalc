@@ -325,5 +325,47 @@
     "current_A": 0.12,
     "voltage": "3-5.5V",
     "source": "https://betafpv.com/products/c03-fpv-micro-camera"
+  },
+  {
+    "id": "holybro-m10-gps-standard",
+    "brand": "Holybro",
+    "model": "M10 GPS (Standard, 10-pin)",
+    "category": "gps",
+    "weight_g": 32,
+    "current_A": 0.2,
+    "voltage": "4.7-5.2V",
+    "note": "phi 50 x 14.4 mm; current is \"less than 200 mA @ 5V\" (upper bound)",
+    "source": "https://pyrodrone.com/collections/holybro-products/products/holybro-m10-gps-module-standard-1"
+  },
+  {
+    "id": "holybro-sik-telemetry-v3-100mw",
+    "brand": "Holybro",
+    "model": "SiK Telemetry Radio V3 100 mW (433/915 MHz)",
+    "category": "telemetry",
+    "weight_g": 23.5,
+    "current_A": 0.1,
+    "voltage": "5V",
+    "note": "Weight with antenna, per module; 100 mA transmitting at 20 dBm, 25 mA receiving",
+    "source": "https://docs.holybro.com/radio/sik-telemetry-radio-v3"
+  },
+  {
+    "id": "flysky-fs-ia10b",
+    "brand": "FlySky",
+    "model": "FS-iA10B (10 ch, AFHDS 2A)",
+    "category": "rx",
+    "weight_g": 19.3,
+    "voltage": "4.0-6.5V",
+    "note": "51 x 34 x 15 mm; current draw not published",
+    "source": "https://www.rcscomponents.kiev.ua/datasheets/FS-IA10B-inf.pdf"
+  },
+  {
+    "id": "marvelmind-super-beacon",
+    "brand": "Marvelmind",
+    "model": "Super-Beacon (indoor positioning)",
+    "category": "positioning",
+    "weight_g": 59,
+    "voltage": "1000 mAh LiPo / USB",
+    "note": "59 g with 1000 mAh battery, antenna and case; 27 g bare board without them. Current draw not published",
+    "source": "https://www.mybotshop.de/Marvelmind-Super-Beacon-868-915MHz_1"
   }
 ]
