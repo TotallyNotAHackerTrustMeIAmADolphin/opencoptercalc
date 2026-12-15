@@ -182,6 +182,16 @@
     "source": "https://www.team-blacksheep.com/products/prod:crossfire_nano_rx"
   },
   {
+    "id": "jhemcu-rx24t-elrs",
+    "brand": "JHEMCU",
+    "model": "RX24T ExpressLRS 2.4 GHz nano (T antenna)",
+    "category": "rx",
+    "weight_g": 0.6,
+    "voltage": "5V",
+    "note": "ESP8285 + SX1280, 11 x 18 mm; 0.6 g without antenna; current draw not published",
+    "source": "https://speedyfpv.com/products/jhemcu-rx24t-2-4ghz-micro-receiver-expresslrs-elrs"
+  },
+  {
     "id": "dji-o4-air-unit-pro",
     "brand": "DJI",
     "model": "O4 Air Unit Pro (with camera module)",
