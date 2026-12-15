@@ -2186,6 +2186,19 @@
     "source": "https://shop.iflight.com/xing2-1404-toothpick-ultralight-build-unibell-pro1482"
   },
   {
+    "id": "airforth-af1404-4800kv",
+    "brand": "AirForth",
+    "model": "AF1404",
+    "kv": 4800,
+    "rm_ohm": 0.139,
+    "weight_g": 10,
+    "maxPower_W": 280,
+    "cells": "2-4S",
+    "stator": "1404",
+    "notes": "Shop listing gives Rm as 0.139 mΩ, read here as 0.139 Ω (matches similar 1404 motors); max current not published.",
+    "source": "https://rcdrone.top/products/airforth-af1404"
+  },
+  {
     "id": "iflight-xing2-1806-2500kv",
     "brand": "iFlight",
     "model": "XING2 1806",

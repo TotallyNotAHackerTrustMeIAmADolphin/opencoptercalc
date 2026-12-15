@@ -66,6 +66,21 @@
     "source": "https://www.racedayquads.com/products/lumenier-850mah-4s-75c-lipo-battery-xt-30"
   },
   {
+    "id": "ovonic-850mah-4s-80c-lipo-battery-xt30",
+    "brand": "Ovonic",
+    "model": "850mAh 4S 80C LiPo Battery (XT30)",
+    "chemistry": "LiPo",
+    "cells_s": 4,
+    "cells_p": 1,
+    "capacity_mAh": 850,
+    "c_cont": 80,
+    "c_burst": 160,
+    "weight_g": 98,
+    "cellVoltage_nom": 3.7,
+    "connector": "XT30",
+    "source": "https://rcdrone.top/de/products/ovonic-850mah-4s-battery"
+  },
+  {
     "id": "tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-xt30",
     "brand": "Tattu",
     "model": "R-Line Version 5.0 850mAh 4S 150C 14.8V LiPo Battery - XT30",
