@@ -4384,5 +4384,69 @@
     "kv": 2550,
     "weight_g": 16.8,
     "source": "https://nordfpv.com/en-gb/products/geprc-gr2004-motors"
+  },
+  {
+    "id": "tarot-4108-380kv",
+    "brand": "Tarot",
+    "model": "4108 (TL68P07)",
+    "kv": 380,
+    "rm_ohm": 0.135,
+    "weight_g": 93,
+    "source": "https://rchopez.com/shop/tarot-6s-380kv-4108-multi-rotor-brushless-motor-tl68p07/"
+  },
+  {
+    "id": "tarot-4114-320kv",
+    "brand": "Tarot",
+    "model": "4114 (TL100B08-02)",
+    "kv": 320,
+    "io_A": 0.5,
+    "io_V": 22.2,
+    "weight_g": 148,
+    "source": "https://www.arrishobby.com/products/tarot-4114-320kv-brushless-motor-for-multi-copters-1"
+  },
+  {
+    "id": "emax-eco-ii-2207-2400kv",
+    "brand": "EMAX",
+    "model": "ECO II 2207",
+    "kv": 2400,
+    "io_A": 2.2,
+    "io_V": 10,
+    "rm_ohm": 0.041,
+    "weight_g": 33.5,
+    "note": "Weight without wires",
+    "source": "https://www.readymaderc.com/products/details/EMAX-ECO-II-2207-Brushless-Motor-2400KV"
+  },
+  {
+    "id": "flashhobby-arthur-1506-4300kv",
+    "brand": "FlashHobby",
+    "model": "Arthur A1506",
+    "kv": 4300,
+    "weight_g": 18,
+    "source": "https://tuah.wrekd.com/products/flash-hobby-arthur-1506-4300kv-motor"
+  },
+  {
+    "id": "brotherhobby-la-2005-3450kv",
+    "brand": "BrotherHobby",
+    "model": "LA 2005",
+    "kv": 3450,
+    "weight_g": 21.01,
+    "note": "Weight with 16 cm wires",
+    "source": "https://pyrodrone.com/products/brother-hobby-la-2005-motor-3450kv-1"
+  },
+  {
+    "id": "flashhobby-be1806-1400kv",
+    "brand": "FlashHobby",
+    "model": "BE1806",
+    "kv": 1400,
+    "weight_g": 18,
+    "source": "https://vxb.com/products/be1806-race-ready-brushless-motor-for-micro-drones"
+  },
+  {
+    "id": "flashhobby-be1806-2300kv",
+    "brand": "FlashHobby",
+    "model": "BE1806",
+    "kv": 2300,
+    "weight_g": 18,
+    "source": "https://brushlessmotorsparade.com/brushless-motor/flashhobby-be1806-black-edition-for-multicopters-2300kv"
   }
 ]

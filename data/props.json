@@ -6291,5 +6291,16 @@
     "blades": 2,
     "family": "fpv",
     "source": "https://tuah.wrekd.com/products/hq-prop-ethix-p3b-5-1x3x2-bi-blade-5-prop-4-pack-peanut-butter-jelly"
+  },
+  {
+    "id": "dalprop-fold-f7",
+    "brand": "DALPROP",
+    "model": "Fold F7",
+    "diameter_in": 7,
+    "pitch_in": 5.1,
+    "blades": 3,
+    "family": "fpv",
+    "foldable": true,
+    "source": "https://www.defiancerc.com/products/dalprop-fold-f7-7-diy-folding-propellers"
   }
 ]
