@@ -11,11 +11,11 @@ const INTL = { en: 'en-US', de: 'de-DE' };
 
 const LS_LANG = 'occ.lang';
 const store = typeof localStorage !== 'undefined' ? localStorage : null;
-// Saved choice → first browser language we have → English. Node (tests, MCP server) has neither and gets English.
+// Saved choice → first browser language we have → English. Node (tests, MCP server) gets English: Node 21+ has a navigator with the OS locale, so check for a document.
 function detect() {
   const saved = store?.getItem(LS_LANG);
   if (saved && LOCALES[saved]) return saved;
-  for (const l of globalThis.navigator?.languages || []) { const c = l.toLowerCase().split('-')[0]; if (LOCALES[c]) return c; }
+  if (typeof document !== 'undefined') for (const l of globalThis.navigator?.languages || []) { const c = l.toLowerCase().split('-')[0]; if (LOCALES[c]) return c; }
   return 'en';
 }
 export const lang = detect();
