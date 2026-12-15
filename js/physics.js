@@ -23,8 +23,11 @@ export const K = {
   ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm
   ioExpLow: 0.2,      // below the Io test speed kv*ioV (1S micro motors, Io given at 10 V) Io falls with rpm^ioExpLow. ioExp was fitted
                       // only above that speed; 0.2 fits the 1S drones' hover times (Air65 II 5.8 min vs 4.7 min flight, Rekon3 15.1 vs 15)
-  dutyLoss: 0.013,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (joint fit of
-  dutyExp: 3,         // miniquadtestbench and tests/thrust-tests.json together with fmReExp)
+  dutyLoss: 0.013,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss. FPV motors (Kv >=
+  dutyLossLowKv: 0.1, // dutyKvHigh, miniquadtestbench) need almost none, heavy-lift tables (Kv <= dutyKvLow) 0.1; log ramp between
+  dutyKvLow: 600,
+  dutyKvHigh: 1300,
+  dutyExp: 3,
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
@@ -105,6 +108,7 @@ export function simulate(cfg, k = K) {
   const rpmRef = m.kv * (m.ioV || 10);
   const io = rpm => { const r = Math.max(rpm, 1) / rpmRef; return m.io * k.ioFactor * Math.pow(r, r < 1 ? k.ioExpLow : k.ioExp); };
   const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'good'] ?? 1);
+  const dl = k.dutyLossLowKv + (k.dutyLoss - k.dutyLossLowKv) * Math.min(1, Math.max(0, Math.log(m.kv / k.dutyKvLow) / Math.log(k.dutyKvHigh / k.dutyKvLow)));
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
   // Explicit props in props.json were fitted to their own data without this term.
@@ -114,7 +118,7 @@ export function simulate(cfg, k = K) {
 
   // Full-throttle point: all motors at the same current, battery sags under total load.
   function fullThrottle(c = pc.stat) {
-    const de = 1 - k.dutyLoss; // battery current = de * motor current
+    const de = 1 - dl; // battery current = de * motor current
     const current = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
     const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * voc);
     const Imotor = current(rpm), I = de * Imotor;
@@ -137,12 +141,12 @@ export function simulate(cfg, k = K) {
       vIn = voc - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
     }
     const pin = vIn * Ibat;
-    const throttle = d < 1 - k.dutyLoss ? solve(x => effDuty(x) - d, 0, 1) : d / (1 - k.dutyLoss);
+    const throttle = d < 1 - dl ? solve(x => effDuty(x) - d, 0, 1) : d / (1 - dl);
     return { rpm, I: Ibat, Imotor: Im, v: vIn, vBat: vIn + rEsc * Ibat, throttle, pin, pout, eff: pout / pin, temp: temp(pin - pout) };
   }
 
   const max = fullThrottle();
-  function effDuty(d) { return d * (1 - k.dutyLoss * Math.pow(d, k.dutyExp)); }
+  function effDuty(d) { return d * (1 - dl * Math.pow(d, k.dutyExp)); }
 
   // Test-stand curve: static thrust/current over throttle (duty d), all motors equal.
   const curve = [];

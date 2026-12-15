@@ -174,7 +174,7 @@ The conflict above came from a wrong structure, not from resistance. The bench's
 
 - Generic props lose figure of merit at low Reynolds number: FM × min(1, (Re/29.1)^0.531), Re = tip speed × diameter [m²/s], floored at Re 5. The bench covers Re 2.3–28 (5th percentile 8.4, 3–6" props). Below that, 31 mm whoop props would fall to Re ≈ 1, and their hover times dropped under the published flight times. Explicit props in props.json keep their own fitted constants without this term.
 - `propDefaults` pConst is divided by max(1, 1.766 × (D/5")^−0.49): higher base figure of merit for small generic props, which the Re term then pulls down at part load. tConst ×1.012 on top of the first refit.
-- `dutyLoss` 0.1 → 0.013. With the Re term the full-throttle shortfall is no longer needed as a voltage loss.
+- `dutyLoss` 0.1 → 0.013 for motors from 1300 Kv, ramping (log Kv) back to 0.1 at 600 Kv and below. With the Re term the bench needs almost no full-throttle voltage loss. Every heavy-lift family in the manufacturer tables (T-Motor, MAD, KDE, all ≤ 650 Kv) still needs 0.1: with 0.013 they went from +3 % to +22 % thrust and +31 % current at 100 %. KDE uses block-commutation ESCs like the bench, so the split follows the motor class, not the ESC type.
 - Rm factor stays 1.9. Kv ≥ 3000 manufacturer rows (whoop motors from AliExpress listings) were left out of the fit, because they disagree with every variant.
 
 | Variant | Bench 25 % current / rpm | 50 % current | 75 % current | 100 % thrust / current / rpm | Maker tables mean \|dev\| thrust / current |
@@ -182,7 +182,7 @@ The conflict above came from a wrong structure, not from resistance. The bench's
 | First refit (Ct ×1.10) | −4 / −1 | +37 | +55 | −31 / −12 / −16 | 22.9 / 21.0 % |
 | **Adopted: second refit** | +1 / −1 | +8 | 0 | −4 / −15 / −1 | 22.8 / 21.2 % |
 
-Maker-table errors are on this script's scale (log, all 176 rows), so they differ from the first table. The 18 reviewed drones move by −1.6 to +1.0 min hover time (Rekon3 16.0 → 14.4 min against 15 min published), hover throttle by at most 2 points. `node tests/drone-validate.mjs` prints them.
+Maker-table errors are on the fit script's scale (log, all 176 rows), so they differ from the first table. In `tests/thrust-validate.mjs` the mean deviation goes from 17.7 / 20.8 % to 18.5 / 21.4 %: the heavy-lift rows are unchanged, the difference is all in the 28 whoop rows from shop listings (Kv ≥ 1000), which the bench contradicts. The 18 reviewed drones move by −1.6 to +1.0 min hover time (Rekon3 16.0 → 14.4 min against 15 min published), hover throttle by at most 2 points. `node tests/drone-validate.mjs` prints them.
 
 ## Conclusion
 

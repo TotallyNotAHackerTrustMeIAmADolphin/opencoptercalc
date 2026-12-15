@@ -425,13 +425,14 @@ Small and mid-size copters are mostly 5 to 15 % off.</li>
 <h3>2. Propeller</h3>
 <p>Thrust coefficient C<sub>t</sub> from pitch H, diameter D and blade count B, figure of merit FM, thrust T at speed n:</p>
 {f_prop}
+<p>Props without measured constants also lose FM at low Reynolds number (small props at low speed): FM·(n·π·D²/{fmReRef} m²/s)<sup>{fmReExp}</sup>, at most 1, floored at {fmReMin} m²/s.</p>
 <h3>3. Hover</h3>
 <p>Thrust per rotor from takeoff weight m·g and rotor count N, shaft power from momentum theory (rotor disc area A):</p>
 {f_hover}
 <p>The speed follows from the same thrust coefficient as at full throttle (C<sub>t</sub>·{staticCt}): test stands measure the same value at part and full throttle.
 The ESC works with PWM. Motor current from torque Q, motor voltage, effective duty and battery current:</p>
 {f_esc}
-<p>Throttle d follows from d<sub>eff</sub>, a small remaining ESC loss at full throttle:</p>
+<p>Throttle d follows from d<sub>eff</sub>, a small remaining ESC loss at full throttle ({dutyLoss} for motors from {dutyKvHigh} Kv, {dutyLossLowKv} up to {dutyKvLow} Kv as in the heavy-lift tables):</p>
 {f_duty}
 <h3>4. Full throttle</h3>
 <p>Battery voltage minus the voltage drop in the battery (R<sub>i</sub>) and ESC, of which (1 − {dutyLoss}) is effective. The speed follows from the balance

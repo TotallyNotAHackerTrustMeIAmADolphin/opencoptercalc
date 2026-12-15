@@ -424,13 +424,14 @@ Kleine und mittlere Kopter liegen meist bei 5 bis 15 %.</li>
 <h3>2. Propeller</h3>
 <p>Schubbeiwert C<sub>t</sub> aus Steigung H, Durchmesser D und Blattzahl B, Gütegrad FM, Schub T bei Drehzahl n:</p>
 {f_prop}
+<p>Propeller ohne gemessene Beiwerte verlieren zusätzlich FM bei kleiner Reynoldszahl (kleine Propeller bei niedriger Drehzahl): FM·(n·π·D²/{fmReRef} m²/s)<sup>{fmReExp}</sup>, höchstens 1, untere Grenze {fmReMin} m²/s.</p>
 <h3>3. Schwebeflug</h3>
 <p>Schub je Rotor aus Abfluggewicht m·g und Rotorzahl N, Wellenleistung nach Strahltheorie (Rotorfläche A):</p>
 {f_hover}
 <p>Die Drehzahl folgt aus demselben Schubbeiwert wie bei Vollgas (C<sub>t</sub>·{staticCt}): Prüfstände messen bei Teil- und Vollgas denselben Wert.
 Der Regler arbeitet mit PWM. Motorstrom aus Drehmoment Q, Motorspannung, effektiver Tastgrad und Akkustrom:</p>
 {f_esc}
-<p>Gas d folgt aus d<sub>eff</sub>, ein kleiner Restverlust des Reglers bei Vollgas:</p>
+<p>Gas d folgt aus d<sub>eff</sub>, ein kleiner Restverlust des Reglers bei Vollgas ({dutyLoss} für Motoren ab {dutyKvHigh} Kv, {dutyLossLowKv} bis {dutyKvLow} Kv wie in den Schwerlast-Tabellen):</p>
 {f_duty}
 <h3>4. Vollgas</h3>
 <p>Akkuspannung minus Spannungsabfall in Akku (R<sub>i</sub>) und Regler, davon wirksam (1 − {dutyLoss}). Die Drehzahl ergibt sich aus dem Gleichgewicht

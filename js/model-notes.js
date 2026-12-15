@@ -86,7 +86,7 @@ const F = (() => {
 // The Model tab: text from the catalog, formulas and constants filled in.
 export const aboutHtml = () => t('about.html', {
   ...Object.fromEntries(Object.entries(F).map(([k, v]) => ['f_' + k, v])),
-  staticCt: K.staticCt, staticCp: K.staticCp, dutyLoss: K.dutyLoss, ocvFull: K.cellOcv.full, ocvNormal: K.cellOcv.normal, ocvLow: K.cellOcv.low,
+  staticCt: K.staticCt, staticCp: K.staticCp, dutyLoss: K.dutyLoss, dutyLossLowKv: K.dutyLossLowKv, dutyKvLow: K.dutyKvLow, dutyKvHigh: K.dutyKvHigh, fmReRef: K.fmReRef, fmReExp: K.fmReExp, fmReMin: K.fmReMin, ocvFull: K.cellOcv.full, ocvNormal: K.cellOcv.normal, ocvLow: K.cellOcv.low,
   mixPct: K.mixFactor * 100, usablePct: K.usableThrust * 100, zeroThrust: K.zeroThrust, coaxPct: Math.round((K.coaxPower - 1) * 100),
   ductPct: Math.round((1 - K.ductPower) * 100), ductDrag: K.design.ducted,
 });
