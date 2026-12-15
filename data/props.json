@@ -6376,5 +6376,53 @@
     "blades": 3,
     "source": "https://shop.iflight.com/Chimera9-ECO-6S-Pro2068",
     "note": "Chimera9 ECO prop. Weight not found."
+  },
+  {
+    "id": "hqprop-t3x3x3",
+    "brand": "HQProp",
+    "model": "T3x3x3",
+    "diameter_in": 3,
+    "pitch_in": 3,
+    "blades": 3,
+    "weight_g": 1.48,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://www.racedayquads.com/products/hq-t3x3x3-pc-dp-durable-prop-for-3-three-hole-mount"
+  },
+  {
+    "id": "emax-avia-5030-3-blade",
+    "brand": "EMAX",
+    "model": "Avia 5030 tri-blade (ultralight)",
+    "diameter_in": 5,
+    "pitch_in": 3,
+    "blades": 3,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://newbeedrone.com/a/p/products/emax-avia-5030-ultralight-5-3-blade-propeller-set-red",
+    "note": "Weight not found. The older Avan Scimitar 5030-3 is listed at 5.4 g; the Avia is sold as lighter (ultralight)."
+  },
+  {
+    "id": "hqprop-j40-5.1x4x3",
+    "brand": "HQProp",
+    "model": "Juicy J40 5.1x4x3",
+    "diameter_in": 5.1,
+    "pitch_in": 4,
+    "blades": 3,
+    "weight_g": 3.4,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://www.getfpv.com/hqprop-juicy-j40-5-1x4x3-propeller-set-of-4.html"
+  },
+  {
+    "id": "axisflying-manta5-se-stock-5.1x3.7x3",
+    "model": "Manta5 SE stock prop 5.1x3.7x3 (unbranded)",
+    "diameter_in": 5.1,
+    "pitch_in": 3.7,
+    "blades": 3,
+    "material": "PC",
+    "family": "fpv",
+    "source": "https://www.drone-fpv-racer.com/en/manta-5-se-dji-o3-hd-6s-bnfdji-gps-by-axisflying-13218.html",
+    "note": "Size from one seller listing only; the review does not name the prop.",
+    "brand": "Axisflying"
   }
 ]

@@ -369,7 +369,7 @@ export default {
   'help.res.flightMixed': 'Normaler Flug: Schwebestrom plus 15 % der Reserve bis Vollgas.',
   'help.res.flightFull': 'Wie lange der Akku bei Dauer-Vollgas reicht. Nur theoretisch; zeigt die Belastung.',
   'help.res.thrustWeight': 'Maximaler Standschub aller Motoren geteilt durch das Abfluggewicht. Unter 1 hebt er nicht ab; 2 oder mehr für sicheres Fliegen.',
-  'help.res.hoverThrottle': 'Gasstellung zum Schweben. Darunter bleibt Reserve zum Steuern, Steigen und gegen Wind; Ziel unter 60 %.',
+  'help.res.hoverThrottle': 'Gasstellung zum Schweben. Darunter bleibt Reserve zum Steuern, Steigen und gegen Wind; Ziel unter 60 %. Gemeint ist die Motorausgabe (Tastverhältnis des Reglers) bei halb leerem Akku. Der Gasknüppel in Betaflight zeigt beim Schweben weniger: sein 0 % ist schon das Motor-Leerlaufgas (etwa 5,5 %), und mit vollem Akku reicht weniger. Meist 4–8 Punkte unter diesem Wert.',
   'help.res.hoverCurrent': 'Strom aus dem Akku beim Schweben, alle Motoren plus Elektronik.',
   'help.res.fullCurrent': 'Strom aus dem Akku bei Vollgas im Stand. Dahinter die schwächste Grenze von Motoren, Reglern und Akku.',
   'help.res.hoverEfficiency': 'Gramm Abfluggewicht pro Watt aus dem Akku beim Schweben. Höher = längere Flugzeit.',

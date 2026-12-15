@@ -37,6 +37,7 @@ test('data/drones.json: every part of a ready-made drone exists', async () => {
   for (const d of JSON.parse(readFileSync(new URL('../data/drones.json', import.meta.url), 'utf8'))) {
     assert.ok(d.id && d.brand && d.model && d.weight_g > 0 && /^https?:\/\//.test(d.source), `${d.id}: id, brand, model, weight_g, source`);
     for (const [kind, p] of Object.entries(fromLink(d.link).parts)) assert.ok(parts[kind].has(p.id), `${d.id}: ${kind} ${p.id} missing`);
+    assert.strictEqual(Number(new URLSearchParams(d.link).get('gewogen_g')), d.weight_g, `${d.id}: link weight differs from weight_g`);
     for (const b of [...d.batteries, d.flightTimeBattery].filter(Boolean)) assert.ok(parts.batteries.has(b), `${d.id}: battery ${b} missing`);
   }
 });

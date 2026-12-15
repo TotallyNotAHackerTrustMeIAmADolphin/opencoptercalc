@@ -3751,5 +3751,62 @@
     "format": "21700",
     "source": "https://shop.iflight.com/Fullsend-6S-4000mAh-Li-Ion-Battery-EVE-Pro2242",
     "note": "Other listings: 12.5C, up to 476 g."
+  },
+  {
+    "id": "betafpv-lava-ii-1s-580mah-95c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA II 1S 580mAh 95C",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 580,
+    "c_cont": 95,
+    "weight_g": 14.1,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-ii-1s-battery"
+  },
+  {
+    "id": "betafpv-lava-ii-1s-480mah-95c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA II 1S 480mAh 95C",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 480,
+    "c_cont": 95,
+    "weight_g": 12.6,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-ii-1s-battery"
+  },
+  {
+    "id": "betafpv-lava-ii-1s-680mah-95c-battery",
+    "brand": "BetaFPV",
+    "model": "LAVA II 1S 680mAh 95C",
+    "chemistry": "LiHV",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 680,
+    "c_cont": 95,
+    "weight_g": 16.2,
+    "cellVoltage_nom": 3.8,
+    "connector": "BT2.0",
+    "source": "https://betafpv.com/products/lava-ii-1s-battery"
+  },
+  {
+    "id": "hglrc-rekon35-2s1p-18650-p30b",
+    "brand": "Molicel (2 loose cells)",
+    "model": "2x INR-18650-P30B in the Rekon35 V2 holder (2S1P)",
+    "chemistry": "Li-Ion",
+    "cells_s": 2,
+    "cells_p": 1,
+    "capacity_mAh": 3000,
+    "c_cont": 10,
+    "weight_g": 94,
+    "cellVoltage_nom": 3.6,
+    "connector": "built-in holder",
+    "source": "https://fsaeonline.com/content/INR-18650-P30B-80111.pdf",
+    "note": "2x molicel-inr18650-p30b (47 g max each, 30 A cont each). Review: AUW 278.5 - dry 187.5 = 91 g for the two cells. Alternatives named: P28A, VTC6."
   }
 ]

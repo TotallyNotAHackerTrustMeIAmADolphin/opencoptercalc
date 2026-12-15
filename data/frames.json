@@ -657,5 +657,113 @@
     "type": "fpv",
     "source": "https://rotorvillage.ca/geprc-moz7-v2-frame-kit/",
     "note": "270 g ±5."
+  },
+  {
+    "id": "betafpv-meteor75-pro-ii-frame",
+    "brand": "BetaFPV",
+    "model": "Meteor75 Pro II Brushless Whoop Frame",
+    "wheelbase_mm": 80,
+    "arms": 4,
+    "maxProp_in": 1.8,
+    "type": "fpv",
+    "source": "https://oscarliang.com/betafpv-meteor75-pro-dji-o4-wide/",
+    "note": "Ducted 75-class whoop frame for 45 mm (1811) props. Frame weight not published. weight_g from https://www.rotorama.com/product/betafpv-meteor-75-pro (Seller page (frame only): 'Weight: 7,73g', 'Motor diagonal distance: 80,8mm'. Same 7.73g in search excerpt of betafpv.com/products/meteor75-pro-brushless-whoop-frame (betafpv 429). No separate 'Meteor75 Pro II' frame data found.).",
+    "weight_g": 7.73
+  },
+  {
+    "id": "betafpv-air75-frame",
+    "brand": "BetaFPV",
+    "model": "Air75 Frame",
+    "wheelbase_mm": 75,
+    "arms": 4,
+    "maxProp_in": 1.6,
+    "type": "fpv",
+    "source": "https://www.skyraccoon.com/aircraft/BETAFPV_Air75_air75",
+    "note": "Ducted 75 mm whoop frame for 40 mm props; frame weight not published. weight_g from https://betafpv.com/products/air75-brushless-whoop-frame (SEARCH-EXCERPT value (betafpv page returned 429): 'Weight: 4.45g', 'Wheelbase: 75mm'. Air75 II frame is 4.00g / 75mm (https://betafpv.com/collections/air-frames/products/air75-ii-brushless-whoop-frame, also search excerpt).).",
+    "weight_g": 4.45
+  },
+  {
+    "id": "deepspace-seeker3-frame",
+    "brand": "DeepSpace",
+    "model": "Seeker 3 frame (deadcat)",
+    "wheelbase_mm": 139,
+    "arms": 4,
+    "weight_g": 54.9,
+    "maxProp_in": 3,
+    "type": "fpv",
+    "source": "https://www.racedayquads.com/products/deepspace-seeker-3-frame-kit",
+    "note": "Frame kit 54.9 g incl. TPU parts (RDQ listing, via search summary). CNC aluminium side plates."
+  },
+  {
+    "id": "deepspace-seeker35-frame",
+    "brand": "DeepSpace",
+    "model": "Seeker 35 frame (DC/XL)",
+    "wheelbase_mm": 167,
+    "arms": 4,
+    "maxProp_in": 3.6,
+    "type": "fpv",
+    "source": "https://www.skyraccoon.com/aircraft/Deep-Space_Seeker35_SKR35DC",
+    "note": "4 mm arms, 2 mm plates; one retailer lists 161 mm for DC variant, 167 mm for XL. weight_g from https://oscarliang.com/deepspace-seeker35/ (Wheelbase 167mm from Oscar review spec list (fetched). Weight 106 +/-5 g is a SEARCH-EXCERPT value from https://www.unmannedtechshop.co.uk/products/deepspace-seeker35-3-5-inch-fpv-frame-dc-xl-dji-o3-o4-compatible (page 429), which also gives wheelbase 165mm DC / 160mm XL layout. 4mm arms.).",
+    "weight_g": 106
+  },
+  {
+    "id": "speedybee-mario-5-dc-frame",
+    "brand": "SpeedyBee",
+    "model": "Mario 5 DC frame",
+    "wheelbase_mm": 227,
+    "arms": 4,
+    "weight_g": 129,
+    "maxProp_in": 5.1,
+    "type": "fpv",
+    "source": "https://myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame",
+    "note": "129 +-5 g without 3D-printed parts, 170 g with them. XH version 226 mm."
+  },
+  {
+    "id": "axisflying-manta5-se-frame",
+    "brand": "Axisflying",
+    "model": "Manta 5 SE frame (squashed X)",
+    "wheelbase_mm": 223,
+    "arms": 4,
+    "maxProp_in": 5.1,
+    "type": "fpv",
+    "source": "https://oscarliang.com/axisflying-manta-5-se-analog-bnf/",
+    "note": "Frame weight not found. Not the same frame as existing axisflying-manta5-truex (238 mm). weight_g from https://oscarliang.com/axisflying-manta-5-se-frame (Review: 130g without TPU parts, 157g with TPU parts; wheelbase 223mm diagonal. Deadcat variant is 226mm (getfpv, search excerpt).).",
+    "weight_g": 130
+  },
+  {
+    "id": "geprc-vapor-d5-o4-frame",
+    "brand": "GEPRC",
+    "model": "Vapor-D5 O4 Pro frame (DeadCat)",
+    "wheelbase_mm": 238.4,
+    "arms": 4,
+    "weight_g": 221,
+    "maxProp_in": 5.1,
+    "type": "fpv",
+    "source": "https://pyrodrone.com/collections/5-inch-frames/products/geprc-vapor-d5-5-o4-pro-compatible-fpv-drone-frame-kit",
+    "note": "Seller 221+-5 g (another: 219.8 g). Plates 2.0/2.0/2.5 mm, 5 mm arms; removable side plates (~15 g)."
+  },
+  {
+    "id": "hglrc-rekon35-v2-frame",
+    "brand": "HGLRC",
+    "model": "Rekon35 V2 frame",
+    "wheelbase_mm": 174.24,
+    "arms": 4,
+    "weight_g": 95,
+    "maxProp_in": 3.5,
+    "type": "fpv",
+    "source": "https://www.getfpv.com/multi-rotor-frames/3-quad-frames/hglrc-rekon35-v2-frame-kit.html",
+    "note": "Seller: 95+-5 g including the 3D printed parts, power board (18650 holder) and screws. 140 x 160 x 50 mm."
+  },
+  {
+    "id": "iflight-nazgul-evoque-f6d-v2-frame",
+    "brand": "iFlight",
+    "model": "Nazgul Evoque F6 V2 frame (DeadCat)",
+    "wheelbase_mm": 262,
+    "arms": 4,
+    "maxProp_in": 6,
+    "type": "fpv",
+    "source": "https://shop.iflight.com/Nazgul-Evoque-F6-V2-6S-O4-HD-Pro2261",
+    "note": "262+-2 mm DeadCat (255 mm Squashed X variant F6X). Frame-only weight not found. weight_g from https://shop.iflight.com/Evoque-F6-V2-Frame-Kit-Pro1889 (Maker page: 'Frame wheelbase: 255mm (Squashed X) / 262 mm (DeadCat)', 'Weight: 252g/256g' (weights not explicitly paired with geometry; 256g for DeadCat inferred from order). 6mm arms.).",
+    "weight_g": 256
   }
 ]

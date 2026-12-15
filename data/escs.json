@@ -934,5 +934,32 @@
     "weight_g": 13,
     "source": "https://www.fpv24.com/en/geprc/geprc-gep-bl32-50a-96k-36s-4-in-1-esc",
     "note": "13-14 g. Burst 55 A for 5 s."
+  },
+  {
+    "id": "betafpv-matrix-1s-3in1-hd-fc",
+    "brand": "BetaFPV",
+    "model": "Matrix 1S 3IN1 HD FC (G473, ESC + ELRS RX)",
+    "type": "4in1",
+    "motorsPerUnit": 4,
+    "contCurrent_A": 12,
+    "burstCurrent_A": 18,
+    "cells": "1S",
+    "weight_g": 3.8,
+    "mounting": "25.5x25.5 whoop",
+    "source": "https://betafpv.com/products/matrix-1s-brushless-flight-controller-hd",
+    "note": "AIO FC with integrated 4x ESC; 12 A cont / 18 A peak per BetaFPV (via search summary). 3.8 g without battery connector, 4.2 g with. Bluejay 0.19 96 kHz as shipped (Oscar)."
+  },
+  {
+    "id": "betafpv-air-brushless-fc-4in1",
+    "brand": "BetaFPV",
+    "model": "Air Brushless Flight Controller (4IN1: FC+ESC+VTX+OSD, G473)",
+    "type": "4in1",
+    "motorsPerUnit": 4,
+    "contCurrent_A": 5,
+    "cells": "1S",
+    "weight_g": 2.9,
+    "mounting": "25.5x25.5 whoop",
+    "source": "https://betafpv.com/products/air-brushless-flight-controller",
+    "note": "Built-in 1S ESC 5 A continuous (BetaFPV and Betaflight wiki BETAFPVG473); Bluejay. '4IN1' counts subsystems, not ESC channels. 5IN1 version 3.6 g."
   }
 ]

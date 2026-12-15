@@ -370,7 +370,7 @@ export default {
   'help.res.flightMixed': 'Normal flying: hover current plus 15 % of the reserve up to full throttle.',
   'help.res.flightFull': 'How long the battery lasts at constant full throttle. Theoretical only; shows the load.',
   'help.res.thrustWeight': 'Maximum static thrust of all motors divided by the takeoff weight. Below 1 it does not lift off; 2 or more for safe flying.',
-  'help.res.hoverThrottle': 'Throttle needed to hover. What is left above it is reserve for control, climbing and wind; aim for under 60 %.',
+  'help.res.hoverThrottle': 'Throttle needed to hover. What is left above it is reserve for control, climbing and wind; aim for under 60 %. This is the motor output (ESC duty) on a half-empty pack. Betaflight\'s throttle stick reads lower for the same hover: its 0 % is already the motor idle (about 5.5 %), and on a fresh pack less output is needed. Typically 4–8 points below this value.',
   'help.res.hoverCurrent': 'Current from the battery while hovering, all motors plus electronics.',
   'help.res.fullCurrent': 'Current from the battery at full throttle standing still. After it, the weakest limit of motors, ESCs and battery.',
   'help.res.hoverEfficiency': 'Grams of takeoff weight per watt from the battery while hovering. Higher = longer flight time.',
