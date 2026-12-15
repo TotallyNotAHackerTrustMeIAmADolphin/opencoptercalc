@@ -114,7 +114,8 @@ export function evaluate(v, opt = {}) {
         cellV: v.batt.cellVoltage_nom || 3.7, chargeState: v.batt.chargeState || 'normal', maxDischarge: (v.batt.maxDischarge ?? 85) / 100 },
       esc: { ri_ohm: v.esc.ri_ohm, contCurrent_A: v.esc.contCurrent_A },
       motor: { kv: v.motor.kv, io: v.motor.io_A, ioV: v.motor.io_V || 10, rm: v.motor.rm_ohm, weight_g: v.motor.weight_g, maxCurrent_A: v.motor.maxCurrent_A, cooling: v.motor.cooling || 'good' },
-      prop: { diameter: v.prop.diameter_in, pitch: v.prop.pitch_in, blades: v.prop.blades || 2, pConst: v.prop.pConst || 1.1, tConst: v.prop.tConst || 1.0 },
+      prop: { diameter: v.prop.diameter_in, pitch: v.prop.pitch_in, blades: v.prop.blades || 2, pConst: v.prop.pConst || 1.1, tConst: v.prop.tConst || 1.0,
+        generic: v.prop.pConst == null || +v.prop.pConst === propDefaults(v.prop).pConst },
       frame: { wheelbase_mm: v.frame.wheelbase_mm },
     };
     sim = simulate(input); sim.input = input;

@@ -8,6 +8,9 @@ export const G = 9.80665;
 export const K = {
   ct0: 0.1633,        // thrust coefficient of a 2-blade prop at pitch/diameter = 1 (Ct = ct0 * tConst * (P/D)^(2/3))
   fm0: 0.556,         // figure of merit base (FM = fm0 * tConst^1.5 / pConst)
+  fmReExp: 0.531,     // generic props only: FM falls at low Reynolds number, FM * min(1, (tip speed * D / fmReRef)^fmReExp)
+  fmReMin: 5,         // Re floor: the bench data ends near Re 2-8; whoops (Re ~1) would otherwise drop below published flight times
+  fmReRef: 29.1,      // m^2/s, tip speed [m/s] times diameter [m]. Both fitted to 10.6k miniquadtestbench rows (3-6" props)
   bladeExpCt: 0.53,   // Ct grows with (blades/2)^bladeExpCt
   staticCt: 0.80,     // Ct at full-throttle operating points relative to hover Ct
   staticCp: 0.708,    // Cp at full-throttle operating points relative to hover Cp
@@ -20,8 +23,8 @@ export const K = {
   ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm
   ioExpLow: 0.2,      // below the Io test speed kv*ioV (1S micro motors, Io given at 10 V) Io falls with rpm^ioExpLow. ioExp was fitted
                       // only above that speed; 0.2 fits the 1S drones' hover times (Air65 II 5.8 min vs 4.7 min flight, Rekon3 15.1 vs 15)
-  dutyLoss: 0.1,      // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (0.075 fits the
-  dutyExp: 3,         // stand runs best, 0.1 also keeps the manufacturer tables of tests/thrust-tests.json close)
+  dutyLoss: 0.013,    // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (joint fit of
+  dutyExp: 3,         // miniquadtestbench and tests/thrust-tests.json together with fmReExp)
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
@@ -104,7 +107,9 @@ export function simulate(cfg, k = K) {
   const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'good'] ?? 1);
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
-  const propPower = (rpm, c) => c.cp * rho * Math.pow(rpm / gear / 60, 3) * Math.pow(D, 5);
+  // Explicit props in props.json were fitted to their own data without this term.
+  const fmAt = rpm => pc.fm * Math.min(1, Math.pow(Math.max(k.fmReMin, Math.PI * D * D * rpm / gear / 60) / k.fmReRef, cfg.prop.generic ? k.fmReExp : 0));
+  const propPower = (rpm, c) => c.cp * pc.fm / fmAt(rpm) * rho * Math.pow(rpm / gear / 60, 3) * Math.pow(D, 5);
   const propThrust = (rpm, c) => c.ct * rho * Math.pow(rpm / gear / 60, 2) * Math.pow(D, 4);
 
   // Full-throttle point: all motors at the same current, battery sags under total load.
@@ -152,8 +157,8 @@ export function simulate(cfg, k = K) {
   // Hover: momentum theory with the prop's figure of merit.
   const auwN = cfg.auw_g / 1000 * G;
   const thrustRotor = auwN / rot;
-  const hoverPout = Math.pow(thrustRotor, 1.5) / Math.sqrt(2 * rho * A) / pc.fm;
   const hoverRpm = Math.sqrt(thrustRotor / (pc.hover.ct * rho * Math.pow(D, 4))) * 60 * gear;
+  const hoverPout = Math.pow(thrustRotor, 1.5) / Math.sqrt(2 * rho * A) / fmAt(hoverRpm);
   const hover = partLoad(hoverRpm, hoverPout);
   hover.thrust_g = cfg.auw_g / rot;
   hover.feasible = hover.throttle <= 1 && hoverRpm < max.rpm;
@@ -213,7 +218,7 @@ export function simulate(cfg, k = K) {
     for (let i = 0; i < 60; i++) vi = 0.5 * (vi + vh * vh / Math.hypot(V * Math.cos(a), V * Math.sin(a) + vi));
     const rpm = Math.sqrt(T / (pc.hover.ct * rho * Math.pow(D, 4))) * 60 * gear;
     const mu = V * Math.cos(a) / (Math.PI * rpm / gear / 60 * D);
-    const p0 = Math.max(0, 1 / pc.fm - k.kappa) * T * vh;
+    const p0 = Math.max(0, 1 / fmAt(rpm) - k.kappa) * T * vh;
     const op = partLoad(rpm, k.kappa * T * (vi + V * Math.sin(a)) + p0 * (1 + k.profileK * mu * mu));
     return { V, tiltDeg: a * 180 / Math.PI, I: op.I * rot + iAcc, pin: op.pin * rot, throttle: op.throttle };
   }

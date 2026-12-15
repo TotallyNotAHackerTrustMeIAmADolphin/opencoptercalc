@@ -38,8 +38,8 @@ export function propDefaults(p) {
   const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
   const cf = /carbon/i.test(p.material || '') ? 1 : 0;
   return {
-    tConst: +(1.636 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
-    pConst: +(2.815 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf)).toFixed(3),
+    tConst: +(1.656 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
+    pConst: +(2.866 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf) / Math.max(1, 1.766 * (D / 5) ** -0.49)).toFixed(3),
   };
 }
 

@@ -168,6 +168,22 @@ Fit on all 10,632 bench rows (25/50/75/100 %), every third motor held out, plus 
 - **Adopted:** `propDefaults` tConst ×1.10 and pConst ×1.10^1.5, so Ct rises 10 % at the same figure of merit. Every variant agreed on Ct (1.10–1.12). The 18 reviewed drones: hover throttle −1 to −2 points, hover time ±0.2 min, mixed time −0.1 to −0.7 min.
 - **Not adopted: lower resistance and figure of merit rising with tip speed.** The bench needs an effective resistance of about 0.85× the estimate (≈ datasheet) for 22xx–23xx FPV motors. Heavy-lift tables need 1.9–2.1× datasheet, and the whoop tables need at least the old value. Within the bench there is no clean trend: by Kv, R/estimate is 0.91, 0.81, 0.89 and 1.10 from 1500 to 4000 Kv. A plausible cause is the bench ESC's medium-high timing advance, which raises rpm under load like a lower resistance. Typical FPV ESCs run similar timing, so FPV builds likely draw less current at high throttle than the model says (bench 50–75 %: model +37–55 %). Fixing that would need an ESC-timing or motor-class input rather than a global constant.
 
+### Second refit: low-Reynolds figure of merit (December 15, 2026)
+
+The conflict above came from a wrong structure, not from resistance. The bench's part-load current excess is a figure-of-merit effect: small props at low rpm lose efficiency, which the model did not have. Three changes, fitted jointly on the same data:
+
+- Generic props lose figure of merit at low Reynolds number: FM × min(1, (Re/29.1)^0.531), Re = tip speed × diameter [m²/s], floored at Re 5. The bench covers Re 2.3–28 (5th percentile 8.4, 3–6" props). Below that, 31 mm whoop props would fall to Re ≈ 1, and their hover times dropped under the published flight times. Explicit props in props.json keep their own fitted constants without this term.
+- `propDefaults` pConst is divided by max(1, 1.766 × (D/5")^−0.49): higher base figure of merit for small generic props, which the Re term then pulls down at part load. tConst ×1.012 on top of the first refit.
+- `dutyLoss` 0.1 → 0.013. With the Re term the full-throttle shortfall is no longer needed as a voltage loss.
+- Rm factor stays 1.9. Kv ≥ 3000 manufacturer rows (whoop motors from AliExpress listings) were left out of the fit, because they disagree with every variant.
+
+| Variant | Bench 25 % current / rpm | 50 % current | 75 % current | 100 % thrust / current / rpm | Maker tables mean \|dev\| thrust / current |
+|---|---|---|---|---|---|
+| First refit (Ct ×1.10) | −4 / −1 | +37 | +55 | −31 / −12 / −16 | 22.9 / 21.0 % |
+| **Adopted: second refit** | +1 / −1 | +8 | 0 | −4 / −15 / −1 | 22.8 / 21.2 % |
+
+Maker-table errors are on this script's scale (log, all 176 rows), so they differ from the first table. The 18 reviewed drones move by −1.6 to +1.0 min hover time (Rekon3 16.0 → 14.4 min against 15 min published), hover throttle by at most 2 points. `node tests/drone-validate.mjs` prints them.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
