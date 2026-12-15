@@ -65,6 +65,19 @@
     "source": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/"
   },
   {
+    "id": "jhemcu-ghf405aio-hd-40a",
+    "brand": "JHEMCU",
+    "model": "GHF405AIO-HD 40A AIO (F405 FC + BLHeli_S 4-in-1)",
+    "type": "4in1",
+    "motorsPerUnit": 4,
+    "contCurrent_A": 40,
+    "cells": "2-6S",
+    "weight_g": 7.1,
+    "mounting": "25.5x25.5",
+    "notes": "AIO: weight includes the flight controller. HD variant listing gives no weight; 7.1 g taken from the GHF405AIO 40A listing of the same board family.",
+    "source": "https://de.aliexpress.com/item/1005006459665130.html"
+  },
+  {
     "id": "iflight-blitz-e55-4in1",
     "brand": "iFlight",
     "model": "BLITZ E55 4-in-1 ESC",
