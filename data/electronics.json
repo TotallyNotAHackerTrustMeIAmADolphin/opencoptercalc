@@ -270,6 +270,14 @@
     "source": "https://oscarliang.com/caddx-polar/"
   },
   {
+    "id": "caddx-ant-nano-1200tvl-camera",
+    "brand": "Caddx",
+    "model": "Ant Nano 1200TVL 1.8mm (analog)",
+    "category": "camera",
+    "weight_g": 2,
+    "source": "https://www.getfpv.com/caddx-ant-1200tvl-1-8mm-fpv-nano-camera-14x14-black.html"
+  },
+  {
     "id": "caddx-nebula-pro-camera",
     "brand": "Caddx",
     "model": "Nebula Pro",
