@@ -2190,12 +2190,17 @@
     "brand": "AirForth",
     "model": "AF1404",
     "kv": 4800,
+    "io_A": 0.78,
+    "io_V": 10,
     "rm_ohm": 0.139,
     "weight_g": 10,
+    "maxCurrent_A": 17.5,
     "maxPower_W": 280,
     "cells": "2-4S",
     "stator": "1404",
-    "notes": "Shop listing gives Rm as 0.139 mΩ, read here as 0.139 Ω (matches similar 1404 motors); max current not published.",
+    "poles": "9N12P",
+    "shaft_mm": 2,
+    "notes": "Values from the AirForth datasheet table (Io ≤0.78 A @10 V, Rm 139 mΩ, max 17.5 A / 280 W for 60 s).",
     "source": "https://rcdrone.top/products/airforth-af1404"
   },
   {
