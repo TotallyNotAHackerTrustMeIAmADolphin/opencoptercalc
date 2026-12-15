@@ -118,7 +118,7 @@ The raw notes with all citations are in [`docs/research-notes/`](research-notes/
 |---|---|---|
 | Ct/Cp over RPM (1000 runs) | at 50–70 % of max RPM, Ct 0.96 and Cp 1.00 relative to the full-throttle value | confirms `hoverCt = 1` |
 | tConst/pConst per propeller (212 propellers) | Flat 1.0/1.09 (carbon 1.15) hits tConst within ±17.6 %, pConst within ±19.9 %. Regression over log(P/D), log D and material: ±14.5 % and ±16.3 % respectively (leave-one-prop-out) | `propDefaults` uses the regression. Small propellers have higher coefficients (Reynolds number) |
-| Loss breakdown P_el − Q·ω (557 runs, 140 motors) | No-load loss does not grow with RPM (exponent −0.00 instead of 0.3); Io 1.8× estimation formula, total R 2.9× model. 14 motors with datasheet: Io 2.4×, R 1.8× | `ioExp = 0` |
+| Loss breakdown P_el − Q·ω (557 runs, 140 motors) | No-load loss does not grow with RPM (exponent −0.00 instead of 0.3); Io 1.8× estimation formula, total R 2.9× model. 14 motors with datasheet: Io 2.4×, R 1.8× | `ioExp = 0` (fit covers only runs above the Io test speed; below it `ioExpLow = 1`: Rekon3 on 1S hovered at 77 % instead of the measured 55 %) |
 | Motor + ESC efficiency | measured median 77.0 %, old model 82.3 % (632 runs) | losses were too small by a factor of ~1.6 |
 | End-to-end via `simulate()` (210 runs, measured propeller) | old model: current at full throttle −14.5 % (±26), half throttle −19.6 % (±29). Almost the entire 17 % derating was in truth copper and no-load losses | `rmFactor 1.90`, `ioFactor 2.0`, `dutyLoss 0.1`, `dutyExp 3`: current at full throttle −2.1 % (±16.5), half throttle −5.7 % (±20.4), RPM −1.4 % (±8) |
 

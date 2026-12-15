@@ -18,6 +18,8 @@ export const K = {
   rmFactor: 1.90,     // effective resistance (motor + ESC + leads) / datasheet Rm
   ioFactor: 2.0,      // loaded no-load loss / datasheet Io (14 matched motors: 2.4x)
   ioExp: 0,           // Io(rpm) = io * ioFactor * (rpm / (kv*ioV))^ioExp: measured loss shows no rise with rpm
+  ioExpLow: 1,        // below the Io test speed kv*ioV (1S/2S micro motors, Io given at 10 V) Io falls with rpm^ioExpLow: eddy loss ~ rpm^2.
+                      // ioExp was fitted only on runs above that speed; with 0 here the Rekon3 (1S) hovered at 77 % instead of the measured 55 %
   dutyLoss: 0.1,      // effective motor voltage = d * (1 - dutyLoss * d^dutyExp) * V_in: remaining full-throttle loss (0.075 fits the
   dutyExp: 3,         // stand runs best, 0.1 also keeps the manufacturer tables of tests/thrust-tests.json close)
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
@@ -98,7 +100,7 @@ export function simulate(cfg, k = K) {
   const R = m.rm * k.rmFactor;
   const kt = 60 / (2 * Math.PI * m.kv);
   const rpmRef = m.kv * (m.ioV || 10);
-  const io = rpm => m.io * k.ioFactor * Math.pow(Math.max(rpm, 1) / rpmRef, k.ioExp);
+  const io = rpm => { const r = Math.max(rpm, 1) / rpmRef; return m.io * k.ioFactor * Math.pow(r, r < 1 ? k.ioExpLow : k.ioExp); };
   const rthMotor = k.rth * Math.pow(64 / (m.weight_g || 64), k.rthMassExp) * (typeof m.cooling === 'number' ? m.cooling : COOLING[m.cooling || 'good'] ?? 1);
   const temp = loss => (cfg.env?.tempC ?? 25) + loss * rthMotor;
 
