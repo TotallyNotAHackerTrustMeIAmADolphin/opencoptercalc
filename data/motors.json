@@ -2186,6 +2186,24 @@
     "source": "https://shop.iflight.com/xing2-1404-toothpick-ultralight-build-unibell-pro1482"
   },
   {
+    "id": "airforth-af1404-3600kv",
+    "brand": "AirForth",
+    "model": "AF1404",
+    "kv": 3600,
+    "io_A": 0.56,
+    "io_V": 10,
+    "rm_ohm": 0.252,
+    "weight_g": 10,
+    "maxCurrent_A": 9.2,
+    "maxPower_W": 150,
+    "cells": "2-4S",
+    "stator": "1404",
+    "poles": "9N12P",
+    "shaft_mm": 2,
+    "notes": "Values from the AirForth datasheet table (Io ≤0.56 A @10 V, Rm 252 mΩ, max 9.2 A / 150 W for 60 s).",
+    "source": "https://rcdrone.top/products/airforth-af1404"
+  },
+  {
     "id": "airforth-af1404-4800kv",
     "brand": "AirForth",
     "model": "AF1404",
