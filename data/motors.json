@@ -4106,6 +4106,21 @@
     "source": "https://www.rotorama.com/motory/hglrc-flame-hf1407-3600kv"
   },
   {
+    "id": "hglrc-specter-1202.5-11000kv",
+    "brand": "HGLRC",
+    "model": "SPECTER 1202.5",
+    "kv": 11000,
+    "weight_g": 4.47,
+    "maxCurrent_A": 12,
+    "maxPower_W": 88,
+    "cells": "1-2S",
+    "stator": "1202.5",
+    "poles": "9N12P",
+    "shaft_mm": 1.5,
+    "notes": "Values from the seller spec sheet image. Weight 4.47 g ±0.3 incl. wire; sold with 40 mm (plug) or 80 mm (no plug) leads. No Io/Rm given.",
+    "source": "https://de.aliexpress.com/item/1005013201719677.html"
+  },
+  {
     "id": "iflight-xing-nano-1103-8000kv",
     "brand": "iFlight",
     "model": "XING Nano 1103",
