@@ -1,7 +1,7 @@
 // German messages. Same keys and placeholders as locales/en.js; a missing key falls back to English.
 export default {
   'app.title': 'OpenCopterCalc – Multikopter-Konfigurator & Simulator',
-  'app.subtitle': 'Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Typisch ca. 12 % Abweichung zu Herstellermessungen, Details im Tab Rechenmodell.',
+  'app.subtitle': 'Multikopter-Konfigurator und Antriebssimulator. Open Source, Teile-Datenbank im Repo. Typisch ca. 15 % Abweichung zu Herstellermessungen, Details im Tab Rechenmodell.',
   'nav.config': 'Konfigurator',
   'nav.library': 'Teile-Bibliothek',
   'nav.model': 'Rechenmodell',
@@ -411,13 +411,13 @@ export default {
 <p>Alle Formeln stehen in <code>js/physics.js</code>. Die Verlustkonstanten sind an 210 Prüfstandsläufe angepasst.
 Herkunft und Herleitung jeder Konstante stehen in <code>docs/model-research.md</code>.</p>
 <h3>Wie genau ist das?</h3>
-<p>Verglichen mit 128 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
+<p>Verglichen mit 176 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
 <ul>
-<li>Schub und Strom liegen typisch 12 % daneben (Median), Drehzahl 7 %. Bei Vollgas etwas besser (ca. 10 %), bei Teillast etwas schlechter (ca. 13 %).</li>
-<li>Nur rund 60 % der Punkte liegen innerhalb ±15 %. Die großen Ausreißer (20 bis 80 %) sind fast alle Großmotoren mit 29- bis 36-Zoll-Props.
-Kleine und mittlere Kopter liegen meist bei 5 bis 15 %.</li>
-<li>Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo; die Literatur erwartet etwa ±10 %, für die Reichweite ±20 bis 30 %
-(hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
+<li>Schub liegt typisch 14 % daneben (Median), Strom 16 %, Drehzahl 6 %. Bei Vollgas liegen Schub und Strom bei ca. 12 %, bei Teillast Schub bei 16 % und Strom bei 21 %.</li>
+<li>Rund 36 % der Punkte liegen bei Schub und Strom innerhalb ±15 %. Motoren mit 24- bis 42-Zoll-Props liegen typisch 12 % daneben (114 Punkte).
+Die großen Ausreißer (25 bis 100 %) sind meist 1- bis 1,5-Zoll-Whoop-Motoren mit Werten aus Shop-Angaben (48 Punkte, Median ca. 30 %); unsere Prüfstandsdatenbank widerspricht diesen Angaben.</li>
+<li>Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo. Bei 14 von 18 fertigen Drohnen (<code>node tests/drone-validate.mjs</code>) liegt die veröffentlichte Flugzeit zwischen der gemischten und der Schwebe-Flugzeit des Modells.
+Die Literatur erwartet für die Flugzeit etwa ±10 %, für die Reichweite ±20 bis 30 % (hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
 </ul>
 <h3>1. Luft</h3>
 <p>Dichte ρ aus Flugplatzhöhe h [m], Lufttemperatur T [K] und QNH (Standardatmosphäre):</p>

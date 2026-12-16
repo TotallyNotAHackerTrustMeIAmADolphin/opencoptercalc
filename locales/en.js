@@ -2,7 +2,7 @@
 // Keys are dotted names; {name} is a placeholder, an object value { one, other } a plural form chosen by {count}.
 export default {
   'app.title': 'OpenCopterCalc – Multicopter configurator & simulator',
-  'app.subtitle': 'Multicopter configurator and drive simulator. Open source, parts database in the repo. Typically about 12 % off manufacturer measurements, details in the Model tab.',
+  'app.subtitle': 'Multicopter configurator and drive simulator. Open source, parts database in the repo. Typically about 15 % off manufacturer measurements, details in the Model tab.',
   'nav.config': 'Configurator',
   'nav.library': 'Parts library',
   'nav.model': 'Model',
@@ -412,13 +412,13 @@ export default {
 <p>All formulas are in <code>js/physics.js</code>. The loss constants are fitted to 210 test-stand runs.
 Where each constant comes from is documented in <code>docs/model-research.md</code>.</p>
 <h3>How accurate is it?</h3>
-<p>Compared with 128 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
+<p>Compared with 176 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
 <ul>
-<li>Thrust and current are typically 12 % off (median), rpm 7 %. Somewhat better at full throttle (about 10 %), somewhat worse at part throttle (about 13 %).</li>
-<li>Only about 60 % of the points are within ±15 %. The big outliers (20 to 80 %) are almost all large motors with 29 to 36 inch props.
-Small and mid-size copters are mostly 5 to 15 % off.</li>
-<li>For flight time there are no real flight measurements in the repo yet; the literature expects about ±10 %, for range ±20 to 30 %
-(it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
+<li>Thrust is typically 14 % off (median), current 16 %, rpm 6 %. At full throttle thrust and current are about 12 % off, at part throttle thrust 16 % and current 21 %.</li>
+<li>About 36 % of the points are within ±15 % on both thrust and current. Motors with 24 to 42 inch props are typically 12 % off (114 points).
+The big outliers (25 to 100 %) are mostly 1 to 1.5 inch whoop motors whose values come from shop listings (48 points, median about 30 %); our test-stand database contradicts those listings.</li>
+<li>For flight time there are no real flight measurements in the repo yet. For 14 of 18 ready-made drones (<code>node tests/drone-validate.mjs</code>) the published flight time lies between the model's mixed and hover time.
+The literature expects about ±10 % for flight time and ±20 to 30 % for range (it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
 </ul>
 <h3>1. Air</h3>
 <p>Density ρ from field elevation h [m], air temperature T [K] and QNH (standard atmosphere):</p>

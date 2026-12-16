@@ -19,7 +19,7 @@ Configure a build from an open parts library and get hover and full-throttle poi
 ## Why OpenCopterCalc?
 
 - **🔍 Nothing hidden.** Every gram belongs to a named part. Estimates are marked as estimates. Every formula and constant is explained in the app's *Model* tab.
-- **📏 Measured against reality.** The model is checked against manufacturer test-stand data, and the error is published (about 12 % median).
+- **📏 Measured against reality.** The model is checked against manufacturer test-stand data, and the error is published (about 15 % median).
 - **📚 Open library.** 290+ motors, 490+ props, 240+ batteries, plus ESCs, frames and electronics. Every value has a source.
 - **🔗 Links that stay correct.** A shared link contains all values, so it shows the same numbers even after the database changes.
 - **🤖 Built for AI assistants.** The same model runs as an MCP server, so Claude and other assistants can search parts and run the numbers for you.
@@ -147,15 +147,16 @@ console.log(r.summary, r.app_link);
 
 ## 🎯 Accuracy, no marketing
 
-Checked against 128 manufacturer test-stand points (`node tests/thrust-validate.mjs`, December 2026):
+Checked against 176 manufacturer test-stand points (`node tests/thrust-validate.mjs`, December 2026):
 
 | | Typical error (median) |
 |---|---|
-| Thrust and current | 12 % (about 10 % at full throttle, 13 % at part throttle) |
-| RPM | 7 % |
-| Within ±15 % | about 60 % of points |
+| Thrust | 14 % (about 12 % at full throttle, 16 % at part throttle) |
+| Current | 16 % (about 12 % at full throttle, 21 % at part throttle) |
+| RPM | 6 % |
+| Within ±15 % on thrust and current | about 36 % of points |
 
-The big outliers (20–80 %) are almost all large motors with 29–36" props. There are no real flight logs in the repo yet; the literature expects about ±10 % for flight time and ±20–30 % for range. **Got flight logs? They would help a lot.**
+Motors with 24–42" props are typically 12 % off. The big outliers (25–100 %) are mostly 1–1.5" whoop motors whose values come from shop listings. There are no real flight logs in the repo yet; for 14 of 18 ready-made drones the published flight time lies between the model's mixed and hover time, and the literature expects about ±10 % for flight time and ±20–30 % for range. **Got flight logs? They would help a lot.**
 
 **What's in the model**
 - **Weight:** each part listed on its own, no hidden per-rotor surcharges, plus a visible "Wires, connectors, screws" line (default 5 %).
