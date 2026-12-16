@@ -147,16 +147,16 @@ console.log(r.summary, r.app_link);
 
 ## 🎯 Accuracy, no marketing
 
-Checked against 176 manufacturer test-stand points (`node tests/thrust-validate.mjs`, December 2026):
+Checked against 157 manufacturer test-stand points (`node tests/thrust-validate.mjs`, December 2026):
 
 | | Typical error (median) |
 |---|---|
-| Thrust | 14 % (about 12 % at full throttle, 16 % at part throttle) |
-| Current | 16 % (about 12 % at full throttle, 21 % at part throttle) |
-| RPM | 6 % |
-| Within ±15 % on thrust and current | about 36 % of points |
+| Thrust | 14 % (about 12 % at full throttle, 14 % at part throttle) |
+| Current | 15 % (about 11 % at full throttle, 19 % at part throttle) |
+| RPM | 5 % |
+| Within ±15 % on thrust and current | about 40 % of points |
 
-Motors with 24–42" props are typically 12 % off. The big outliers (25–100 %) are mostly 1–1.5" whoop motors whose values come from shop listings. There are no real flight logs in the repo yet; for 14 of 18 ready-made drones the published flight time lies between the model's mixed and hover time, and the literature expects about ±10 % for flight time and ±20–30 % for range. **Got flight logs? They would help a lot.**
+Motors with 24–42" props are typically 12 % off. 22 shop-listing points for 2–3" props are left out because they claim more thrust per watt than any of 15,000 test-stand samples of that size. The big outliers left (25–100 %) are mostly other shop listings for small motors. There are no real flight logs in the repo yet; for 14 of 18 ready-made drones the published flight time lies between the model's mixed and hover time, and the literature expects about ±10 % for flight time and ±20–30 % for range. **Got flight logs? They would help a lot.**
 
 **What's in the model**
 - **Weight:** each part listed on its own, no hidden per-rotor surcharges, plus a visible "Wires, connectors, screws" line (default 5 %).

@@ -231,6 +231,10 @@ pConst's correction above 7" is now fitted to the pConst that reproduces the mea
 
 `tests/thrust-validate.mjs` (fixed throttle, so rpm-driven) is neutral: thrust 18.7 → 18.6 %, current 21.2 → 21.4 %. Of the 18 reviewed drones only the 9–10" ones move: Chimera9 35.4 → 34.2 min hover (22.5 → 21.9 mixed, published 20), Helion10 29.4 → 27.6 min hover (published 30).
 
+### Small props in the validation: physically impossible listings left out (December 16, 2026)
+
+All 48 rows under 7" in `tests/thrust-tests.json` come from three shop listings (AirForth 1404, SparkHobby 1303.5, HGLRC 1202.5, 2–3" props), and they made up most of the error (thrust 30–37 %, current 36–40 % mean |error|). Their overall efficiency FM·η = ideal momentum power / electrical power is 0.46–0.81 for SparkHobby and HGLRC; on 15,000 samples under 7" from miniquadtestbench, Strawson and Tyto it never exceeds 0.52 (p99 0.45–0.55, under 4" p99 0.45–0.50). `thrust-validate.mjs` now skips rows under 7" above 0.55 (22 rows) and no longer counts rows without rpm as 0 % rpm error. 157 rows: mean |error| thrust 16.9 %, current 18.7 %, rpm 5.7 %; median 13.6 / 15.1 / 4.7 %. Small props themselves are covered by the miniquadtestbench fit (863 held-out 4–7" tests, Ct median +1.6 %), not by this file.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.

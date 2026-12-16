@@ -412,11 +412,11 @@ export default {
 <p>All formulas are in <code>js/physics.js</code>. The loss constants are fitted to 210 test-stand runs.
 Where each constant comes from is documented in <code>docs/model-research.md</code>.</p>
 <h3>How accurate is it?</h3>
-<p>Compared with 176 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
+<p>Compared with 157 test-stand points from manufacturer measurements (<code>node tests/thrust-validate.mjs</code>, as of December 2026):</p>
 <ul>
-<li>Thrust is typically 14 % off (median), current 16 %, rpm 6 %. At full throttle thrust and current are about 12 % off, at part throttle thrust 16 % and current 21 %.</li>
-<li>About 36 % of the points are within ±15 % on both thrust and current. Motors with 24 to 42 inch props are typically 12 % off (114 points).
-The big outliers (25 to 100 %) are mostly 1 to 1.5 inch whoop motors whose values come from shop listings (48 points, median about 30 %); our test-stand database contradicts those listings.</li>
+<li>Thrust is typically 14 % off (median), current 15 %, rpm 5 %. At full throttle thrust and current are about 11 to 12 % off, at part throttle thrust 14 % and current 19 %.</li>
+<li>About 40 % of the points are within ±15 % on both thrust and current. Motors with 24 to 42 inch props are typically 12 % off (114 points).
+22 shop-listing points for 2 to 3 inch props are left out: they claim more thrust per watt than any of 15,000 test-stand samples of that size, which is not physically possible. The big outliers left (25 to 100 %) are mostly further shop listings for small motors and a few T-Motor VL motors at part throttle.</li>
 <li>For flight time there are no real flight measurements in the repo yet. For 14 of 18 ready-made drones (<code>node tests/drone-validate.mjs</code>) the published flight time lies between the model's mixed and hover time.
 The literature expects about ±10 % for flight time and ±20 to 30 % for range (it depends heavily on the estimated drag). Manufacturer data is often optimistic, so the real error may look different.</li>
 </ul>

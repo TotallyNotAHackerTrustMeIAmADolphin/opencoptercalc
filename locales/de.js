@@ -411,11 +411,11 @@ export default {
 <p>Alle Formeln stehen in <code>js/physics.js</code>. Die Verlustkonstanten sind an 210 Prüfstandsläufe angepasst.
 Herkunft und Herleitung jeder Konstante stehen in <code>docs/model-research.md</code>.</p>
 <h3>Wie genau ist das?</h3>
-<p>Verglichen mit 176 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
+<p>Verglichen mit 157 Prüfstandspunkten aus Herstellermessungen (<code>node tests/thrust-validate.mjs</code>, Stand Dezember 2026):</p>
 <ul>
-<li>Schub liegt typisch 14 % daneben (Median), Strom 16 %, Drehzahl 6 %. Bei Vollgas liegen Schub und Strom bei ca. 12 %, bei Teillast Schub bei 16 % und Strom bei 21 %.</li>
-<li>Rund 36 % der Punkte liegen bei Schub und Strom innerhalb ±15 %. Motoren mit 24- bis 42-Zoll-Props liegen typisch 12 % daneben (114 Punkte).
-Die großen Ausreißer (25 bis 100 %) sind meist 1- bis 1,5-Zoll-Whoop-Motoren mit Werten aus Shop-Angaben (48 Punkte, Median ca. 30 %); unsere Prüfstandsdatenbank widerspricht diesen Angaben.</li>
+<li>Schub liegt typisch 14 % daneben (Median), Strom 15 %, Drehzahl 5 %. Bei Vollgas liegen Schub und Strom bei ca. 11 bis 12 %, bei Teillast Schub bei 14 % und Strom bei 19 %.</li>
+<li>Rund 40 % der Punkte liegen bei Schub und Strom innerhalb ±15 %. Motoren mit 24- bis 42-Zoll-Props liegen typisch 12 % daneben (114 Punkte).
+22 Shop-Angaben für 2- bis 3-Zoll-Props bleiben außen vor: Sie versprechen mehr Schub pro Watt als jede der 15.000 Prüfstandsmessungen dieser Größe, physikalisch ist das nicht möglich. Die übrigen großen Ausreißer (25 bis 100 %) sind meist weitere Shop-Angaben für kleine Motoren und einige T-Motor-VL-Motoren bei Teillast.</li>
 <li>Für die Flugzeit gibt es noch keine echten Flugmessungen im Repo. Bei 14 von 18 fertigen Drohnen (<code>node tests/drone-validate.mjs</code>) liegt die veröffentlichte Flugzeit zwischen der gemischten und der Schwebe-Flugzeit des Modells.
 Die Literatur erwartet für die Flugzeit etwa ±10 %, für die Reichweite ±20 bis 30 % (hängt stark am geschätzten Luftwiderstand). Herstellerangaben sind oft geschönt, die echte Abweichung kann also auch anders aussehen.</li>
 </ul>
