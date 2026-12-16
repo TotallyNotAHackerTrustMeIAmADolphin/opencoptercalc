@@ -37,9 +37,12 @@ export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g
 export function propDefaults(p) {
   const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
   const cf = /carbon/i.test(p.material || '') ? 1 : 0;
+  // above 7" a size correction fitted to torque/thrust stands (Tyto, UIUC, maker tables; docs/model-research.md)
+  const h = Math.max(0, Math.log(D / 7)), hp = h * Math.log(pd / 0.45);
   return {
-    tConst: +(1.656 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf)).toFixed(3),
-    pConst: +(2.866 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf) / Math.max(1, 1.766 * (D / 5) ** -0.49)).toFixed(3),
+    tConst: +(1.656 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf - 0.054 * h + 0.100 * h * h - 0.215 * h * cf - 0.201 * hp)).toFixed(3),
+    pConst: +(2.866 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf - 0.367 * h + 0.260 * h * h - 0.116 * h * cf - 0.182 * hp)
+      / Math.max(1, 1.766 * (D / 5) ** -0.49)).toFixed(3),
   };
 }
 

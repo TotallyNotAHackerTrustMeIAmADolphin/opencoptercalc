@@ -184,6 +184,27 @@ The conflict above came from a wrong structure, not from resistance. The bench's
 
 Maker-table errors are on the fit script's scale (log, all 176 rows), so they differ from the first table. In `tests/thrust-validate.mjs` the mean deviation goes from 17.7 / 20.8 % to 18.5 / 21.4 %: the heavy-lift rows are unchanged, the difference is all in the 28 whoop rows from shop listings (Kv ≥ 1000), which the bench contradicts. The 18 reviewed drones move by −1.6 to +1.0 min hover time (Rekon3 16.0 → 14.4 min against 15 min published), hover throttle by at most 2 points. `node tests/drone-validate.mjs` prints them.
 
+### Third refit: generic props above 7" (December 16, 2026)
+
+The generic formula was checked against published test data: our manufacturer tables (`tests/thrust-tests.json`, 12–56"), [MiniQuadTestBench](https://www.miniquadtestbench.com/motors/) (3–6", thrust, current, rpm), the [Tyto Robotics public database](https://database.tytorobotics.com) (2–62", including **torque**) and the [UIUC Propeller Data Site](https://m-selig.ae.illinois.edu/props/propDB.html) static tests (2–20", Ct and Cp).
+
+Torque lets the prop be checked without the motor model. Against Tyto, the generic formula (`propDefaults`, last fitted on 3–6" bench data) was 12–22 % high on Ct and 18–27 % high on Cp at 10–25", and current was about 30 % high, mostly because of the torque error. The carbon bonus (+18 % Ct) does not show up on big props.
+
+`propDefaults` keeps its 3–6" form and gets a correction above 7": tConst and pConst are multiplied by exp(a·h + b·h² + c·h·cf + d·h·ln(pd/0.45)), where h = max(0, ln(D/7)). The four coefficients for each constant were fitted with every source weighted equally and every third test held out; refitting the leftover gives about 0. Below 7" the torque stands and the current-based miniquadtestbench fit disagree: UIUC/Tyto Cp is 40–60 % under the model at 2–6", because that fit also absorbs motor losses of estimated motors. The app's currents rest on the current-based fit, so it stays.
+
+Held-out tests, median model/measured − 1:
+
+| Source, size | Ct before → after | Cp before → after |
+|---|---|---|
+| Tyto 10–14" | +20.9 → +9.6 % | +17.8 → −0.7 % |
+| Tyto 14–20" | +14.2 → +6.7 % | +23.8 → +5.0 % |
+| Tyto 20–30" | +11.6 → +3.7 % | +18.9 → +6.5 % |
+| UIUC 10–14" | −0.9 → −4.6 % | +10.7 → −5.4 % |
+| Manufacturer 20–30" | −14.4 → +5.0 % | – |
+| Manufacturer 30"+ | −21.2 → −3.0 % | – |
+
+At the same size, Tyto and UIUC/manufacturer data disagree by about 10 % on Ct (Tyto uploads include unbranded copies of the props they name), and the fit lands between them. Running the whole model on the 268 Tyto tests with props of 7" and up, at the measured rpm, the median error goes from +16.7 / +23 / +30 % to +10 / +7 / +13 % (thrust / torque / current); at 16–25" current goes from +32 to +12 %. `tests/thrust-validate.mjs` is unchanged (18.6 / 21.2 %, mostly props with fitted constants). Of the 18 drones only the two with 9–10" props move: Chimera9 32.8 → 35.0 min hover, Helion10 25.5 → 27.9 min (published 30 min).
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
