@@ -239,6 +239,10 @@ All 48 rows under 7" in `tests/thrust-tests.json` come from three shop listings 
 
 Hobbywing publishes coaxial units (P115M, H15MD, H15MD Plus) on the same props as single units (P65M, P50M): MSC 64x23 and 73x21. The bench stores coax tests with `rotors = 2` and their totals as measured; Ct and Cp stay empty for them, because the split between the two rotors is not known. `bench/cache/tools/coax-check.mjs` compares the electrical power of the pair at total thrust T with twice the power of a single unit at T/2. Over 28 pairings of unit and voltage, the ratio is 1.16–1.26, with a median of **1.20**. That is close to the app's 1.22 from Brazinskas et al., so `coaxPower` stays as it is. Only one maker and two props are behind this check, and different motors and ESCs are in the ratio too.
 
+## More maker tables, read from images (December 16, 2026)
+
+The bench data now also holds Hobbywing, EMAX and Flash Hobby tables, and tables read by OCR from iFlight, Axisflying, BrotherHobby and Flash Hobby images (4,469 rows, each checked against its own W = V·A and g/W columns). Refitting the generic prop correction above 7" on all of it gains nothing on held-out tests (Ct 13.8 → 13.8 %, FM 5.3 → 5.6 %), so `propDefaults` stays as it is. The new sources scatter widely around the formula: Flash Hobby images read about 30 % low in Ct at 7–14", Hobbywing about 13–32 % high above 20". The spread between makers is larger than what a better formula could remove.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
