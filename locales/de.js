@@ -321,6 +321,7 @@ export default {
   'math.cell': 'Zelle',
   'math.air': 'Luft',
   'math.coax': 'koax',
+  'math.carbon': 'bei Carbon, sonst 0',
   'help.field.g-title': 'Freier Name für diese Konfiguration; steht im Link und im PDF.',
   'help.field.g-rotors': 'Anzahl der Rotoren (Motor + Propeller). Bei koaxialer Anordnung zählt jeder Rotor einzeln.',
   'help.field.g-coax': 'Flach: alle Rotoren in einer Ebene. Koaxial: je zwei Rotoren übereinander; der untere arbeitet im Abwind des oberen und verliert Wirkungsgrad.',
@@ -425,6 +426,8 @@ Kleine und mittlere Kopter liegen meist bei 5 bis 15 %.</li>
 <p>Schubbeiwert C<sub>t</sub> aus Steigung H, Durchmesser D und Blattzahl B, Gütegrad FM, Schub T bei Drehzahl n:</p>
 {f_prop}
 <p>Propeller ohne gemessene Beiwerte verlieren zusätzlich FM bei kleiner Reynoldszahl (kleine Propeller bei niedriger Drehzahl): FM·(n·π·D²/{fmReRef} m²/s)<sup>{fmReExp}</sup>, höchstens 1, untere Grenze {fmReMin} m²/s.</p>
+<p>Propeller ohne eigene TConst und PConst bekommen sie aus Durchmesser D [Zoll, 3 bis 40], Steigung H und Material. Die Formel ist ein Kurvenfit auf unsere Prüfstandsdatenbank: bis 7" auf den Motorstrom bei 3–6"-Propellern, darüber auch auf Schub- und Drehmomenttabellen bis 56" (Median-Schubfehler auf zurückgehaltenen Tests über 7" etwa 8 %, Leistung etwa 10 %):</p>
+{f_propGen}
 <h3>3. Schwebeflug</h3>
 <p>Schub je Rotor aus Abfluggewicht m·g und Rotorzahl N, Wellenleistung nach Strahltheorie (Rotorfläche A):</p>
 {f_hover}

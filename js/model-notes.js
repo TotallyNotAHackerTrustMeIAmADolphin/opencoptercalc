@@ -34,16 +34,18 @@ export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g
 // Regression over 212 props measured on test stands (leave-one-prop-out CV:
 // tConst error 17.6 % -> 14.5 %, pConst 19.9 % -> 16.3 %); D clamped to the measured range.
 // Both scaled by 1.10 (tConst) and 1.10^1.5 (pConst, same figure of merit): 10.6k miniquadtestbench rows show generic Ct about 10 % low.
+// Above 7" a size correction exp(a·h + b·h² + c·h·cf + d·h·ln(pd/0.45)), h = max(0, ln(D/7)), fitted to torque/thrust stands
+// and maker tables (docs/model-research.md); tConst refitted Dec 16 2026 on a larger test-stand database. Also shown on the Model tab.
+const PG = {
+  t: { k: 1.656, pd: -0.163, D: -0.210, cf: 0.167, h: [0.104, 0.103, -0.179, 0.293] },
+  p: { k: 2.866, pd: 0.045, D: -0.343, cf: 0.155, h: [-0.367, 0.260, -0.116, -0.182] },
+};
 export function propDefaults(p) {
   const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
   const cf = /carbon/i.test(p.material || '') ? 1 : 0;
-  // above 7" a size correction fitted to torque/thrust stands (Tyto, UIUC, maker tables; docs/model-research.md)
-  const h = Math.max(0, Math.log(D / 7)), hp = h * Math.log(pd / 0.45);
-  return {
-    tConst: +(1.656 * pd ** -0.163 * D ** -0.210 * Math.exp(0.167 * cf - 0.054 * h + 0.100 * h * h - 0.215 * h * cf - 0.201 * hp)).toFixed(3),
-    pConst: +(2.866 * pd ** 0.045 * D ** -0.343 * Math.exp(0.155 * cf - 0.367 * h + 0.260 * h * h - 0.116 * h * cf - 0.182 * hp)
-      / Math.max(1, 1.766 * (D / 5) ** -0.49)).toFixed(3),
-  };
+  const h = Math.max(0, Math.log(D / 7)), x = [h, h * h, h * cf, h * Math.log(pd / 0.45)];
+  const f = c => c.k * pd ** c.pd * D ** c.D * Math.exp(c.cf * cf + c.h.reduce((s, b, i) => s + b * x[i], 0));
+  return { tConst: +f(PG.t).toFixed(3), pConst: +(f(PG.p) / Math.max(1, 1.766 * (D / 5) ** -0.49)).toFixed(3) };
 }
 
 // Formulas for the Model tab as native MathML (rendered by all current browsers), numbers with the page's decimal separator.
@@ -63,6 +65,13 @@ const F = (() => {
     prop: m(r(i('C', 't'), eq, n(K.ct0), dot, i('TConst'), dot, sup(p(fr(i('H'), i('D'))), fr(n(2), n(3))), dot, sup(p(fr(i('B'), n(2))), n(K.bladeExpCt))),
       r(i('FM'), eq, fr(r(n(K.fm0), dot, sup(i('TConst'), n(1.5))), i('PConst'))),
       r(i('T'), eq, i('C', 't'), dot, i('ρ'), dot, sup(i('n'), n(2)), dot, sup(i('D'), n(4)))),
+    propGen: (() => {
+      const pd = p(fr(i('H'), i('D'))), x = [i('h'), sup(i('h'), n(2)), r(i('h'), dot, i('c')), r(i('h'), dot, fn('ln'), p(fr(i('H'), r(n(0.45), dot, i('D')))))];
+      const ex = c => r(...[[c.cf, i('c')], ...c.h.map((b, k) => [b, x[k]])].map(([b, v], k) => r(k ? o(b < 0 ? '−' : '+') : '', n(k ? Math.abs(b) : b), dot, v)));
+      const one = (name, c) => r(i(name), eq, n(c.k), dot, sup(pd, n(c.pd)), dot, sup(i('D'), n(c.D)), dot, sup(i('e'), ex(c)));
+      return m(one('TConst', PG.t), r(one('PConst', PG.p), o('/'), fn('max'), p(r(n(1), o(','), n(1.766), dot, sup(p(fr(i('D'), n(5))), n(-0.49))))),
+        r(i('h'), eq, fn('max'), p(r(n(0), o(','), fn('ln'), fr(i('D'), r(n(7), u('in'))))), sp, i('c'), eq, n(1), `<mspace width=".25em"/><mtext>${t_('carbon')}</mtext>`));
+    })(),
     hover: m(r(i('T'), eq, fr(mg, i('N')), sp, i('P'), eq, fr(sup(i('T'), fr(n(3), n(2))), r(i('FM'), dot, sq(r(n(2), i('ρ'), i('A'))))))),
     esc: m(r(i('I', 'm'), eq, fr(i('Q'), i('K', 't')), o('+'), i('I', 0), sp, i('U', 'm'), eq, fr(i('n'), i('Kv')), o('+'), i('I', 'm'), dot, i('R')),
       r(i('d', 'eff'), eq, fr(i('U', 'm'), i('U', sym.batt)), sp, i('I', sym.batt), eq, i('d', 'eff'), dot, i('I', 'm'))),

@@ -322,6 +322,7 @@ export default {
   'math.cell': 'cell',
   'math.air': 'air',
   'math.coax': 'coax',
+  'math.carbon': 'for carbon, else 0',
   'help.field.g-title': 'Free name for this configuration; appears in the link and the PDF.',
   'help.field.g-rotors': 'Number of rotors (motor + prop). With a coaxial layout every rotor counts on its own.',
   'help.field.g-coax': 'Flat: all rotors in one plane. Coaxial: two rotors stacked; the lower one works in the downwash of the upper one and loses efficiency.',
@@ -426,6 +427,8 @@ Small and mid-size copters are mostly 5 to 15 % off.</li>
 <p>Thrust coefficient C<sub>t</sub> from pitch H, diameter D and blade count B, figure of merit FM, thrust T at speed n:</p>
 {f_prop}
 <p>Props without measured constants also lose FM at low Reynolds number (small props at low speed): FM·(n·π·D²/{fmReRef} m²/s)<sup>{fmReExp}</sup>, at most 1, floored at {fmReMin} m²/s.</p>
+<p>Props without their own TConst and PConst get them from diameter D [in, 3 to 40], pitch H and material. The formula is a curve fit on our test-stand database: up to 7" on motor current at 3–6" props, above that also on thrust and torque tables up to 56" (median thrust error on held-out tests above 7" about 8 %, power about 10 %):</p>
+{f_propGen}
 <h3>3. Hover</h3>
 <p>Thrust per rotor from takeoff weight m·g and rotor count N, shaft power from momentum theory (rotor disc area A):</p>
 {f_hover}
