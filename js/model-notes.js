@@ -35,10 +35,11 @@ export const estimateMotorIo = (kv, g) => kv && g ? +(5.805e-6 * kv ** 1.111 * g
 // tConst error 17.6 % -> 14.5 %, pConst 19.9 % -> 16.3 %); D clamped to the measured range.
 // Both scaled by 1.10 (tConst) and 1.10^1.5 (pConst, same figure of merit): 10.6k miniquadtestbench rows show generic Ct about 10 % low.
 // Above 7" a size correction exp(a·h + b·h² + c·h·cf + d·h·ln(pd/0.45)), h = max(0, ln(D/7)), fitted to torque/thrust stands
-// and maker tables (docs/model-research.md); tConst refitted Dec 16 2026 on a larger test-stand database. Also shown on the Model tab.
+// and maker tables (docs/model-research.md); tConst refitted Dec 16 2026 on a larger test-stand database; pConst refitted to the figure of merit (power at a given
+// thrust) instead of Cp. Also shown on the Model tab.
 const PG = {
   t: { k: 1.656, pd: -0.163, D: -0.210, cf: 0.167, h: [0.104, 0.103, -0.179, 0.293] },
-  p: { k: 2.866, pd: 0.045, D: -0.343, cf: 0.155, h: [-0.367, 0.260, -0.116, -0.182] },
+  p: { k: 2.866, pd: 0.045, D: -0.343, cf: 0.155, h: [-0.212, 0.268, -0.169, 0.081] },
 };
 export function propDefaults(p) {
   const D = Math.min(40, Math.max(3, p.diameter_in || 10)), pd = (p.pitch_in || D * 0.45) / D;
