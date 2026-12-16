@@ -205,6 +205,24 @@ Held-out tests, median model/measured − 1:
 
 At the same size, Tyto and UIUC/manufacturer data disagree by about 10 % on Ct (Tyto uploads include unbranded copies of the props they name), and the fit lands between them. Running the whole model on the 268 Tyto tests with props of 7" and up, at the measured rpm, the median error goes from +16.7 / +23 / +30 % to +10 / +7 / +13 % (thrust / torque / current); at 16–25" current goes from +32 to +12 %. `tests/thrust-validate.mjs` is unchanged (18.6 / 21.2 %, mostly props with fitted constants). Of the 18 drones only the two with 9–10" props move: Chimera9 32.8 → 35.0 min hover, Helion10 25.5 → 27.9 min (published 30 min).
 
+### Fourth refit: thrust part above 7" on more manufacturer tables (December 16, 2026)
+
+Our test-stand database grew by manufacturer test tables from several more makers, about 1,200 tests with props of 7" and up (most give thrust, current and rpm; few give torque). Refitting the correction above 7" with every source weighted equally and every third test held out, Ct improves, Cp does not: the mean over sources of the median held-out error goes from 9.3 to 7.6 % on Ct, but from 10.1 to 10.6 % on Cp. So only the tConst coefficients changed: (a, b, c, d) = (−0.054, 0.100, −0.215, −0.201) → (0.104, 0.103, −0.179, 0.293). The pConst correction stays.
+
+Held-out tests, median model/measured − 1 for Ct (manufacturer rows are n-weighted over makers):
+
+| Source, size | n | Ct before → after |
+|---|---|---|
+| Manufacturer 10–14" | 116 | −9.4 → −6.3 % |
+| Manufacturer 14–20" | 148 | −2.7 → +0.2 % |
+| Manufacturer 20–30" | 84 | +0.8 → +2.0 % |
+| Manufacturer 30"+ | 42 | −7.6 → +3.1 % |
+| Tyto 10–14" | 17 | +10.8 → +18.7 % |
+| Tyto 14–20" | 27 | −0.6 → +4.3 % |
+| Tyto 20–30" | 16 | +3.2 → +4.0 % |
+
+The new correction moves Ct toward the manufacturer tables and away from Tyto, which was already the high side of the spread described above; Tyto at 10–14" is the clear loser. The large d term (pitch interaction) carries most of the change, so props far from pd = 0.45 at large sizes move the most. `tests/thrust-validate.mjs` moves from 18.6 to 18.7 % on thrust (current 21.2 % unchanged). Of the 18 reviewed drones only the two with 9–10" props move: Chimera9 34.0 → 35.4 min hover, Helion10 27.0 → 29.4 min (published 30 min). The Model tab now prints the generic formula with its coefficients from the same table `propDefaults` uses, so the two cannot drift apart.
+
 ## Conclusion
 
 Physics is not the bottleneck. Momentum theory, Drela's motor model and an Rint battery have been standard for decades and reproduce hover power and flight time to within a few percent where they have been flight-validated. The accuracy of such a calculator hinges on three poorly documented inputs: the true Ct/Cp of the specific propeller at low Reynolds number, the RPM-dependent no-load current, and the effective drag area including rotor H-force. Each of these can contribute more error than the difference between a simple and a sophisticated model. Anyone aiming for ±15 % therefore gains more from calibration against measured data (UIUC, Beihang) than from finer equations.
