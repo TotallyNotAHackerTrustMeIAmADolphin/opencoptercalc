@@ -12,7 +12,7 @@
     ],
     "flightTime_min": 4.67,
     "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-champion-frame&motor=betafpv-0702-2026-champion-36000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=16.6&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-champion-frame&motor=betafpv-0702-2026-champion-36000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=16.6&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;betafpv-c03-camera;BetaFPV%20C03%20FPV%20Micro%20Camera",
     "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
   },
   {
@@ -28,7 +28,7 @@
     ],
     "flightTime_min": 4.5,
     "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-racing-30000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.7&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-racing-30000kv&prop=gemfan-1207-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.7&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;betafpv-c03-camera;BetaFPV%20C03%20FPV%20Micro%20Camera",
     "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
   },
   {
@@ -44,7 +44,7 @@
     ],
     "flightTime_min": 5,
     "flightTimeBattery": "betafpv-lava-ii-1s-320mah-95c-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-freestyle-25000kv&prop=gemfan-1219s-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.8&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air65-ii-frame&motor=betafpv-0702-2026-freestyle-25000kv&prop=gemfan-1219s-3b-31mm&akku=betafpv-lava-ii-1s-320mah-95c-battery&regler=betafpv-matrix-1s-5in1-ii&gewogen_g=17.8&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;betafpv-c03-camera;BetaFPV%20C03%20FPV%20Micro%20Camera",
     "source": "https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter"
   },
   {
@@ -57,7 +57,7 @@
     ],
     "flightTime_min": 15,
     "flightTimeBattery": "sony-murata-us18650vtc6",
-    "link": "rotoren=4&rahmen=hglrc-rekon3-frame&motor=hglrc-aeolus-1202.5-11600kv&prop=gemfan-hurricane-3018-2&akku=sony-murata-us18650vtc6&regler=hglrc-zeus5-aio-1-2s&gewogen_g=62.5&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=hglrc-rekon3-frame&motor=hglrc-aeolus-1202.5-11600kv&prop=gemfan-hurricane-3018-2&akku=sony-murata-us18650vtc6&regler=hglrc-zeus5-aio-1-2s&gewogen_g=62.5&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;hglrc-zeus-nano-350mw-vtx;HGLRC%20Zeus%20Nano%20350mW&extra=1;;;caddx-ant-nano-1200tvl-camera;Caddx%20Ant%20Nano%201200TVL%201.8mm%20(analog)&extra=1;;;tbs-crossfire-nano-rx;TBS%20Crossfire%20Nano%20Rx",
     "note": "Weight 62.5 g without receiver and battery; about 114 g measured with a VTC6 and a Crossfire receiver (Oscar Liang). Flight time is the seller figure (over 15 min). The kit motor is sold as Rekon 1202.5 11600KV; the HGLRC Aeolus 1202.5 11600KV data is used for it.",
     "source": "https://www.myfpvstore.com/ready-to-fly-drones/rekon3-nano-long-range-fpv-drone/"
   },
@@ -72,7 +72,7 @@
     ],
     "flightTime_min": 5,
     "flightTimeBattery": "betafpv-lava-3s-550mah-75c",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo20-frame&motor=betafpv-lava-1104-7200kv&prop=gemfan-2218-3&akku=betafpv-lava-3s-550mah-75c&regler=betafpv-f4-2-3s-20a-aio-v1&gewogen_g=108&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo20-frame&motor=betafpv-lava-1104-7200kv&prop=gemfan-2218-3&akku=betafpv-lava-3s-550mah-75c&regler=betafpv-f4-2-3s-20a-aio-v1&gewogen_g=108&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit",
     "note": "Weight with DJI O3, without battery (Oscar Liang; 150 g with the 550). Flight time: about 5 min freestyle on 3S 550 (Oscar Liang); BetaFPV claims 6:40.",
     "source": "https://oscarliang.com/betafpv-pavo20-pro/"
   },
@@ -86,7 +86,7 @@
     ],
     "flightTime_min": 4,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo35-frame&motor=betafpv-lava-2006-2400kv&prop=gemfan-d90s-3-ducted&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=betafpv-f722-35a-aio-v2&gewogen_g=428&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;;;gopro-hero13-black;GoPro%20HERO13%20Black",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo35-frame&motor=betafpv-lava-2006-2400kv&prop=gemfan-d90s-3-ducted&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=betafpv-f722-35a-aio-v2&gewogen_g=428&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;;;betafpv-elrs-nano-rx;BETAFPV%20ELRS%20Nano%202.4G&extra=1;;;gopro-hero13-black;GoPro%20HERO13%20Black",
     "note": "Weight as reviewed with a GoPro Hero 11, without battery: 620 g all-up minus the 192 g 1100 pack (274 g without GoPro). About 4 min, hover about 28 % (Oscar Liang). BetaFPV claims 10-12 min without camera.",
     "source": "https://oscarliang.com/betafpv-pavo35/"
   },
@@ -115,7 +115,7 @@
     ],
     "flightTime_min": 11,
     "flightTimeBattery": "tattu-r-line-v4-1550mah-6s-130c-xt60",
-    "link": "rotoren=4&rahmen=geprc-mark5-frame&motor=geprc-speedx2-2107.5-1960kv&prop=gemfan-5136-3&akku=tattu-r-line-v4-1550mah-6s-130c-xt60&regler=geprc-gep-bl32-50a-4in1&gewogen_g=414&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=geprc-mark5-frame&motor=geprc-speedx2-2107.5-1960kv&prop=gemfan-5136-3&akku=tattu-r-line-v4-1550mah-6s-130c-xt60&regler=geprc-gep-bl32-50a-4in1&gewogen_g=414&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;geprc-gep-f722-bt-hd-v3-fc;GEPRC%20GEP-F722-BT-HD%20V3&extra=1;;;geprc-elrs-nano-pa100-rx;GEPRC%20ELRS%20Nano%202.4G%20PA100&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit",
     "note": "Weight without battery (GEPRC; Oscar Liang weighed 392 g). The Drone Geek: 10-12 min cruising, 6-8 min freestyle on a Tattu R-Line 1550 130C. GEPRC claims 6-8 min.",
     "source": "https://oscarliang.com/geprc-mark5/"
   },
@@ -129,7 +129,7 @@
     ],
     "flightTime_min": 20,
     "flightTimeBattery": "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60",
-    "link": "rotoren=4&rahmen=iflight-chimera9-eco&motor=iflight-xing-e-2809-800kv&prop=hqprop-9x4x3&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=721&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=iflight-chimera9-eco&motor=iflight-xing-e-2809-800kv&prop=hqprop-9x4x3&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=721&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;iflight-blitz-f7-fc;iFlight%20BLITZ%20F7%20V1.2%20(30x30)&extra=1;;;iflight-elrs-diversity-rx;iFlight%20ELRS%202.4G%20True%20Diversity&extra=1;;;iflight-blitz-whoop-1-6w-vtx;iFlight%20BLITZ%20Whoop%201.6W",
     "note": "Weight without battery (iFlight). Flight time is the iFlight hover claim on the 6S2P 8000 Li-ion (1617 g takeoff); no independent measurement. A sponsored build review reports 22 min on an unnamed 6S 4000.",
     "source": "https://shop.iflight.com/Chimera9-ECO-6S-Pro2068"
   },
@@ -143,7 +143,7 @@
     ],
     "flightTime_min": 30,
     "flightTimeBattery": "iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60",
-    "link": "rotoren=4&rahmen=iflight-helion-10&motor=iflight-xing2-3110-900kv&prop=gemfan-1050-3-cinelifter&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=1072&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=iflight-helion-10&motor=iflight-xing2-3110-900kv&prop=gemfan-1050-3-cinelifter&akku=iflight-fullsend-lr-6s-8000mah-22-2v-6s2p-li-ion-battery-xt60&regler=iflight-blitz-e55-4in1&gewogen_g=1072&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;iflight-blitz-f7-fc;iFlight%20BLITZ%20F7%20V1.2%20(30x30)&extra=1;;;iflight-elrs-diversity-rx;iFlight%20ELRS%202.4G%20True%20Diversity&extra=1;;;dji-o4-air-unit-pro;DJI%20O4%20Air%20Unit%20Pro%20(with%20camera%20module)&extra=1;;;iflight-blitz-m10-gps;iFlight%20BLITZ%20M10%20GPS%20V2%20(25x25)",
     "note": "Weight without battery (iFlight). Flight time is the iFlight hover claim on the 8000 Li-ion (26 min cruise); no independent review found. iFlight also claims 26 min hover / 23 min cruise on a 5600 LiPo.",
     "source": "https://shop.iflight.com/Helion-10-O4-6S-HD-Pro2325"
   },
@@ -159,7 +159,7 @@
     ],
     "flightTime_min": 4.25,
     "flightTimeBattery": "betafpv-lava-ii-1s-580mah-95c-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-meteor75-pro-ii-frame&motor=betafpv-1102-2026-21000kv&prop=gemfan-1811-3-45mm&akku=betafpv-lava-ii-1s-580mah-95c-battery&regler=betafpv-matrix-1s-3in1-hd-fc&gewogen_g=42.2&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-meteor75-pro-ii-frame&motor=betafpv-1102-2026-21000kv&prop=gemfan-1811-3-45mm&akku=betafpv-lava-ii-1s-580mah-95c-battery&regler=betafpv-matrix-1s-3in1-hd-fc&gewogen_g=42.2&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o4-wide-air-unit;DJI%20O4%20Wide%20Air%20Unit%20(with%20camera%20module)",
     "source": "https://oscarliang.com/betafpv-meteor75-pro-dji-o4-wide/",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 4:15 min cruise on BetaFPV LAVA II 1S 580mAh 95C at 56.3 g all-up, hover about 28 %. Seller claims 5 min."
   },
@@ -174,7 +174,7 @@
     ],
     "flightTime_min": 5.75,
     "flightTimeBattery": "betafpv-lava-1s-450mah-75c-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air75-frame&motor=betafpv-0802se-23000kv&prop=gemfan-1610-40mm&akku=betafpv-lava-1s-450mah-75c-battery&regler=betafpv-air-brushless-fc-4in1&gewogen_g=21&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-air75-frame&motor=betafpv-0802se-23000kv&prop=gemfan-1610-40mm&akku=betafpv-lava-1s-450mah-75c-battery&regler=betafpv-air-brushless-fc-4in1&gewogen_g=21&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;betafpv-elrs-lite-rx;BETAFPV%20ELRS%20Lite%202.4G&extra=1;;;betafpv-c03-camera;BetaFPV%20C03%20FPV%20Micro%20Camera",
     "source": "https://oscarliang.com/betafpv-air75/",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 5:45 min on BetaFPV LAVA 1S 450mAh 75C Battery at 33.5 g all-up, hover about 31 %. Also 6:54 min on BetaFPV LAVA 1S 550mAh 75C Battery. Seller claims 6.5 min."
   },
@@ -189,7 +189,7 @@
     ],
     "flightTime_min": 7,
     "flightTimeBattery": "betafpv-lava-4s-850mah-lipo-battery",
-    "link": "rotoren=4&rahmen=deepspace-seeker3-frame&motor=deepspace-aether-1505-4000kv&prop=hqprop-t3x3x3&akku=betafpv-lava-4s-850mah-lipo-battery&regler=hakrc-blheli32-mini-40a-4in1&gewogen_g=178&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=deepspace-seeker3-frame&motor=deepspace-aether-1505-4000kv&prop=hqprop-t3x3x3&akku=betafpv-lava-4s-850mah-lipo-battery&regler=hakrc-blheli32-mini-40a-4in1&gewogen_g=178&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;hakrc-f722-v2-fc;HAKRC%20F722%20V2&extra=1;0;;;ELRS%202.4%20GHz%20receiver%20(model%20not%20published)&extra=1;;;dji-o4-air-unit-pro;DJI%20O4%20Air%20Unit%20Pro%20(with%20camera%20module)&extra=1;0;;;M10%20GPS%20(model%20not%20published)",
     "source": "https://oscarliang.com/deepspace-seeker3/",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 7:00 min cruise on BetaFPV LAVA 4S 850mAh LiPo Battery, 6.5 A cruise. Cruise current read from the OSD with the current scale set to 275. The HAKRC 40A 4in1 is a likely match for the stock ESC, not confirmed."
   },
@@ -203,7 +203,7 @@
     ],
     "flightTime_min": 5,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&rahmen=deepspace-seeker35-frame&motor=deepspace-aether-2006-2550kv&prop=gemfan-hurricane-3630-3-t-mount&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=hakrc-blheli32-mini-40a-4in1&gewogen_g=280&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=deepspace-seeker35-frame&motor=deepspace-aether-2006-2550kv&prop=gemfan-hurricane-3630-3-t-mount&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=hakrc-blheli32-mini-40a-4in1&gewogen_g=280&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;hakrc-f722-v2-fc;HAKRC%20F722%20V2&extra=1;0;;;ELRS%202.4%20GHz%20receiver%20(model%20not%20published)&extra=1;;;dji-o4-air-unit-pro;DJI%20O4%20Air%20Unit%20Pro%20(with%20camera%20module)&extra=1;0;;;M10%20GPS%20(model%20not%20published)",
     "source": "https://oscarliang.com/deepspace-seeker35/",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 5:00 min freestyle on BetaFPV LAVA 6S 1100mAh LiPo Battery at 473 g all-up, hover about 20 %. Oscar: 16-18 min on a 6S 3000 Li-ion pack. The HAKRC 40A 4in1 is a likely match for the stock ESC, not confirmed."
   },
@@ -217,7 +217,7 @@
     ],
     "flightTime_min": 6,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&rahmen=speedybee-mario-5-dc-frame&motor=speedybee-storm-2306.5-1880kv&prop=hqprop-j40-5.1x4x3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=speedybee-bls-55a-4in1&gewogen_g=497&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=speedybee-mario-5-dc-frame&motor=speedybee-storm-2306.5-1880kv&prop=hqprop-j40-5.1x4x3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=speedybee-bls-55a-4in1&gewogen_g=497&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;speedybee-f405-v4-30x30-fc;SpeedyBee%20F405%20V4%2030x30%20Flight%20Controller&extra=1;;;betafpv-elrs-nano-rx;BETAFPV%20ELRS%20Nano%202.4G&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit",
     "source": "https://oscarliang.com/speedybee-mario-5",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 6:00 min freestyle on BetaFPV LAVA 6S 1100mAh LiPo Battery at 697 g all-up, hover about 21 %."
   },
@@ -231,7 +231,7 @@
     ],
     "flightTime_min": 5,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&rahmen=axisflying-manta5-se-frame&motor=axisflying-ae2207-v2-1960kv&prop=axisflying-manta5-se-stock-5.1x3.7x3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=axisflying-argus-eco-60a-4in1&gewogen_g=615.6&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=axisflying-manta5-se-frame&motor=axisflying-ae2207-v2-1960kv&prop=axisflying-manta5-se-stock-5.1x3.7x3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=axisflying-argus-eco-60a-4in1&gewogen_g=615.6&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;axisflying-argus-eco-f405-fc;Axisflying%20Argus%20ECO%20F405&extra=1;;;axisflying-thor-elrs-rx;Axisflying%20Thor%20ELRS%202.4G&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;153;;;GoPro%20HERO11%20Black",
     "source": "https://oscarliang.com/axisflying-manta-5-se-analog-bnf/",
     "note": "Weight as flown with a GoPro Hero 11, without battery: 807.6 g all-up minus the 192 g LAVA 6S 1100 (461.1 g dry, Oscar Liang). Oscar Liang: 5:00 min freestyle on BetaFPV LAVA 6S 1100mAh LiPo Battery at 807.6 g all-up, hover about 16 %. Flown with a GoPro Hero 11 (807.6 g all-up); the review does not say which of its packs (LAVA 6S 1100, GNB 6S 1300 LiHV) gave the 5 min."
   },
@@ -246,7 +246,7 @@
     ],
     "flightTime_min": 3,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&rahmen=geprc-vapor-d5-o4-frame&motor=geprc-speedx2-2207e-1960kv&prop=gemfan-5136-3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=geprc-taker-h60-bls-4in1&gewogen_g=488.4&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=geprc-vapor-d5-o4-frame&motor=geprc-speedx2-2207e-1960kv&prop=gemfan-5136-3&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=geprc-taker-h60-bls-4in1&gewogen_g=488.4&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;geprc-gep-f722-hd-v2-fc;GEPRC%20GEP-F722-HD%20V2&extra=1;;;geprc-elrs-nano-pa100-rx;GEPRC%20ELRS%20Nano%202.4G%20PA100&extra=1;;;dji-o4-air-unit-pro;DJI%20O4%20Air%20Unit%20Pro%20(with%20camera%20module)&extra=1;;;geprc-gep-m10-gps;GEPRC%20GEP-M10",
     "source": "https://oscarliang.com/geprc-vapor-d5-o4/",
     "note": "Weight without battery (Oscar Liang). Oscar Liang: 3:00 min freestyle on BetaFPV LAVA 6S 1100mAh LiPo Battery at 698 g all-up, hover about 19 %. Also 12:30 min long-range cruising on iFlight Fullsend 6S1P 4000mAh Li-ion (21700)."
   },
@@ -261,7 +261,7 @@
     ],
     "flightTime_min": 15,
     "flightTimeBattery": "iflight-fullsend-6s-4000mah-li-ion-xt60h",
-    "link": "rotoren=4&rahmen=iflight-nazgul-evoque-f6d-v2-frame&motor=iflight-xing2-2506-1500kv&prop=hqprop-t6x2.5x3&akku=iflight-fullsend-6s-4000mah-li-ion-xt60h&regler=iflight-blitz-mini-e55-4in1&gewogen_g=485&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&rahmen=iflight-nazgul-evoque-f6d-v2-frame&motor=iflight-xing2-2506-1500kv&prop=hqprop-t6x2.5x3&akku=iflight-fullsend-6s-4000mah-li-ion-xt60h&regler=iflight-blitz-mini-e55-4in1&gewogen_g=485&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;iflight-blitz-mini-f7-fc;iFlight%20BLITZ%20Mini%20F7%20Flight%20Controller%20(from%20E55R%20stack%20page)&extra=1;;;iflight-elrs-rx;iFlight%20ELRS%202.4G%20500mW&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;;;iflight-blitz-m10-gps;iFlight%20BLITZ%20M10%20GPS%20V2%20(25x25)",
     "source": "https://dronexl.co/2024/03/21/iflight-nazgul-evoque-f6d/",
     "note": "Weight without battery is the iFlight figure for the O4 version; the review flew the O3 version. About 15 min on the iFlight Fullsend 6S 4000 Li-ion and 4-5 min freestyle on a 6S 1300 LiPo, from an impressions review without measurements (DroneXL). Seller claims 8.5 min."
   }

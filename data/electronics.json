@@ -406,5 +406,131 @@
     "voltage": "1000 mAh LiPo / USB",
     "note": "59 g with 1000 mAh battery, antenna and case; 27 g bare board without them. Current draw not published",
     "source": "https://www.mybotshop.de/Marvelmind-Super-Beacon-868-915MHz_1"
+  },
+  {
+    "id": "iflight-blitz-f7-fc",
+    "brand": "iFlight",
+    "model": "BLITZ F7 V1.2 (30x30)",
+    "category": "fc",
+    "weight_g": 7.8,
+    "source": "https://shop.iflight.com/BLITZ-F7-Flight-Controller-Pro1692"
+  },
+  {
+    "id": "geprc-gep-f722-bt-hd-v3-fc",
+    "brand": "GEPRC",
+    "model": "GEP-F722-BT-HD V3",
+    "category": "fc",
+    "weight_g": 8.2,
+    "source": "https://www.unmannedtechshop.co.uk/products/gep-f722-bt-hd-v3-flight-controller"
+  },
+  {
+    "id": "geprc-gep-f722-hd-v2-fc",
+    "brand": "GEPRC",
+    "model": "GEP-F722-HD V2",
+    "category": "fc",
+    "weight_g": 8.1,
+    "source": "https://www.rotorama.com/product/geprc-gep-f722-hd-v2"
+  },
+  {
+    "id": "hakrc-f722-v2-fc",
+    "brand": "HAKRC",
+    "model": "F722 V2",
+    "category": "fc",
+    "weight_g": 8.5,
+    "source": "https://pyrodrone.com/products/hakrc-f722-v2-flight-controller-osd-bec-5v-3a-10v-2-5a-30x30mm"
+  },
+  {
+    "id": "axisflying-argus-eco-f405-fc",
+    "brand": "Axisflying",
+    "model": "Argus ECO F405",
+    "category": "fc",
+    "weight_g": 7,
+    "source": "https://www.racedayquads.com/products/draft-axis-flying-eco-f405-60a-stack"
+  },
+  {
+    "id": "betafpv-elrs-nano-rx",
+    "brand": "BETAFPV",
+    "model": "ELRS Nano 2.4G",
+    "category": "rx",
+    "weight_g": 0.7,
+    "note": "without antenna",
+    "source": "https://betafpv.com/products/elrs-nano-receiver"
+  },
+  {
+    "id": "betafpv-elrs-lite-rx",
+    "brand": "BETAFPV",
+    "model": "ELRS Lite 2.4G",
+    "category": "rx",
+    "weight_g": 0.47,
+    "note": "tower version, without antenna",
+    "source": "https://betafpv.com/products/elrs-nano-receiver"
+  },
+  {
+    "id": "geprc-elrs-nano-pa100-rx",
+    "brand": "GEPRC",
+    "model": "ELRS Nano 2.4G PA100",
+    "category": "rx",
+    "weight_g": 0.7,
+    "source": "https://www.rotorama.com/product/geprc-elrs-nano-pa100-2"
+  },
+  {
+    "id": "iflight-elrs-diversity-rx",
+    "brand": "iFlight",
+    "model": "ELRS 2.4G True Diversity",
+    "category": "rx",
+    "weight_g": 3.3,
+    "source": "https://shop.iflight.com/ExpressLRS-ELRS-Diversity-Receiver-Pro2159"
+  },
+  {
+    "id": "iflight-elrs-rx",
+    "brand": "iFlight",
+    "model": "ELRS 2.4G 500mW",
+    "category": "rx",
+    "weight_g": 1.5,
+    "note": "1.2-1.8 g depending on the listing",
+    "source": "https://www.progressiverc.com/products/iflight-elrs-2-4ghz-500mw-receiver"
+  },
+  {
+    "id": "axisflying-thor-elrs-rx",
+    "brand": "Axisflying",
+    "model": "Thor ELRS 2.4G",
+    "category": "rx",
+    "weight_g": 0.8,
+    "note": "2.4 g with antenna",
+    "source": "https://www.getfpv.com/axisflying-elrs-2-4ghz-radio-receiver.html"
+  },
+  {
+    "id": "hglrc-zeus-nano-350mw-vtx",
+    "brand": "HGLRC",
+    "model": "Zeus Nano 350mW",
+    "category": "vtx",
+    "weight_g": 2.4,
+    "source": "https://www.getfpv.com/fpv/video-transmitters/hglrc-zeus-nano-350mw-16mm-20mm-25-5mm-vtx.html"
+  },
+  {
+    "id": "iflight-blitz-whoop-1-6w-vtx",
+    "brand": "iFlight",
+    "model": "BLITZ Whoop 1.6W",
+    "category": "vtx",
+    "weight_g": 16.5,
+    "power_W": 7.9,
+    "note": "without antenna; 660 mA at 12 V at 1.6 W",
+    "source": "https://shop.iflight.com/Chimera9-ECO-6S-Pro2068"
+  },
+  {
+    "id": "geprc-gep-m10-gps",
+    "brand": "GEPRC",
+    "model": "GEP-M10",
+    "category": "gps",
+    "weight_g": 7.8,
+    "source": "https://www.getfpv.com/geprc-m10-gps-module.html"
+  },
+  {
+    "id": "iflight-blitz-m10-gps",
+    "brand": "iFlight",
+    "model": "BLITZ M10 GPS V2 (25x25)",
+    "category": "gps",
+    "weight_g": 16,
+    "source": "https://shop.iflight.com/BLITZ-M10-GPS-V2-Pro2124"
   }
 ]
