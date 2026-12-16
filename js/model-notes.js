@@ -68,9 +68,10 @@ const F = (() => {
     propGen: (() => {
       const pd = p(fr(i('H'), i('D'))), x = [i('h'), sup(i('h'), n(2)), r(i('h'), dot, i('c')), r(i('h'), dot, fn('ln'), p(fr(i('H'), r(n(0.45), dot, i('D')))))];
       const ex = c => r(...[[c.cf, i('c')], ...c.h.map((b, k) => [b, x[k]])].map(([b, v], k) => r(k ? o(b < 0 ? '−' : '+') : '', n(k ? Math.abs(b) : b), dot, v)));
-      const one = (name, c) => r(i(name), eq, n(c.k), dot, sup(pd, n(c.pd)), dot, sup(i('D'), n(c.D)), dot, sup(i('e'), ex(c)));
-      return m(one('TConst', PG.t), r(one('PConst', PG.p), o('/'), fn('max'), p(r(n(1), o(','), n(1.766), dot, sup(p(fr(i('D'), n(5))), n(-0.49))))),
-        r(i('h'), eq, fn('max'), p(r(n(0), o(','), fn('ln'), fr(i('D'), r(n(7), u('in'))))), sp, i('c'), eq, n(1), `<mspace width=".25em"/><mtext>${t_('carbon')}</mtext>`));
+      const one = (name, c) => r(i(name), eq, n(c.k), dot, sup(pd, n(c.pd)), dot, sup(i('D'), n(c.D)), dot, fn('exp'), p(ex(c)));
+      return m(one('TConst', PG.t), r(one('PConst', PG.p), o('/'), i('s')),
+        r(i('h'), eq, fn('max'), p(r(n(0), o(','), fn('ln'), fr(i('D'), r(n(7), u('in'))))), sp, i('s'), eq, fn('max'), p(r(n(1), o(','), n(1.766), dot, sup(p(fr(i('D'), n(5))), n(-0.49))))),
+        r(i('c'), eq, n(1), `<mspace width=".25em"/><mtext>${t_('carbon')}</mtext>`));
     })(),
     hover: m(r(i('T'), eq, fr(mg, i('N')), sp, i('P'), eq, fr(sup(i('T'), fr(n(3), n(2))), r(i('FM'), dot, sq(r(n(2), i('ρ'), i('A'))))))),
     esc: m(r(i('I', 'm'), eq, fr(i('Q'), i('K', 't')), o('+'), i('I', 0), sp, i('U', 'm'), eq, fr(i('n'), i('Kv')), o('+'), i('I', 'm'), dot, i('R')),
