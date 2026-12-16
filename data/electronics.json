@@ -192,6 +192,16 @@
     "source": "https://speedyfpv.com/products/jhemcu-rx24t-2-4ghz-micro-receiver-expresslrs-elrs"
   },
   {
+    "id": "dji-o3-air-unit",
+    "brand": "DJI",
+    "model": "O3 Air Unit",
+    "category": "vtx",
+    "weight_g": 36.4,
+    "voltage": "7.4-26.4V",
+    "note": "with camera module, without antenna (about 3 g); DJI gives no power figure",
+    "source": "https://www.dji.com/o3-air-unit/specs"
+  },
+  {
     "id": "dji-o4-air-unit-pro",
     "brand": "DJI",
     "model": "O4 Air Unit Pro (with camera module)",

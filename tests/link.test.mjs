@@ -25,3 +25,14 @@ test('old base64 link still loads', () => {
   const old = Buffer.from(JSON.stringify({ g: ['4'], env: [], parts: {} })).toString('base64');
   assert.deepEqual(fromLink(old).g, ['4']);
 });
+
+test('drone link: only the id and the changes, and back', async () => {
+  const { droneLink, expandDroneLink } = await import('../js/config.js');
+  const base = 'titel=X&rotoren=4&motor=m1&prop=p1&extra=1;;;gopro;GoPro&gewogen_g=440', defaults = { rotoren: '4', hoehe: '500' };
+  assert.equal(droneLink(base, base, 'x', defaults), 'drohne=x');
+  const changed = 'titel=X&rotoren=4&motor=m2&prop=p1&hoehe=900&gewogen_g=440';
+  const short = droneLink(changed, base, 'x', defaults);
+  assert.equal(short, 'drohne=x&motor=m2&hoehe=900&extra=');
+  const back = new URLSearchParams(expandDroneLink(short, base));
+  assert.equal(back.get('motor'), 'm2'); assert.equal(back.get('hoehe'), '900'); assert.equal(back.has('extra'), false); assert.equal(back.get('prop'), 'p1');
+});

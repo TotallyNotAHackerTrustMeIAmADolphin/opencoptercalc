@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, scalePack, partId, mergeLibrary, throttleLimit, LEGACY_COOLING } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, droneLink, expandDroneLink, scalePack, partId, mergeLibrary, throttleLimit, LEGACY_COOLING } from './config.js';
 import { resultHelp, applyFieldHelp } from './help.js';
 import { t, locale, initI18n } from './i18n.js';
 
@@ -431,8 +431,8 @@ function showDrone() {
 }
 function restore(s) {
   $('#g-title').value = s.title || '';
-  const put = (sel, v) => { if (v != null) $(sel).value = v; }; // a short link keeps the page defaults
-  if (s.g[0] != null) setSel($('#g-rotors'), s.g[0]); put('#g-coax', s.g[1]); put('#g-gear', s.g[2]); setSel($('#g-design'), s.g[3] ?? 'standard');
+  const put = (sel, v) => { $(sel).value = v ?? pageDefault($(sel)); }; // left out of the link = page default
+  setSel($('#g-rotors'), s.g[0] ?? pageDefault($('#g-rotors'))); put('#g-coax', s.g[1]); put('#g-gear', s.g[2]); setSel($('#g-design'), s.g[3] ?? 'standard');
   ['#env-elev', '#env-temp', '#env-qnh'].forEach((id, i) => put(id, s.env?.[i]));
   ['#misc-pct', '#misc-fixed'].forEach((id, i) => put(id, (s.misc || [5, ''])[i]));
   const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
@@ -440,9 +440,25 @@ function restore(s) {
   for (const card of $$('.card.part')) { const p = s.parts?.[card.dataset.kind]; if (p) card._set(p.id, p.edits); }
   showDrone(); recompute();
 }
+// share link: values at the page default stay out; a ready-made drone (title = its name) is drohne=<id> plus changes
+const LINK_INPUTS = { rotoren: '#g-rotors', anordnung: '#g-coax', getriebe: '#g-gear', bauform: '#g-design', hoehe: '#env-elev', temp: '#env-temp',
+  qnh: '#env-qnh', kleinteile_pct: '#misc-pct', kleinteile_g: '#misc-fixed', gewogen_g: '#meas-g' };
+const linkDefaults = () => Object.fromEntries(Object.entries(LINK_INPUTS).map(([k, sel]) => [k, pageDefault($(sel))]));
+const droneBase = d => toLink({ ...fromLink(d.link), title: droneName(d) }, linkDefaults());
+function currentLink() {
+  const full = toLink(snapshot(), linkDefaults()), d = findDrone($('#g-title').value);
+  return d ? droneLink(full, droneBase(d), d.id, linkDefaults()) : full;
+}
 let hashTimer;
-function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', '#' + toLink(snapshot())), 300); }
-function loadHash() { try { if (location.hash.length > 2) { restore(fromLink(location.hash.slice(1))); return true; } } catch (e) { console.warn('bad link', e); } return false; }
+function saveHash() { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', '#' + currentLink()), 300); }
+function loadHash() {
+  try {
+    if (location.hash.length > 2) {
+      let h = location.hash.slice(1); const id = new URLSearchParams(h).get('drohne'), d = id && drones.find(x => x.id === id);
+      if (d) h = expandDroneLink(h, droneBase(d));
+      restore(fromLink(h)); return true;
+    }
+  } catch (e) { console.warn('bad link', e); } return false; }
 
 function initActions() {
   $('#btn-share').onclick = async () => { saveHash(); await new Promise(r => setTimeout(r, 350)); await navigator.clipboard?.writeText(location.href); $('#btn-share').textContent = t('action.copied'); setTimeout(() => $('#btn-share').textContent = t('action.share'), 1500); };
@@ -467,7 +483,7 @@ function initActions() {
   };
   $('#g-title').addEventListener('input', showDrone);
   fillSaved();
-  const linkNow = () => location.origin + location.pathname + '#' + toLink(snapshot());
+  const linkNow = () => location.origin + location.pathname + '#' + currentLink();
   window.addEventListener('beforeprint', () => {
     const title = $('#g-title').value.trim(), a = Object.assign(document.createElement('a'), { href: linkNow(), textContent: t('print.open') });
     $('#print-link').replaceChildren(...(title ? [Object.assign(document.createElement('b'), { textContent: title }), ' · '] : []), t('print.asOf', { date: new Date().toLocaleString(locale) }), a);

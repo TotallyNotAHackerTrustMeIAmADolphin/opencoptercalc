@@ -86,7 +86,7 @@
     ],
     "flightTime_min": 4,
     "flightTimeBattery": "betafpv-lava-6s-1100mah-lipo-battery",
-    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo35-frame&motor=betafpv-lava-2006-2400kv&prop=gemfan-d90s-3-ducted&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=betafpv-f722-35a-aio-v2&gewogen_g=428&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=betafpv-pavo35-frame&motor=betafpv-lava-2006-2400kv&prop=gemfan-d90s-3-ducted&akku=betafpv-lava-6s-1100mah-lipo-battery&regler=betafpv-f722-35a-aio-v2&gewogen_g=428&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;;;gopro-hero13-black;GoPro%20HERO13%20Black",
     "note": "Weight as reviewed with a GoPro Hero 11, without battery: 620 g all-up minus the 192 g 1100 pack (274 g without GoPro). About 4 min, hover about 28 % (Oscar Liang). BetaFPV claims 10-12 min without camera.",
     "source": "https://oscarliang.com/betafpv-pavo35/"
   },
@@ -100,7 +100,7 @@
     ],
     "flightTime_min": 6,
     "flightTimeBattery": "tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec",
-    "link": "rotoren=4&bauform=ducted&rahmen=geprc-gep-cl35-v2-frame&motor=geprc-speedx2-2105.5-2650kv&prop=hqprop-dt90mmx3&akku=tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec&regler=geprc-gep-f722-45a-aio-v2&gewogen_g=440&gewogen_mit=frame+escs,extras+misc+motors+props",
+    "link": "rotoren=4&bauform=ducted&rahmen=geprc-gep-cl35-v2-frame&motor=geprc-speedx2-2105.5-2650kv&prop=hqprop-dt90mmx3&akku=tattu-r-line-version-4-0-6s-1300mah-130c-lipo-battery-with-xt60-connec&regler=geprc-gep-f722-45a-aio-v2&gewogen_g=440&gewogen_mit=frame+escs,extras+misc+motors+props&extra=1;;;dji-o3-air-unit;DJI%20O3%20Air%20Unit&extra=1;;;tbs-crossfire-nano-rx;TBS%20Crossfire%20Nano%20Rx&extra=1;;;gopro-hero13-black;GoPro%20HERO13%20Black",
     "note": "285.8 g (O3 version, GEPRC) plus about 154 g GoPro (assumed, as on the Pavo35 review). \"Up to 6 min\" with a GoPro on 6S 1300 (Oscar Liang; his text names the older 2150KV motor). GEPRC claims 5:00-8:30.",
     "source": "https://oscarliang.com/geprc-cinelog35-v2/"
   },

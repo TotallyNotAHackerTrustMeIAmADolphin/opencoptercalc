@@ -215,10 +215,11 @@ const LINK_KINDS = { frames: 'rahmen', motors: 'motor', props: 'prop', batteries
 const LINK_TOP = [['rotoren', s => s.g, 0], ['anordnung', s => s.g, 1], ['getriebe', s => s.g, 2], ['bauform', s => s.g, 3],
   ['hoehe', s => s.env, 0], ['temp', s => s.env, 1], ['qnh', s => s.env, 2], ['kleinteile_pct', s => s.misc, 0], ['kleinteile_g', s => s.misc, 1], ['gewogen_g', s => s.meas, 0]];
 
-export function toLink(s) {
+// defaults: page default per LINK_TOP key; values equal to it stay out of the link
+export function toLink(s, defaults = {}) {
   const q = new URLSearchParams();
   if (s.title) q.set('titel', s.title);
-  for (const [k, get, i] of LINK_TOP) { const v = get(s)?.[i]; if (v != null && v !== '') q.set(k, v); }
+  for (const [k, get, i] of LINK_TOP) { const v = get(s)?.[i]; if (v != null && v !== '' && String(v) !== String(defaults[k] ?? '')) q.set(k, v); }
   if (s.meas?.[0]) q.set('gewogen_mit', s.meas[1].join('+'));
   for (const e of s.extras || []) q.append('extra', [e.qty, e.weight_g ?? '', e.current_A ?? (e.power_W ? e.power_W + 'W' : ''), e.id ?? '', e.name].join(';'));
   for (const [kind, p] of Object.entries(s.parts || {})) {
@@ -226,8 +227,28 @@ export function toLink(s) {
     if (p.id) q.set(k, p.id);
     for (const [f, v] of Object.entries(p.edits || {})) if (v != null && v !== '') q.set(`${k}.${f}`, v);
   }
-  // spaces as %20: a literal '+' means '+' in these links (gewogen_mit groups)
-  return q.toString().replace(/\+/g, '%20').replace(/%2C/g, ',').replace(/%2B/g, '+');
+  return linkText(q);
+}
+// spaces as %20: a literal '+' means '+' in these links (gewogen_mit groups)
+const linkText = q => q.toString().replace(/\+/g, '%20').replace(/%2C/g, ',').replace(/%2B/g, '+');
+const linkParams = hash => new URLSearchParams(hash.replace(/\+/g, '%2B'));
+
+// A link to a ready-made drone says drohne=<id> plus what differs from the drone's own link (base).
+// A key the drone has but the link drops is written empty (extra=, motor.kv=). defaults as in toLink.
+export function droneLink(link, base, id, defaults = {}) {
+  const a = linkParams(link), b = linkParams(base), q = new URLSearchParams({ drohne: id });
+  for (const k of new Set([...a.keys(), ...b.keys()])) {
+    const va = a.getAll(k), vb = b.getAll(k), d = k in defaults ? [String(defaults[k])] : [];
+    if (JSON.stringify(va.length ? va : d) === JSON.stringify(vb.length ? vb : d)) continue;
+    if (va.length) for (const v of va) q.append(k, v); else q.append(k, '');
+  }
+  return linkText(q);
+}
+// The reverse: the drone's link (base) with the keys of link put over it; an empty value removes the key.
+export function expandDroneLink(link, base) {
+  const a = linkParams(link), q = linkParams(base);
+  for (const k of new Set(a.keys())) { if (k === 'drohne') continue; q.delete(k); for (const v of a.getAll(k)) if (v !== '') q.append(k, v); }
+  return linkText(q);
 }
 
 // Cooling used to be stored with German values; links made before the switch to English still carry them.
