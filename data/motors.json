@@ -4244,14 +4244,17 @@
   {
     "id": "hobbywing-xrotor-x15-18s-45kv",
     "brand": "Hobbywing",
-    "model": "XRotor X15 power system (18S) (complete power system, weight incl. ESC and prop)",
+    "model": "XRotor X15 power system (18S) (weight incl. ESC, prop separate: MFP 63x24)",
     "kv": 45,
-    "weight_g": 5908,
+    "io_A": 3.64,
+    "io_V": 10,
+    "rm_ohm": 0.008,
+    "weight_g": 4718,
     "maxCurrent_A": 300,
     "maxPower_W": 13608,
     "stator": "156x23",
     "cells": "18S",
-    "note": "weight_g is whole power system incl. prop (MFP 63x24). Max thrust 72 kg/rotor at 69 V; recommended 32.5-37.5 kg/rotor. Load table 100 %: 197.1 A, 13608 W in, 2358 rpm. maxCurrent_A = max allowable current, maxPower_W = input power at 100 % from the load table. Rated output (max continuous) 4400 W is not a full-throttle limit.",
+    "note": "weight_g = whole power system 5908 g minus the MFP 63x24 prop (1190 g incl. adapter); ESC is built in. io_A and rm_ohm are estimates for the 5908 g system (Hobbywing publishes none), kept so the MFP 63x24 fit stays valid. Max thrust 72 kg/rotor at 69 V; recommended 32.5-37.5 kg/rotor. Load table 100 %: 197.1 A, 13608 W in, 2358 rpm. maxCurrent_A = max allowable current, maxPower_W = input power at 100 % from the load table. Rated output (max continuous) 4400 W is not a full-throttle limit.",
     "source": "https://www.hobbywing.com/en/products/xrotorx15"
   },
   {
