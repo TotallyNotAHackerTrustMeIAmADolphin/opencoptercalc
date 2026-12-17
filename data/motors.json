@@ -4206,6 +4206,7 @@
   },
   {
     "id": "hobbywing-h15md-plus-31kv",
+    "coax": true,
     "brand": "Hobbywing",
     "model": "H15MD Plus motor (coax system, per motor)",
     "kv": 31,
@@ -4219,6 +4220,7 @@
   },
   {
     "id": "hobbywing-h15md-45kv",
+    "coax": true,
     "brand": "Hobbywing",
     "model": "H15MD motor 15623-45KV (coax system, per motor)",
     "kv": 45,
@@ -4231,6 +4233,7 @@
   },
   {
     "id": "hobbywing-h15md-35kv",
+    "coax": true,
     "brand": "Hobbywing",
     "model": "H15MD motor 15623-35KV (coax system, per motor)",
     "kv": 35,

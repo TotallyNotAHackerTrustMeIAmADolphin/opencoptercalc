@@ -236,6 +236,9 @@ function matchAll(kind) {
 
 function recompute() {
   if (!db.motors) return;
+  // A coax-only motor system (H15MD: one entry = one motor of a coax pair) forces the coaxial layout; any other motor can be used in both.
+  const coaxOnly = !!state.parts.motors?.base?.coax, flat = $('#g-coax').querySelector('option[value="flat"]');
+  flat.disabled = coaxOnly; if (coaxOnly) $('#g-coax').value = 'coax';
   const rotLabel = $('#g-rotors').closest('label').firstElementChild;
   rotLabel.dataset.i18n = motorsPerAxis() > 1 ? 'general.axes' : 'general.rotors'; rotLabel.textContent = t(rotLabel.dataset.i18n);
   const v = collect();
