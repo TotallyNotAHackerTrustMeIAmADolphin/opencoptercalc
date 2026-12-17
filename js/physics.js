@@ -31,7 +31,7 @@ export const K = {
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   startSoc: { full: 1, normal: 0.8, low: 0.5 }, // charge state field: state of charge at take-off
-  cutoffV: { LiPo: 3.3, LiHV: 3.4, 'Li-Ion': 2.8 }, // landing floor: cell voltage under load (PX4 docs: 3.5 V LiPo / 2.7 V Li-ion "real minimum")
+  cutoffV: { LiPo: 3.3, LiHV: 3.4, 'Li-Ion': 2.8 }, // landing floor: cell voltage under load (PX4 docs 3.5 V LiPo / 2.7 V Li-ion; Tattu lands at 3.6 and forces landing at 3.55 V/cell, but at moderate load; 3.5 cut mixed times of racing quads by 25 %)
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
@@ -76,8 +76,14 @@ function capDerate(tC) {
 }
 const riTemp = tC => Math.min(5, Math.max(0.7, Math.exp(20000 / 8.314 * (1 / (tC + 273.15) - 1 / 298.15))));
 
-// Relative series resistance vs. SoC (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 3), used for all chemistries.
-const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
+// Relative series resistance vs. SoC: "bathtub". Measured Samsung 50E 1 s pulse (Zenodo 10891871): 10 % 1.32, 20 % 1.06, 100 % 1.09 of the 50 % value;
+// PyBaMM Chen2020: 100 % 1.27, 10 % 1.27, 5 % 1.42; the very low end follows Chen & Rincón-Mora 2006 (3.1 at 0 %). Research: issue #6.
+const R_SOC = [[0, 3.1], [.05, 1.5], [.1, 1.3], [.2, 1.07], [.3, 1], [.9, 1], [1, 1.15]];
+function cellRRel(s) {
+  s = Math.min(1, Math.max(0, s));
+  let i = 1; while (R_SOC[i][0] < s) i++;
+  return R_SOC[i - 1][1] + (R_SOC[i][1] - R_SOC[i - 1][1]) * (s - R_SOC[i - 1][0]) / (R_SOC[i][0] - R_SOC[i - 1][0]);
+}
 
 // German keys: values of links and configs saved before the switch to English.
 export const COOLING = { 'very good': 0.75, good: 1.0, medium: 1.25, poor: 1.6, bad: 2.0, 'sehr gut': 0.75, gut: 1.0, mittel: 1.25, gering: 1.6, schlecht: 2.0 };
