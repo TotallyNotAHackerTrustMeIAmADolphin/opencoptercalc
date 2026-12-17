@@ -106,6 +106,7 @@ function initPartCards() {
         if (!keepEdits) inp.value = base[f] ?? pageDefault(inp);
         inp.classList.remove('edited'); inp._own = false;
       }
+      if (kind === 'batteries') for (const [f, st] of [['cells_s', base.cells_s], ['cells_p', base.cells_p]]) { const i = $(`[data-f="${f}"]`, card); i.step = i.min = st || 1; } // arrows move in whole packs
       src.innerHTML = !p ? (keepEdits ? t('src.ownValues') : '') : t('src.source', { link: p.source ? `<a href="${p.source}" target="_blank" rel="noopener">${t('src.manufacturer')}</a>` : t('src.none') }) + (p.custom ? t('src.ownPart') : '') + (kind === 'motors' && (p.io_A == null || p.rm_ohm == null) ? ` · <span class="tag est">${t('src.ioRmEstimated')}</span> ${t('src.fromKvWeight')}` : '');
       recompute();
     };
