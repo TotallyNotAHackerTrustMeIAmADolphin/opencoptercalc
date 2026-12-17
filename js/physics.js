@@ -67,7 +67,7 @@ function socAt(v, chem, vFull) {
 // Cold battery (pack at air temperature; no self-heating). Capacity: share of the 25 °C capacity at ~1C, points from the Samsung 50E datasheet
 // (-10 °C 70 %, 40 °C 97 %) and LG M50 energy (0 °C 80 %), -20 °C extrapolated, full from 15 °C (Sandia optimum, DJI); LiPo/semi-solid have no data, same curve. Resistance: Arrhenius,
 // Ea 20 kJ/mol (Argonne, Ni-rich cathodes, coin cells), clamped. Research: issue #6.
-const CAP_T = [[-20, .55], [-10, .7], [0, .8], [15, 1], [40, .97]];
+const CAP_T = [[-20, .55], [-10, .7], [0, .8], [15, 1], [25, 1], [40, .97]];
 function capDerate(tC) {
   if (tC <= CAP_T[0][0]) return CAP_T[0][1];
   let i = 1; while (i < CAP_T.length - 1 && CAP_T[i][0] < tC) i++;
