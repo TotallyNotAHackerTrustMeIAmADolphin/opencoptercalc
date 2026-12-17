@@ -139,6 +139,8 @@ export function simulate(cfg, k = K) {
   const soc0 = typeof b.chargeState === 'number' ? socAt(b.chargeState, chem, vFull) // number = own rest voltage per cell
     : k.startSoc[b.chargeState] ?? 1;
   const voc = S * cellOcv(soc0, chem, vFull);
+  // Thrust, throttle and currents are evaluated at the nominal pack voltage (typical mid-flight), not at the start voltage; the discharge simulation starts at voc.
+  const vRef = S * (b.cellV ?? 3.7);
   const tPack = cfg.env?.tempC ?? 25;
   const riPack = b.cellRi_ohm * S / P * riTemp(tPack);
   const capNom = b.cellCap_mAh * P / 1000, capAh = capNom * capDerate(tPack);
@@ -160,10 +162,10 @@ export function simulate(cfg, k = K) {
   // Full-throttle point: all motors at the same current, battery sags under total load.
   function fullThrottle(c = pc.stat) {
     const de = 1 - dl; // battery current = de * motor current
-    const current = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
-    const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * voc);
+    const current = rpm => (de * (vRef - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
+    const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * vRef);
     const Imotor = current(rpm), I = de * Imotor;
-    const vBat = voc - riPack * (rot * I + iAcc);
+    const vBat = vRef - riPack * (rot * I + iAcc);
     const vEsc = vBat - I * rEsc;
     const pout = propPower(rpm, c);
     const pin = vEsc * I;
@@ -175,11 +177,11 @@ export function simulate(cfg, k = K) {
   function partLoad(rpm, pout) {
     const Im = pout / (2 * Math.PI * rpm / 60) / kt + io(rpm);
     const vm = rpm / m.kv + Im * R;
-    let vIn = voc, d = 1, Ibat = Im;
+    let vIn = vRef, d = 1, Ibat = Im;
     for (let i = 0; i < 50; i++) {
       d = vm / vIn; // effective duty; the throttle returned below inverts dutyLoss
       Ibat = d * Im;
-      vIn = voc - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
+      vIn = vRef - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
     }
     const pin = vIn * Ibat;
     const throttle = d < 1 - dl ? solve(x => effDuty(x) - d, 0, 1) : d / (1 - dl);
@@ -193,8 +195,8 @@ export function simulate(cfg, k = K) {
   const curve = [];
   for (let d = 0.1; d <= 1.0001; d += 0.05) {
     const de = effDuty(d);
-    const Im = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (riPack * rot + rEsc));
-    const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * voc * d);
+    const Im = rpm => (de * (vRef - riPack * iAcc) - rpm / m.kv) / (R + de * de * (riPack * rot + rEsc));
+    const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * vRef * d);
     const Ibat = de * Im(rpm), pout = propPower(rpm, pc.stat);
     curve.push({ throttle: d, rpm, thrust_g: propThrust(rpm, pc.stat) / G * 1000, Itotal: Ibat * rot + iAcc, Imotor: Im(rpm), pout });
   }
@@ -209,9 +211,9 @@ export function simulate(cfg, k = K) {
   hover.feasible = hover.throttle <= 1 && hoverRpm < max.rpm;
 
   // Best-efficiency point at full voltage: I_opt = sqrt(V*Io/R).
-  let opt = { I: Math.sqrt(voc * m.io * k.ioFactor / R) };
+  let opt = { I: Math.sqrt(vRef * m.io * k.ioFactor / R) };
   for (let i = 0; i < 30; i++) {
-    const v = voc - riPack * (rot * opt.I + iAcc) - rEsc * opt.I;
+    const v = vRef - riPack * (rot * opt.I + iAcc) - rEsc * opt.I;
     const rpm = m.kv * (v - opt.I * R);
     opt = { I: Math.sqrt(v * io(rpm) / R), v, rpm };
   }
@@ -276,7 +278,7 @@ export function simulate(cfg, k = K) {
   // Power = pack voltage x current at the start of the flight, so the time follows the OCV curve and Ri(SoC) rather than one snapshot.
   const cutoff = k.cutoffV[chem] ?? 3.3;
   function discharge(I0) {
-    const pTerm = (voc - riPack * I0) * I0, ds = 0.002, used = b.maxDischarge ?? 0.85;
+    const pTerm = (vRef - riPack * I0) * I0, ds = 0.002, used = b.maxDischarge ?? 0.85;
     let soc = soc0, h = 0, v = voc, I = I0, n = 0, limit = 'discharge'; const trace = [];
     for (; soc0 - soc < used; soc -= ds) {
       const ocv = S * cellOcv(soc, chem, vFull), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
