@@ -2821,12 +2821,12 @@
     "capacity_mAh": 30000,
     "c_cont": 9,
     "c_burst": 11.7,
-    "weight_g": 14300,
+    "weight_g": 14800,
     "cellVoltage_nom": 3.8,
     "connector": "ACES 59615-0149D001",
     "droneCAN": true,
-    "source": "https://genstattu.com/tattu-4-0-30000mah-68-4v-18s1p-35c-lipo-smart-battery-pack-with-aces-plug/",
-    "note": "270 A / 350 A ≤3 s; ±350 g"
+    "source": "https://gensace.de/de/collections/18s-lipo-battery",
+    "note": "270 A cont / 360 A <=3 s; 2052 Wh; +-350 g; gensace.de EUR 1427.93 (out of stock when checked)"
   },
   {
     "id": "tattu-tattu-4.0-35000mah-18s-68.4v-35c-aces-ta4t35k18s35ahv",
@@ -2916,11 +2916,15 @@
     "cells_s": 18,
     "cells_p": 1,
     "capacity_mAh": 45000,
-    "c_cont": 9,
+    "c_cont": 9.3,
     "weight_g": 19800,
-    "connector": "500A gold-plated",
-    "source": "https://www.grepow.com/uav-battery/tattu-5-0-18s-35c-smart-uav-battery.html",
-    "note": "420 A max; voltage and chemistry not stated"
+    "connector": "ACES",
+    "source": "https://gensace.de/de/collections/18s-lipo-battery",
+    "note": "420 A cont / 675 A peak; 3078 Wh; >1000 cycles; 356x310x149 mm; gensace.de EUR 2154.73 (out of stock when checked)",
+    "chemistry": "LiHV",
+    "cellVoltage_nom": 3.8,
+    "droneCAN": true,
+    "c_burst": 15
   },
   {
     "id": "tattu-tattu-5.0-34ah-18s",
@@ -2931,9 +2935,13 @@
     "capacity_mAh": 34000,
     "c_cont": 12,
     "weight_g": 15200,
-    "connector": "500A gold-plated",
-    "source": "https://www.grepow.com/uav-battery/tattu-5-0-18s-35c-smart-uav-battery.html",
-    "note": "408 A max; voltage and chemistry not stated"
+    "connector": "ACES",
+    "source": "https://gensace.de/de/collections/18s-lipo-battery",
+    "note": "408 A cont / 510 A peak; 2325.6 Wh; >1000 cycles; 347x273.5x117.5 mm; gensace.de EUR 1636.76 (out of stock when checked)",
+    "chemistry": "LiHV",
+    "cellVoltage_nom": 3.8,
+    "droneCAN": true,
+    "c_burst": 15
   },
   {
     "id": "tattu-tattu-5.0-20ah-18s",
