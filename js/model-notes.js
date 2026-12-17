@@ -4,6 +4,7 @@ import { t, locale } from './i18n.js';
 
 export const DEFAULTS = {
   cellVoltage: { LiPo: 3.7, LiHV: 3.8, 'Li-Ion': 3.6 },
+  cellVoltageFull: { LiPo: 4.2, LiHV: 4.35, 'Li-Ion': 4.2 }, // charge end voltage: charge state "full"
   // Classic 450 quad; pick by predicate so new parts in the DB don't hijack the example.
   example(db) {
     const find = (kind, ok) => (db[kind].find(ok) || db[kind][0])?.id;

@@ -449,7 +449,7 @@ If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and mo
 <p>Temperature from air temperature, power loss P<sub>V</sub> and thermal resistance R<sub>th</sub> (k<sub>c</sub> = cooling factor):</p>
 {f_temp}
 <h3>6. Battery</h3>
-<p>Open-circuit voltage per cell: full {ocvFull} V, normal {ocvNormal} V, low {ocvLow} V (relative to 3.7 V nominal).
+<p>Open-circuit voltage per cell: full = charge end voltage (LiPo and Li-ion 4.2 V, LiHV 4.35 V), normal {ocvNormal} V, low {ocvLow} V (relative to 3.7 V nominal).
 Flight time from usable capacity (max. discharge) and current. Mixed: hover current + {mixPct} % of the reserve up to full throttle.
 If the internal resistance is missing, it is estimated from the cell capacity C<sub>cell</sub> [mAh] (LiPo, Li-Ion round cells):</p>
 {f_batt}

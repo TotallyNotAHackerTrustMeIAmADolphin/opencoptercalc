@@ -448,7 +448,7 @@ Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g
 <p>Temperatur aus Lufttemperatur, Verlustleistung P<sub>V</sub> und Wärmewiderstand R<sub>th</sub> (k<sub>K</sub> = Kühlfaktor):</p>
 {f_temp}
 <h3>6. Akku</h3>
-<p>Leerlaufspannung je Zelle: voll {ocvFull} V, normal {ocvNormal} V, tief {ocvLow} V (bezogen auf 3,7 V Nennspannung).
+<p>Leerlaufspannung je Zelle: voll = Ladeschlussspannung (LiPo und Li-Ion 4,2 V, LiHV 4,35 V), normal {ocvNormal} V, tief {ocvLow} V (bezogen auf 3,7 V Nennspannung).
 Flugzeit aus nutzbarer Kapazität (max. Entladung) und Strom. Gemischt: Schwebestrom + {mixPct} % der Reserve bis Vollgas.
 Fehlt der Innenwiderstand, wird er aus der Zellkapazität C<sub>Zelle</sub> [mAh] geschätzt (LiPo, Li-Ion-Rundzellen):</p>
 {f_batt}

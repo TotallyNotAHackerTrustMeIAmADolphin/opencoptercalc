@@ -30,7 +30,7 @@ export const K = {
   dutyExp: 3,
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
-  cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
+  cellOcv: { full: 4.2, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo; full is the charge end voltage
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
@@ -98,7 +98,9 @@ export function simulate(cfg, k = K) {
   if (cfg.design === 'ducted') pc = { ...pc, fm: pc.fm / k.ductPower, stat: { ct: pc.stat.ct * k.ductPower ** (-2 / 3), cp: pc.stat.cp } }; // same mechanism, other way round
 
   const S = b.S, P = b.P || 1;
-  const voc = S * (typeof b.chargeState === 'number' ? b.chargeState : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7)); // number = own rest voltage per cell
+  const voc = S * (typeof b.chargeState === 'number' ? b.chargeState // number = own rest voltage per cell
+    : b.chargeState === 'full' && b.cellVfull ? b.cellVfull // charge end voltage of the chemistry
+    : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7));
   const riPack = b.cellRi_ohm * S / P;
   const capAh = b.cellCap_mAh * P / 1000;
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
