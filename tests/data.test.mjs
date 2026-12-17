@@ -51,3 +51,13 @@ test('props with a measured fit reproduce their source static Ct/Cp', async () =
   assert.ok(Math.abs(s.ct - 0.1281) < 0.001 && Math.abs(s.cp - 0.0522) < 0.001, JSON.stringify(s));
   for (const x of props.filter(x => x.pConst != null)) assert.ok(/^https:\/\//.test(x.fitSource), x.id);
 });
+
+import { sameSystem } from '../js/config.js';
+test('H15 power systems: ESC fits both, props only their own, other parts have no system', () => {
+  const get = (k, id) => JSON.parse(readFileSync(new URL(`../data/${k}.json`, import.meta.url), 'utf8')).find(p => p.id === id);
+  const plus = get('motors', 'hobbywing-h15md-plus-31kv'), old = get('motors', 'hobbywing-h15md-45kv'), esc = get('escs', 'hobbywing-h15md-24s-esc');
+  assert.ok(sameSystem(plus, esc) && sameSystem(old, esc));
+  assert.ok(sameSystem(plus, get('props', 'hobbywing-msc-73x21')) && !sameSystem(plus, get('props', 'hobbywing-msc-64x23')));
+  assert.ok(!sameSystem(plus, get('escs', 'hobbywing-h15md-18s-esc')));
+  assert.ok(!sameSystem(plus, get('props', 'hqprop-8x5x2-light-grey-pc')));
+});

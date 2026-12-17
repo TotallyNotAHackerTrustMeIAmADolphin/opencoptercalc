@@ -1,6 +1,6 @@
 import { simulate } from './physics.js';
 import { DEFAULTS, aboutHtml } from './model-notes.js';
-import { KINDS, fmt, partDefaults, evaluate, matchPart, toLink, fromLink, droneLink, expandDroneLink, scalePack, partId, mergeLibrary, throttleLimit, LEGACY_COOLING } from './config.js';
+import { KINDS, fmt, partDefaults, evaluate, matchPart, sameSystem, toLink, fromLink, droneLink, expandDroneLink, scalePack, partId, mergeLibrary, throttleLimit, LEGACY_COOLING } from './config.js';
 import { resultHelp, applyFieldHelp } from './help.js';
 import { t, locale, initI18n } from './i18n.js';
 
@@ -51,7 +51,9 @@ function makePicker(container, kind, onPick, customLabel = t('picker.ownValues')
     if (fit && onlyFit) found = found.filter(p => fit.get(p)?.ok).sort((a, b) => fit.get(b).min - fit.get(a).min);
     items = [null, ...found];
     hi = Math.min(hi, items.length - 1);
-    const tag = p => { const r = fit?.get(p); return r ? ` <span class="fit ${r.ok ? 'ok' : 'bad'}">${fmt(r.min, 0)} min · ${fmt(r.tw, 1)}:1</span>` : ''; };
+    const others = ['motors', 'props', 'escs'].filter(k => k !== kind).map(k => findPart(k, state.parts[k]?.id)).filter(o => o?.system); // tag only when it fits every chosen system part
+    const mate = p => p.system && others.length && others.every(o => sameSystem(p, o));
+    const tag = p => { const r = fit?.get(p); return (mate(p) ? ` <span class="fit ok">${t('picker.sameSystem')}</span>` : '') + (r ? ` <span class="fit ${r.ok ? 'ok' : 'bad'}">${fmt(r.min, 0)} min · ${fmt(r.tw, 1)}:1</span>` : ''); };
     list.innerHTML = (fit ? `<div class="fit-toggle" data-t>${onlyFit ? '☑' : '☐'} ${t('picker.onlyFit')}</div>` : '')
       + items.map((p, i) => `<div class="${i === hi ? 'hi' : ''}${p ? '' : ' custom'}" data-i="${i}">${p ? label(p) + tag(p) : customLabel}</div>`).join('')
       + (items.length === 1 ? `<div class="none">${t('picker.noMatch')}</div>` : '');
