@@ -30,7 +30,11 @@ export const K = {
   dutyExp: 3,
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
-  cellOcv: { full: 4.0, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo
+  startSoc: { full: 1, normal: 0.8, low: 0.5 }, // charge state field: state of charge at take-off
+  cutoffV: { LiPo: 3.3, LiHV: 3.4, 'Li-Ion': 2.8 }, // landing floor: cell voltage under load (PX4 docs 3.5 V LiPo / 2.7 V Li-ion; Tattu lands at 3.6 and forces landing at 3.55 V/cell, but at moderate load; 3.5 cut mixed times of racing quads by 25 %)
+  packCp: 1000,       // pack specific heat J/(kg K) (cylindrical cell packs 900-1100, assumed)
+  packH: 15,          // convection coefficient W/(m^2 K) in propwash (10 still air .. 30 strong flow, assumed: no source found)
+  packDensity: 2500,  // pack density kg/m^3 for the surface area estimate
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
@@ -43,10 +47,46 @@ export const K = {
   profileK: 4.65,     // profile power grows with (1 + profileK·mu^2)
 };
 
-// LiPo cell open-circuit voltage and relative series resistance vs. state of charge
-// (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 2 and 3).
-const cellOcv = s => -1.031 * Math.exp(-35 * s) + 3.685 + 0.2156 * s - 0.1178 * s * s + 0.3201 * s ** 3;
-const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
+// Open-circuit cell voltage vs. state of charge [SoC, V], linear between points.
+// Li-Ion: LG M50 NMC/graphite-SiOx, electrode OCPs of Chen et al. 2020 (PyBaMM), 0 % pinned to 2.5 V. LiPo: LiCoO2/graphite, Ramadass 2004 fit
+// (cylindrical cell, not pouch data). LiHV (no data found): LiPo curve stretched from 3.0 V to the 4.35 V charge end voltage. Research: issue #6.
+const OCV = {
+  'Li-Ion': [[0, 2.5], [.05, 3.109], [.1, 3.296], [.2, 3.485], [.3, 3.581], [.4, 3.667], [.5, 3.751], [.6, 3.841], [.7, 3.948], [.8, 4.042], [.9, 4.097], [.95, 4.124], [1, 4.2]],
+  LiPo: [[0, 2.8], [.1, 3.595], [.2, 3.706], [.3, 3.752], [.4, 3.788], [.5, 3.827], [.6, 3.874], [.7, 3.93], [.8, 3.998], [.9, 4.08], [1, 4.2]],
+};
+const ocvTab = chem => OCV[chem] || OCV.LiPo;
+function cellOcv(s, chem, vFull = 4.2) {
+  const t = ocvTab(chem); s = Math.min(1, Math.max(0, s));
+  let i = 1; while (t[i][0] < s) i++;
+  const v = t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (s - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+  return chem === 'LiHV' ? 3 + (v - 3) * (vFull - 3) / 1.2 : v;
+}
+// State of charge at a given rest voltage (inverse of cellOcv; the curve is monotonic).
+function socAt(v, chem, vFull) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cellOcv(m, chem, vFull) < v) lo = m; else hi = m; }
+  return lo;
+}
+// Cold battery (pack at air temperature; no self-heating). Capacity: share of the 25 °C capacity at ~1C, points from the Samsung 50E datasheet
+// (-10 °C 70 %, 40 °C 97 %) and LG M50 energy (0 °C 80 %), -20 °C extrapolated, full from 15 °C (Sandia optimum, DJI); LiPo/semi-solid have no data, same curve. Resistance: Arrhenius,
+// Ea 20 kJ/mol (Argonne, Ni-rich cathodes, coin cells), clamped. Research: issue #6.
+const CAP_T = [[-20, .55], [-10, .7], [0, .8], [15, 1], [25, 1], [40, .97]];
+function capDerate(tC) {
+  if (tC <= CAP_T[0][0]) return CAP_T[0][1];
+  let i = 1; while (i < CAP_T.length - 1 && CAP_T[i][0] < tC) i++;
+  const [t0, c0] = CAP_T[i - 1], [t1, c1] = CAP_T[i];
+  return tC >= t1 ? c1 : c0 + (c1 - c0) * (tC - t0) / (t1 - t0);
+}
+const riTemp = tC => Math.min(5, Math.max(0.7, Math.exp(20000 / 8.314 * (1 / (tC + 273.15) - 1 / 298.15))));
+
+// Relative series resistance vs. SoC: "bathtub". Measured Samsung 50E 1 s pulse (Zenodo 10891871): 10 % 1.32, 20 % 1.06, 100 % 1.09 of the 50 % value;
+// PyBaMM Chen2020: 100 % 1.27, 10 % 1.27, 5 % 1.42; the very low end follows Chen & Rincón-Mora 2006 (3.1 at 0 %). Research: issue #6.
+const R_SOC = [[0, 3.1], [.05, 1.5], [.1, 1.3], [.2, 1.07], [.3, 1], [.9, 1], [1, 1.15]];
+function cellRRel(s) {
+  s = Math.min(1, Math.max(0, s));
+  let i = 1; while (R_SOC[i][0] < s) i++;
+  return R_SOC[i - 1][1] + (R_SOC[i][1] - R_SOC[i - 1][1]) * (s - R_SOC[i - 1][0]) / (R_SOC[i][0] - R_SOC[i - 1][0]);
+}
 
 // German keys: values of links and configs saved before the switch to English.
 export const COOLING = { 'very good': 0.75, good: 1.0, medium: 1.25, poor: 1.6, bad: 2.0, 'sehr gut': 0.75, gut: 1.0, mittel: 1.25, gering: 1.6, schlecht: 2.0 };
@@ -79,7 +119,7 @@ function solve(f, lo, hi, it = 80) {
  * cfg = {
  *   auw_g, rotors, coax,
  *   env: { elevation, tempC, qnh },
- *   battery: { S, P, cellCap_mAh, cellRi_ohm, cellV, cCont, cMax, chargeState, maxDischarge },
+ *   battery: { S, P, cellCap_mAh, cellRi_ohm, cellV, chemistry, cellVfull, cCont, cMax, chargeState, maxDischarge },
  *   esc: { ri_ohm, contCurrent_A },
  *   motor: { kv, io, ioV, rm, weight_g, maxCurrent_A, maxPower_W, cooling },
  *   prop: { diameter, pitch, blades, pConst, tConst }, gear,
@@ -98,9 +138,15 @@ export function simulate(cfg, k = K) {
   if (cfg.design === 'ducted') pc = { ...pc, fm: pc.fm / k.ductPower, stat: { ct: pc.stat.ct * k.ductPower ** (-2 / 3), cp: pc.stat.cp } }; // same mechanism, other way round
 
   const S = b.S, P = b.P || 1;
-  const voc = S * (typeof b.chargeState === 'number' ? b.chargeState : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7)); // number = own rest voltage per cell
-  const riPack = b.cellRi_ohm * S / P;
-  const capAh = b.cellCap_mAh * P / 1000;
+  const chem = b.chemistry, vFull = b.cellVfull ?? 4.2;
+  const soc0 = typeof b.chargeState === 'number' ? socAt(b.chargeState, chem, vFull) // number = own rest voltage per cell
+    : k.startSoc[b.chargeState] ?? 1;
+  const voc = S * cellOcv(soc0, chem, vFull);
+  // Thrust, throttle and currents are evaluated at the nominal pack voltage (typical mid-flight), not at the start voltage; the discharge simulation starts at voc.
+  const vRef = S * (b.cellV ?? 3.7);
+  const tPack = cfg.env?.tempC ?? 25;
+  const riPack0 = b.cellRi_ohm * S / P, riPack = riPack0 * riTemp(tPack);
+  const capNom = b.cellCap_mAh * P / 1000, capAh = capNom * capDerate(tPack);
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
   const rEsc = esc.ri_ohm;
   const R = m.rm * k.rmFactor;
@@ -119,10 +165,10 @@ export function simulate(cfg, k = K) {
   // Full-throttle point: all motors at the same current, battery sags under total load.
   function fullThrottle(c = pc.stat) {
     const de = 1 - dl; // battery current = de * motor current
-    const current = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
-    const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * voc);
+    const current = rpm => (de * (vRef - riPack * iAcc) - rpm / m.kv) / (R + de * de * (rEsc + riPack * rot));
+    const rpm = solve(r => kt * (current(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, c), 1, m.kv * vRef);
     const Imotor = current(rpm), I = de * Imotor;
-    const vBat = voc - riPack * (rot * I + iAcc);
+    const vBat = vRef - riPack * (rot * I + iAcc);
     const vEsc = vBat - I * rEsc;
     const pout = propPower(rpm, c);
     const pin = vEsc * I;
@@ -134,11 +180,11 @@ export function simulate(cfg, k = K) {
   function partLoad(rpm, pout) {
     const Im = pout / (2 * Math.PI * rpm / 60) / kt + io(rpm);
     const vm = rpm / m.kv + Im * R;
-    let vIn = voc, d = 1, Ibat = Im;
+    let vIn = vRef, d = 1, Ibat = Im;
     for (let i = 0; i < 50; i++) {
       d = vm / vIn; // effective duty; the throttle returned below inverts dutyLoss
       Ibat = d * Im;
-      vIn = voc - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
+      vIn = vRef - riPack * (rot * Ibat + iAcc) - rEsc * Ibat;
     }
     const pin = vIn * Ibat;
     const throttle = d < 1 - dl ? solve(x => effDuty(x) - d, 0, 1) : d / (1 - dl);
@@ -152,8 +198,8 @@ export function simulate(cfg, k = K) {
   const curve = [];
   for (let d = 0.1; d <= 1.0001; d += 0.05) {
     const de = effDuty(d);
-    const Im = rpm => (de * (voc - riPack * iAcc) - rpm / m.kv) / (R + de * de * (riPack * rot + rEsc));
-    const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * voc * d);
+    const Im = rpm => (de * (vRef - riPack * iAcc) - rpm / m.kv) / (R + de * de * (riPack * rot + rEsc));
+    const rpm = solve(r => kt * (Im(r) - io(r)) * (2 * Math.PI * r / 60) - propPower(r, pc.stat), 1, m.kv * vRef * d);
     const Ibat = de * Im(rpm), pout = propPower(rpm, pc.stat);
     curve.push({ throttle: d, rpm, thrust_g: propThrust(rpm, pc.stat) / G * 1000, Itotal: Ibat * rot + iAcc, Imotor: Im(rpm), pout });
   }
@@ -168,9 +214,9 @@ export function simulate(cfg, k = K) {
   hover.feasible = hover.throttle <= 1 && hoverRpm < max.rpm;
 
   // Best-efficiency point at full voltage: I_opt = sqrt(V*Io/R).
-  let opt = { I: Math.sqrt(voc * m.io * k.ioFactor / R) };
+  let opt = { I: Math.sqrt(vRef * m.io * k.ioFactor / R) };
   for (let i = 0; i < 30; i++) {
-    const v = voc - riPack * (rot * opt.I + iAcc) - rEsc * opt.I;
+    const v = vRef - riPack * (rot * opt.I + iAcc) - rEsc * opt.I;
     const rpm = m.kv * (v - opt.I * R);
     opt = { I: Math.sqrt(v * io(rpm) / R), v, rpm };
   }
@@ -231,35 +277,45 @@ export function simulate(cfg, k = K) {
   const pick = f => powerCurve.slice(1).reduce((b, c) => (f(c) > f(b) ? c : b), powerCurve[1] || powerCurve[0]);
   const best = powerCurve.length > 1 && { endurance: pick(c => -c.I), range: pick(c => c.V / c.I) };
 
-  // Discharge at constant hover power with OCV(SoC) and Ri(SoC); LiPo curve shifted by the chemistry's nominal voltage.
-  function discharge(pTerm) {
-    const end = 1 - (b.maxDischarge ?? 0.85), shift = (b.cellV ?? 3.7) - 3.7, ds = 0.002;
-    let soc = 1, h = 0, v = voc, I = 0, n = 0; const trace = [];
-    for (; soc > end; soc -= ds) {
-      const ocv = S * (cellOcv(soc) + shift), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
-      if (disc < 0) return { min: h * 60, endCellV: v / S, collapsed: true, trace };
-      I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r; h += ds * capAh / I;
-      if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I });
+  // Discharge at constant power from the start SoC until the max. discharge or the cutoff voltage under load is reached.
+  // Power = pack voltage x current at the start of the flight, so the time follows the OCV curve and Ri(SoC) rather than one snapshot.
+  const cutoff = k.cutoffV[chem] ?? 3.3;
+  // Pack temperature: lumped, m*cp*dT/dt = I^2*R(T) - h*A*(T - T_air), A of a cube of pack density. Cold packs warm up and regain capacity.
+  // Without pack weight the temperature stays at air temperature.
+  const mPack = (b.weight_g || 0) / 1000, aPack = 6 * (mPack / k.packDensity) ** (2 / 3);
+  function discharge(I0) {
+    const pTerm = (vRef - riPack * I0) * I0, ds = 0.002, used = b.maxDischarge ?? 0.85;
+    let soc = soc0, h = 0, v = voc, I = I0, n = 0, T = tPack, Tmax = tPack, ahUsed = 0, limit = 'discharge'; const trace = [];
+    for (; soc0 - soc < used; soc -= ds) {
+      const ocv = S * cellOcv(soc, chem, vFull), r = riPack0 * cellRRel(soc) * riTemp(T), disc = ocv * ocv - 4 * r * pTerm;
+      if (disc < 0) { limit = 'collapsed'; break; }
+      I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r;
+      if (v / S < cutoff) { limit = 'cutoff'; break; }
+      const dh = ds * capNom * capDerate(T) / I; // hours
+      h += dh; ahUsed += I * dh;
+      if (mPack) { T += (I * I * r - k.packH * aPack * (T - tPack)) * dh * 3600 / (mPack * k.packCp); Tmax = Math.max(Tmax, T); }
+      if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I, tempC: T });
     }
-    trace.push({ min: h * 60, cellV: v / S, I });
-    return { min: h * 60, endCellV: v / S, endI: I, collapsed: false, trace };
+    trace.push({ min: h * 60, cellV: v / S, I, tempC: T });
+    return { min: h * 60, endCellV: v / S, endI: I, usedAh: ahUsed, endTempC: T, maxTempC: Tmax, limit, collapsed: limit === 'collapsed', trace };
   }
-  const hoverDischarge = discharge(hover.vBat * totHoverI);
+  const hoverDischarge = discharge(totHoverI), mixedDischarge = discharge(mixI), maxDischarge = discharge(totMaxI);
+  const enduranceDischarge = best && discharge(best.endurance.I), rangeDischarge = best && discharge(best.range.I);
 
   return {
     rho, discArea_dm2: A * rot * 100, coeff: pc,
     battery: {
-      voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capAh, usable_mAh: usableAh * 1000,
+      voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capNom, usable_mAh: usableAh * 1000,
       riPack, loadC: totMaxI / capAh, vLoad: max.vBat,
-      flightMaxMin: usableAh / totMaxI * 60, flightHoverMin: usableAh / totHoverI * 60, flightMixedMin: usableAh / mixI * 60,
-      hoverDischarge,
+      flightMaxMin: maxDischarge.min, flightHoverMin: hoverDischarge.min, flightMixedMin: mixedDischarge.min,
+      hoverDischarge, mixedDischarge,
     },
     flight: {
       tiltMaxDeg: tilt * 180 / Math.PI, vmaxKmh: vmax * 3.6, roc, payloadMax_g: Math.max(0, usable_g - cfg.auw_g),
       powerCurve,
-      enduranceKmh: best ? best.endurance.V * 3.6 : 0, enduranceMin: best ? usableAh / best.endurance.I * 60 : 0,
-      rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? usableAh / best.range.I * 60 : 0,
-      rangeKm: best ? best.range.V * 3.6 * usableAh / best.range.I : 0,
+      enduranceKmh: best ? best.endurance.V * 3.6 : 0, enduranceMin: best ? enduranceDischarge.min : 0,
+      rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? rangeDischarge.min : 0,
+      rangeKm: best ? best.range.V * 3.6 * rangeDischarge.min / 60 : 0,
     },
     max, hover, opt, curve, motorCurve,
     total: {

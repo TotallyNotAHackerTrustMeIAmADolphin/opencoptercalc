@@ -4,6 +4,7 @@ import { t, locale } from './i18n.js';
 
 export const DEFAULTS = {
   cellVoltage: { LiPo: 3.7, LiHV: 3.8, 'Li-Ion': 3.6 },
+  cellVoltageFull: { LiPo: 4.2, LiHV: 4.35, 'Li-Ion': 4.2 }, // charge end voltage: charge state "full"
   // Classic 450 quad; pick by predicate so new parts in the DB don't hijack the example.
   example(db) {
     const find = (kind, ok) => (db[kind].find(ok) || db[kind][0])?.id;
@@ -100,7 +101,7 @@ const F = (() => {
 // The Model tab: text from the catalog, formulas and constants filled in.
 export const aboutHtml = () => t('about.html', {
   ...Object.fromEntries(Object.entries(F).map(([k, v]) => ['f_' + k, v])),
-  staticCt: K.staticCt, staticCp: K.staticCp, dutyLoss: K.dutyLoss, dutyLossLowKv: K.dutyLossLowKv, dutyKvLow: K.dutyKvLow, dutyKvHigh: K.dutyKvHigh, fmReRef: K.fmReRef, fmReExp: K.fmReExp, fmReMin: K.fmReMin, ocvFull: K.cellOcv.full, ocvNormal: K.cellOcv.normal, ocvLow: K.cellOcv.low,
+  staticCt: K.staticCt, staticCp: K.staticCp, dutyLoss: K.dutyLoss, dutyLossLowKv: K.dutyLossLowKv, dutyKvLow: K.dutyKvLow, dutyKvHigh: K.dutyKvHigh, fmReRef: K.fmReRef, fmReExp: K.fmReExp, fmReMin: K.fmReMin,
   mixPct: K.mixFactor * 100, usablePct: K.usableThrust * 100, zeroThrust: K.zeroThrust, coaxPct: Math.round((K.coaxPower - 1) * 100),
   ductPct: Math.round((1 - K.ductPower) * 100), ductDrag: K.design.ducted,
 });

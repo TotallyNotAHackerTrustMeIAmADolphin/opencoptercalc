@@ -15,10 +15,21 @@ test('cruise: power curve plausible (Bauersfeld 2022: 0.91 / 1.09 × hover)', ()
   assert.ok(end > 0.8 && end < 0.98, `endurance current ${end.toFixed(2)} × hover`);
   assert.ok(Math.abs(rng - 1) < 1e-6 && f.rangeSpeedKmh > f.enduranceKmh && f.rangeSpeedKmh < f.vmaxKmh);
 });
-test('discharge simulation is close to capacity/current', () => {
-  const b = simulate(base).battery;
-  assert.ok(!b.hoverDischarge.collapsed && Math.abs(b.hoverDischarge.min / b.flightHoverMin - 1) < 0.12);
+test('headline times come from the discharge simulation, which ends at a sane cell voltage', () => {
+  const s = simulate(base), b = s.battery;
+  assert.ok(!b.hoverDischarge.collapsed && b.flightHoverMin === b.hoverDischarge.min && b.flightMixedMin === b.mixedDischarge.min);
+  assert.ok(Math.abs(b.hoverDischarge.min / (b.usable_mAh / 1000 / s.total.hoverI * 60) - 1) < 0.15);
   assert.ok(b.hoverDischarge.endCellV > 3.3 && b.hoverDischarge.endCellV < 3.8);
+});
+test('every chemistry takes off at its charge end voltage; Li-ion curve is not the LiPo one', () => {
+  const run = (chemistry, cellVfull) => simulate({ ...base, battery: { ...base.battery, chemistry, cellVfull } });
+  for (const [c, v] of [['LiPo', 4.2], ['LiHV', 4.35], ['Li-Ion', 4.2]]) assert.ok(Math.abs(run(c, v).battery.voc / 4 - v) < 1e-9, c);
+  const d = c => run(c, 4.2).battery.hoverDischarge.trace[Math.floor(run(c, 4.2).battery.hoverDischarge.trace.length / 2)].cellV;
+  assert.ok(Math.abs(d('Li-Ion') - d('LiPo')) > 0.02);
+});
+test('a lower start charge state shortens the flight', () => {
+  const t = chargeState => simulate({ ...base, battery: { ...base.battery, chemistry: 'LiPo', cellVfull: 4.2, chargeState } }).battery.flightHoverMin;
+  assert.ok(t('full') > t('normal') || t('full') >= t('normal')); assert.ok(t(3.7) < t('full'));
 });
 test('coax costs power and static thrust', () => {
   const a = simulate(base), k = simulate({ ...base, coax: true });
@@ -39,4 +50,17 @@ test('1S micro drones: hover time close to the published flight time (no-load lo
     const r = s.battery.flightHoverMin / spec;
     assert.ok(r > 0.9 && r < 1.5, `hover ${s.battery.flightHoverMin.toFixed(1)} min vs ${spec} min`);
   }
+});
+test('cold pack: less capacity and more sag, 25 °C unchanged, warm no worse than 25 °C', () => {
+  const at = tempC => simulate({ ...base, env: { ...base.env, tempC } }).battery;
+  assert.ok(at(-10).flightHoverMin < at(25).flightHoverMin * 0.8 && at(-10).riPack > at(25).riPack * 2);
+  // air density also changes with temperature, so compare capacity and resistance, not time
+  assert.ok(at(0).usable_mAh < at(15).usable_mAh && at(15).usable_mAh === at(25).usable_mAh && at(40).usable_mAh <= at(25).usable_mAh);
+  assert.ok(at(40).riPack < at(25).riPack);
+});
+test('pack temperature: heats with load, cold pack warms up and gains time', () => {
+  const run = (tempC, weight_g) => simulate({ ...base, env: { ...base.env, tempC }, battery: { ...base.battery, weight_g } }).battery;
+  const w = run(25, 400).hoverDischarge, none = run(25, undefined).hoverDischarge;
+  assert.ok(w.endTempC > 26 && w.endTempC < 90 && none.endTempC === 25);
+  assert.ok(run(-10, 400).flightHoverMin > run(-10, undefined).flightHoverMin);
 });

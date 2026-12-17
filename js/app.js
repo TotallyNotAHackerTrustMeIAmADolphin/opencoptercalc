@@ -83,6 +83,8 @@ function addCustomOption(sel, title) {
   sel.addEventListener('change', () => { inp.hidden = sel.value !== 'custom'; if (!inp.hidden) inp.focus(); });
   inp.addEventListener('input', () => sel.dispatchEvent(new Event('input', { bubbles: true })));
 }
+// Coaxial layout: the rotors field counts axes (two motors + props each); links and the simulation always count motors.
+const motorsPerAxis = () => ($('#g-coax').value === 'coax' ? 2 : 1);
 const selVal = sel => sel.value === 'custom' ? num(sel.nextElementSibling.value) : sel.value;
 function setSel(sel, v) {
   if (v == null) return;
@@ -217,7 +219,7 @@ const measured = () => { const g = num($('#meas-g').value); return g == null ? n
 let last = null;
 function collect() {
   return {
-    rotors: Math.max(1, Math.round(selVal($('#g-rotors')) || 4)), design: selVal($('#g-design')) ?? 'standard', coax: $('#g-coax').value === 'coax', gear: num($('#g-gear').value) || 1,
+    rotors: Math.max(1, Math.round(selVal($('#g-rotors')) || 4)) * motorsPerAxis(), design: selVal($('#g-design')) ?? 'standard', coax: $('#g-coax').value === 'coax', gear: num($('#g-gear').value) || 1,
     env: { elevation: num($('#env-elev').value) ?? 0, tempC: num($('#env-temp').value) ?? 15, qnh: num($('#env-qnh').value) ?? 1013.25 },
     frame: readCard('frames'), motor: readCard('motors'), prop: readCard('props'), batt: readCard('batteries'), esc: readCard('escs'),
   };
@@ -234,6 +236,11 @@ function matchAll(kind) {
 
 function recompute() {
   if (!db.motors) return;
+  // A coax-only motor system (H15MD: one entry = one motor of a coax pair) forces the coaxial layout; any other motor can be used in both.
+  const coaxOnly = !!state.parts.motors?.base?.coax, flat = $('#g-coax').querySelector('option[value="flat"]');
+  flat.disabled = coaxOnly; if (coaxOnly) $('#g-coax').value = 'coax';
+  const rotLabel = $('#g-rotors').closest('label').firstElementChild;
+  rotLabel.dataset.i18n = motorsPerAxis() > 1 ? 'general.axes' : 'general.rotors'; rotLabel.textContent = t(rotLabel.dataset.i18n);
   const v = collect();
   const { items, auw, warn, sim, fields } = evaluate(v, evalOpts());
   last = { v, items, auw, sim };
@@ -302,7 +309,7 @@ function renderDetails(s) {
   $('#details').innerHTML = `<div class="details">
     ${tbl('part.battery', [['det.load', fmt(b.loadC, 2), 'C'], ['det.voltageLoad', fmt(b.vLoad, 2), 'V'], ['det.nominalVoltage', fmt(b.vNom, 2), 'V'], ['det.energy', fmt(b.energyWh, 1), 'Wh'],
       ['det.usable', fmt(b.usable_mAh, 0), 'mAh'], ['det.riPack', fmt(b.riPack * 1000, 1), 'mΩ'],
-      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V']])}
+      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V'], ['det.packTemp', fmt(b.hoverDischarge.endTempC, 0), '°C']])}
     ${tbl('det.motorHover', mot(s.hover, [['det.throttle', fmt(s.hover.throttle * 100, 0), '%'], ['det.thrustMotor', fmt(s.hover.thrust_g, 0), 'g'], ['det.temp', fmt(s.hover.temp, 0), '°C'], ['det.specThrust', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
     ${tbl('det.motorFull', mot(s.max, [['det.thrustStatic', fmt(s.max.thrust_g, 0), 'g'], ['det.temp', fmt(s.max.temp, 0), '°C']]))}
     ${tbl('det.motorBest', mot(s.opt))}
@@ -403,7 +410,7 @@ function drawCharts(s) {
 // value a field has in the HTML (selected option / value attribute): the link leaves it out
 function pageDefault(inp) { return inp.tagName === 'SELECT' ? ([...inp.options].find(o => o.defaultSelected) || inp.options[0])?.value ?? '' : inp.defaultValue; }
 function snapshot() {
-  const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
+  const s = { title: $('#g-title').value.trim(), g: [selVal($('#g-rotors')) * motorsPerAxis(), $('#g-coax').value, $('#g-gear').value, selVal($('#g-design'))], env: [$('#env-elev').value, $('#env-temp').value, $('#env-qnh').value],
     misc: [$('#misc-pct').value, $('#misc-fixed').value], meas: [$('#meas-g').value, $$('#meas-incl input:checked').map(c => c.value)], extras: extrasForSave(), parts: {} };
   for (const card of $$('.card.part')) {
     const kind = card.dataset.kind, edits = {}, id = state.parts[kind]?.id, base = id ? state.parts[kind].base : {};
@@ -432,7 +439,7 @@ function showDrone() {
 function restore(s) {
   $('#g-title').value = s.title || '';
   const put = (sel, v) => { $(sel).value = v ?? pageDefault($(sel)); }; // left out of the link = page default
-  setSel($('#g-rotors'), s.g[0] ?? pageDefault($('#g-rotors'))); put('#g-coax', s.g[1]); put('#g-gear', s.g[2]); setSel($('#g-design'), s.g[3] ?? 'standard');
+  setSel($('#g-rotors'), s.g[0] == null ? pageDefault($('#g-rotors')) : s.g[0] / (s.g[1] === 'coax' ? 2 : 1)); put('#g-coax', s.g[1]); put('#g-gear', s.g[2]); setSel($('#g-design'), s.g[3] ?? 'standard');
   ['#env-elev', '#env-temp', '#env-qnh'].forEach((id, i) => put(id, s.env?.[i]));
   ['#misc-pct', '#misc-fixed'].forEach((id, i) => put(id, (s.misc || [5, ''])[i]));
   const [mg, mi] = s.meas || ['', null]; $('#meas-g').value = mg; for (const c of $$('#meas-incl input')) c.checked = !mi || mi.includes(c.value);
