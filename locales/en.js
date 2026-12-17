@@ -156,6 +156,7 @@ export default {
   'warn.escCurrent': 'ESC current at full throttle {a} A > ESC continuous current {max} A.',
   'warn.batteryLoad': 'Battery load {c} C > continuous C rate {max} C.',
   'warn.cellRating.motor': 'Battery {s}S is above the motor rating ({cells}).',
+  'warn.packSteps': "Pack steps: {s}S{p}P is not a whole number of the chosen {ps}S{pp}P packs, so it can't be bought as is.",
   'warn.cellRating.esc': 'Battery {s}S is above the ESC rating ({cells}).',
   'warn.throttleLimit': 'Throttle limit recommended: max. {pct} % (limit: {who}). Betaflight/INAV: throttle_limit_type = SCALE, throttle_limit_percent = {pct}.',
   'warn.motorTemp': 'Motor temperature at sustained full throttle about {t} °C: only possible briefly.',

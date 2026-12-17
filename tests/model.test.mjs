@@ -64,3 +64,15 @@ test('pack temperature: heats with load, cold pack warms up and gains time', () 
   assert.ok(w.endTempC > 26 && w.endTempC < 90 && none.endTempC === 25);
   assert.ok(run(-10, 400).flightHoverMin > run(-10, undefined).flightHoverMin);
 });
+
+test('a database pack only comes in whole packs: warn for other S/P', async () => {
+  const { evaluate, partDefaults } = await import('../js/config.js');
+  const { readFileSync } = await import('node:fs');
+  const L = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
+  const b = L('batteries').find(x => x.id === 'herewin-12s-43-8v-41ah-400whkg-semi-solid');
+  const run = (S, P) => evaluate({ rotors: 4, coax: false, gear: 1, design: 'standard', env: { elevation: 0, tempC: 25, qnh: 1013 }, frame: { weight_g: 500, wheelbase_mm: 1000 },
+    motor: partDefaults('motors', L('motors').find(x => x.id === 'hobbywing-xrotor-x15-18s-45kv')), prop: partDefaults('props', L('props').find(x => x.id === 't-motor-ns62x24')),
+    batt: { ...partDefaults('batteries', b), cells_s: S, cells_p: P, packS: 12, packP: 1, capacity_mAh: 41000 * P, weight_g: 5050 * S / 12 * P }, esc: partDefaults('escs', L('escs')[0]) }, { extras: [], miscPct: 0 }).warn.map(w => w[2]);
+  assert.ok(run(43, 5).includes('packSteps'));
+  assert.ok(!run(24, 3).includes('packSteps'));
+});
