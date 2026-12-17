@@ -30,7 +30,8 @@ export const K = {
   dutyExp: 3,
   rth: 0.42,          // motor thermal resistance K/W for a 64 g motor, "good" cooling
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
-  cellOcv: { full: 4.2, normal: 3.7, low: 3.5 }, // open-circuit cell voltage relative to 3.7 V nominal LiPo; full is the charge end voltage
+  startSoc: { full: 1, normal: 0.8, low: 0.5 }, // charge state field: state of charge at take-off
+  cutoffV: { LiPo: 3.3, LiHV: 3.4, 'Li-Ion': 2.8 }, // landing floor: cell voltage under load (PX4 docs: 3.5 V LiPo / 2.7 V Li-ion "real minimum")
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
@@ -43,9 +44,27 @@ export const K = {
   profileK: 4.65,     // profile power grows with (1 + profileK·mu^2)
 };
 
-// LiPo cell open-circuit voltage and relative series resistance vs. state of charge
-// (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 2 and 3).
-const cellOcv = s => -1.031 * Math.exp(-35 * s) + 3.685 + 0.2156 * s - 0.1178 * s * s + 0.3201 * s ** 3;
+// Open-circuit cell voltage vs. state of charge [SoC, V], linear between points.
+// Li-Ion: LG M50 NMC/graphite-SiOx, electrode OCPs of Chen et al. 2020 (PyBaMM), 0 % pinned to 2.5 V. LiPo: LiCoO2/graphite, Ramadass 2004 fit
+// (cylindrical cell, not pouch data). LiHV (no data found): LiPo curve stretched from 3.0 V to the 4.35 V charge end voltage. Research: issue #6.
+const OCV = {
+  'Li-Ion': [[0, 2.5], [.05, 3.109], [.1, 3.296], [.2, 3.485], [.3, 3.581], [.4, 3.667], [.5, 3.751], [.6, 3.841], [.7, 3.948], [.8, 4.042], [.9, 4.097], [.95, 4.124], [1, 4.2]],
+  LiPo: [[0, 2.8], [.1, 3.595], [.2, 3.706], [.3, 3.752], [.4, 3.788], [.5, 3.827], [.6, 3.874], [.7, 3.93], [.8, 3.998], [.9, 4.08], [1, 4.2]],
+};
+const ocvTab = chem => OCV[chem] || OCV.LiPo;
+function cellOcv(s, chem, vFull = 4.2) {
+  const t = ocvTab(chem); s = Math.min(1, Math.max(0, s));
+  let i = 1; while (t[i][0] < s) i++;
+  const v = t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (s - t[i - 1][0]) / (t[i][0] - t[i - 1][0]);
+  return chem === 'LiHV' ? 3 + (v - 3) * (vFull - 3) / 1.2 : v;
+}
+// State of charge at a given rest voltage (inverse of cellOcv; the curve is monotonic).
+function socAt(v, chem, vFull) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cellOcv(m, chem, vFull) < v) lo = m; else hi = m; }
+  return lo;
+}
+// Relative series resistance vs. SoC (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 3), used for all chemistries.
 const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
 
 // German keys: values of links and configs saved before the switch to English.
@@ -79,7 +98,7 @@ function solve(f, lo, hi, it = 80) {
  * cfg = {
  *   auw_g, rotors, coax,
  *   env: { elevation, tempC, qnh },
- *   battery: { S, P, cellCap_mAh, cellRi_ohm, cellV, cCont, cMax, chargeState, maxDischarge },
+ *   battery: { S, P, cellCap_mAh, cellRi_ohm, cellV, chemistry, cellVfull, cCont, cMax, chargeState, maxDischarge },
  *   esc: { ri_ohm, contCurrent_A },
  *   motor: { kv, io, ioV, rm, weight_g, maxCurrent_A, maxPower_W, cooling },
  *   prop: { diameter, pitch, blades, pConst, tConst }, gear,
@@ -98,9 +117,10 @@ export function simulate(cfg, k = K) {
   if (cfg.design === 'ducted') pc = { ...pc, fm: pc.fm / k.ductPower, stat: { ct: pc.stat.ct * k.ductPower ** (-2 / 3), cp: pc.stat.cp } }; // same mechanism, other way round
 
   const S = b.S, P = b.P || 1;
-  const voc = S * (typeof b.chargeState === 'number' ? b.chargeState // number = own rest voltage per cell
-    : b.chargeState === 'full' && b.cellVfull ? b.cellVfull // charge end voltage of the chemistry
-    : (b.cellV ?? 3.7) * (k.cellOcv[b.chargeState || 'normal'] / 3.7));
+  const chem = b.chemistry, vFull = b.cellVfull ?? 4.2;
+  const soc0 = typeof b.chargeState === 'number' ? socAt(b.chargeState, chem, vFull) // number = own rest voltage per cell
+    : k.startSoc[b.chargeState] ?? 1;
+  const voc = S * cellOcv(soc0, chem, vFull);
   const riPack = b.cellRi_ohm * S / P;
   const capAh = b.cellCap_mAh * P / 1000;
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
@@ -233,35 +253,40 @@ export function simulate(cfg, k = K) {
   const pick = f => powerCurve.slice(1).reduce((b, c) => (f(c) > f(b) ? c : b), powerCurve[1] || powerCurve[0]);
   const best = powerCurve.length > 1 && { endurance: pick(c => -c.I), range: pick(c => c.V / c.I) };
 
-  // Discharge at constant hover power with OCV(SoC) and Ri(SoC); LiPo curve shifted by the chemistry's nominal voltage.
-  function discharge(pTerm) {
-    const end = 1 - (b.maxDischarge ?? 0.85), shift = (b.cellV ?? 3.7) - 3.7, ds = 0.002;
-    let soc = 1, h = 0, v = voc, I = 0, n = 0; const trace = [];
-    for (; soc > end; soc -= ds) {
-      const ocv = S * (cellOcv(soc) + shift), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
-      if (disc < 0) return { min: h * 60, endCellV: v / S, collapsed: true, trace };
-      I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r; h += ds * capAh / I;
+  // Discharge at constant power from the start SoC until the max. discharge or the cutoff voltage under load is reached.
+  // Power = pack voltage x current at the start of the flight, so the time follows the OCV curve and Ri(SoC) rather than one snapshot.
+  const cutoff = k.cutoffV[chem] ?? 3.3;
+  function discharge(I0) {
+    const pTerm = (voc - riPack * I0) * I0, ds = 0.002, used = b.maxDischarge ?? 0.85;
+    let soc = soc0, h = 0, v = voc, I = I0, n = 0, limit = 'discharge'; const trace = [];
+    for (; soc0 - soc < used; soc -= ds) {
+      const ocv = S * cellOcv(soc, chem, vFull), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
+      if (disc < 0) { limit = 'collapsed'; break; }
+      I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r;
+      if (v / S < cutoff) { limit = 'cutoff'; break; }
+      h += ds * capAh / I;
       if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I });
     }
     trace.push({ min: h * 60, cellV: v / S, I });
-    return { min: h * 60, endCellV: v / S, endI: I, collapsed: false, trace };
+    return { min: h * 60, endCellV: v / S, endI: I, usedAh: (soc0 - soc) * capAh, limit, collapsed: limit === 'collapsed', trace };
   }
-  const hoverDischarge = discharge(hover.vBat * totHoverI);
+  const hoverDischarge = discharge(totHoverI), mixedDischarge = discharge(mixI), maxDischarge = discharge(totMaxI);
+  const enduranceDischarge = best && discharge(best.endurance.I), rangeDischarge = best && discharge(best.range.I);
 
   return {
     rho, discArea_dm2: A * rot * 100, coeff: pc,
     battery: {
       voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capAh, usable_mAh: usableAh * 1000,
       riPack, loadC: totMaxI / capAh, vLoad: max.vBat,
-      flightMaxMin: usableAh / totMaxI * 60, flightHoverMin: usableAh / totHoverI * 60, flightMixedMin: usableAh / mixI * 60,
-      hoverDischarge,
+      flightMaxMin: maxDischarge.min, flightHoverMin: hoverDischarge.min, flightMixedMin: mixedDischarge.min,
+      hoverDischarge, mixedDischarge,
     },
     flight: {
       tiltMaxDeg: tilt * 180 / Math.PI, vmaxKmh: vmax * 3.6, roc, payloadMax_g: Math.max(0, usable_g - cfg.auw_g),
       powerCurve,
-      enduranceKmh: best ? best.endurance.V * 3.6 : 0, enduranceMin: best ? usableAh / best.endurance.I * 60 : 0,
-      rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? usableAh / best.range.I * 60 : 0,
-      rangeKm: best ? best.range.V * 3.6 * usableAh / best.range.I : 0,
+      enduranceKmh: best ? best.endurance.V * 3.6 : 0, enduranceMin: best ? enduranceDischarge.min : 0,
+      rangeSpeedKmh: best ? best.range.V * 3.6 : 0, rangeMin: best ? rangeDischarge.min : 0,
+      rangeKm: best ? best.range.V * 3.6 * rangeDischarge.min / 60 : 0,
     },
     max, hover, opt, curve, motorCurve,
     total: {

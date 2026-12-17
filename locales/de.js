@@ -359,7 +359,7 @@ export default {
   'help.field.chemistry': 'Bestimmt die Schätzung des Innenwiderstands, wenn keiner eingetragen ist.',
   'help.field.ri_cell_ohm': 'Innenwiderstand einer Zelle. Geschätzt aus der Kapazität, wenn der Hersteller nichts angibt.',
   'help.field.cellVoltage_nom': 'Nennspannung einer Zelle: LiPo 3,7 V, LiHV 3,8 V, Li-Ion 3,6 V.',
-  'help.field.chargeState': 'Startladezustand: voll = frisch geladen, normal = typischer Mittelwert, tief = schon teilweise leer. Beeinflusst die Spannung unter Last.',
+  'help.field.chargeState': 'Ladung beim Start: voll = 100 %, normal = 80 %, tief = 50 % (oder eine Ruhespannung je Zelle). Bestimmt den Startpunkt auf der Leerlaufspannungskurve der Zellchemie.',
   'help.field.maxDischarge': 'Wie viel der Kapazität genutzt wird. 85 % schont den Akku; 100 % heißt bis ganz leer.',
   'help.field.contCurrent_A': 'Dauerstrom pro Motorausgang laut Hersteller.',
   'help.field.motorsPerUnit': 'Wie viele Motoren ein Regler steuert: 1 = Einzelregler, 4 = 4-in-1-Regler.',

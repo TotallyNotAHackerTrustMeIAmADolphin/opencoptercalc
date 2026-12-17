@@ -360,7 +360,7 @@ export default {
   'help.field.chemistry': 'Sets the estimate of the internal resistance when none is entered.',
   'help.field.ri_cell_ohm': 'Internal resistance of one cell. Estimated from the capacity if the manufacturer gives none.',
   'help.field.cellVoltage_nom': 'Nominal voltage of one cell: LiPo 3.7 V, LiHV 3.8 V, Li-Ion 3.6 V.',
-  'help.field.chargeState': 'Starting charge: full = freshly charged, normal = typical average, low = already partly empty. Affects the voltage under load.',
+  'help.field.chargeState': 'Charge at take-off: full = 100 %, normal = 80 %, low = 50 % (or a rest voltage per cell). Sets the starting point on the chemistry's open-circuit voltage curve.',
   'help.field.maxDischarge': 'How much of the capacity is used. 85 % is easy on the battery; 100 % means until completely empty.',
   'help.field.contCurrent_A': 'Continuous current per motor output according to the manufacturer.',
   'help.field.motorsPerUnit': 'How many motors one ESC drives: 1 = single ESC, 4 = 4-in-1 ESC.',
