@@ -6258,6 +6258,24 @@
     "source": "https://www.hobbywing.com/en/products/h15md"
   },
   {
+    "id": "hobbywing-mfp-63x24-folding",
+    "brand": "Hobbywing",
+    "model": "MFP 63x24 folding",
+    "diameter_in": 63,
+    "pitch_in": 24,
+    "blades": 2,
+    "weight_g": 1190,
+    "material": "carbon fiber reinforced nylon",
+    "family": "multirotor",
+    "foldable": true,
+    "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 400 g. X15 prop; blade count not stated (2-blade like other MFP props). Max 2350 rpm / 73 kg",
+    "source": "https://www.hobbywing.com/en/products/mfp-63x24",
+    "tConst": 0.875,
+    "pConst": 0.572,
+    "fitSource": "https://www.hobbywing.com/en/products/xrotorx15",
+    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x15-18s-45kv, 51 % and 100 % at 69 V): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
+  },
+  {
     "id": "hobbywing-mfc-63x24-folding",
     "brand": "Hobbywing",
     "model": "MFC 63x24 folding",

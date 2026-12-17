@@ -367,6 +367,37 @@
   "source": "https://www.hobbywing.com/en/products/xrotorx13"
  },
  {
+  "motor_id": "hobbywing-xrotor-x15-18s-45kv",
+  "motor_kv": 45,
+  "prop": "Hobbywing MFP 63x24",
+  "prop_diameter_in": 63,
+  "prop_pitch_in": 24,
+  "prop_blades": 2,
+  "voltage_V": 69,
+  "throttle_pct": 51,
+  "thrust_g": 27257,
+  "current_A": 44.7,
+  "rpm": 1429,
+  "power_W": 3086.1,
+  "note": "Hobbywing test, 25 C, sea level; no 50 % row published, nearest (51 %) used",
+  "source": "https://www.hobbywing.com/en/products/xrotorx15"
+ },
+ {
+  "motor_id": "hobbywing-xrotor-x15-18s-45kv",
+  "motor_kv": 45,
+  "prop": "Hobbywing MFP 63x24",
+  "prop_diameter_in": 63,
+  "prop_pitch_in": 24,
+  "prop_blades": 2,
+  "voltage_V": 69,
+  "throttle_pct": 100,
+  "thrust_g": 72647,
+  "current_A": 197.1,
+  "rpm": 2358,
+  "power_W": 13608.4,
+  "source": "https://www.hobbywing.com/en/products/xrotorx15"
+ },
+ {
   "motor_id": "kde-6213xf-108",
   "motor_kv": 108,
   "prop": "KDE 24.5x8.1 Triple-EDN",
