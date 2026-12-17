@@ -11,6 +11,7 @@ export default {
   'general.loadConfig': 'Konfiguration laden…',
   'general.deleteSaved': 'Gespeicherte löschen',
   'general.rotors': 'Rotoren',
+  'general.axes': 'Achsen (je 2 Rotoren)',
   'general.layout': 'Anordnung',
   'general.flat': 'flach',
   'general.coaxial': 'koaxial',
@@ -323,7 +324,7 @@ export default {
   'math.coax': 'koax',
   'math.carbon': 'bei Carbon, sonst 0',
   'help.field.g-title': 'Freier Name für diese Konfiguration; steht im Link und im PDF.',
-  'help.field.g-rotors': 'Anzahl der Rotoren (Motor + Propeller). Bei koaxialer Anordnung zählt jeder Rotor einzeln.',
+  'help.field.g-rotors': 'Anzahl der Rotoren (Motor + Propeller). Bei koaxialer Anordnung zählt das Feld Achsen: jede Achse hat zwei Motoren, zwei Propeller und zwei Regler, also 6 Achsen = 12 Motoren.',
   'help.field.g-coax': 'Flach: alle Rotoren in einer Ebene. Koaxial: je zwei Rotoren übereinander; der untere arbeitet im Abwind des oberen und verliert Wirkungsgrad.',
   'help.field.g-gear': 'Untersetzung zwischen Motor und Propeller. 1 = Direktantrieb (Standard bei Multikoptern).',
   'help.field.g-design': 'Form des Rumpfs. Bestimmt den Luftwiderstand und damit Höchstgeschwindigkeit, Reichweite und Strom im Vorwärtsflug. „Mit Ducts“ rechnet zusätzlich mit 15 % weniger Leistung im Schwebeflug (Annahme).',
@@ -448,12 +449,12 @@ Fehlen R<sub>m</sub> oder I<sub>0</sub>, werden sie aus Kv und Motorgewicht m [g
 <p>Temperatur aus Lufttemperatur, Verlustleistung P<sub>V</sub> und Wärmewiderstand R<sub>th</sub> (k<sub>K</sub> = Kühlfaktor):</p>
 {f_temp}
 <h3>6. Akku</h3>
-<p>Leerlaufspannung je Zelle: voll = Ladeschlussspannung (LiPo und Li-Ion 4,2 V, LiHV 4,35 V), normal {ocvNormal} V, tief {ocvLow} V (bezogen auf 3,7 V Nennspannung).
-Flugzeit aus nutzbarer Kapazität (max. Entladung) und Strom. Gemischt: Schwebestrom + {mixPct} % der Reserve bis Vollgas.
+<p>Alle Flugzeiten stammen aus einer Entladesimulation bei konstanter Leistung: Leerlaufspannung je Zelle über dem Ladezustand (Li-Ion: Tabelle der LG M50 nach Chen et al. 2020; LiPo: LiCoO<sub>2</sub>-Fit nach Ramadass 2004; LiHV: LiPo-Kurve auf 4,35 V gestreckt),
+Innenwiderstand über dem Ladezustand (Chen &amp; Rincón-Mora 2006) und Akkutemperatur. Der Ladezustand setzt den Start (voll = 100 %, normal = 80 %, tief = 50 %).
+Ende bei max. Entladung oder bei der Zell-Abschaltspannung unter Last (LiPo 3,3 V, LiHV 3,4 V, Li-Ion 2,8 V), je nachdem was zuerst eintritt. Gemischt: Schwebestrom + {mixPct} % der Reserve bis Vollgas.
+Kälte: nutzbare Kapazität sinkt auf 80 % bei 0 °C und 70 % bei -10 °C, der Innenwiderstand steigt nach Arrhenius (20 kJ/mol); der Akku hat Lufttemperatur, ohne Eigenerwärmung.
 Fehlt der Innenwiderstand, wird er aus der Zellkapazität C<sub>Zelle</sub> [mAh] geschätzt (LiPo, Li-Ion-Rundzellen):</p>
 {f_batt}
-<p>Zusätzlich simuliert die Entladung bei konstanter Schwebeleistung die Leerlaufspannung und den Innenwiderstand über dem Ladezustand
-(Zellmodell nach Chen &amp; Rincón-Mora 2006). Daraus ergeben sich eine zweite Flugzeit und die Zellspannung unter Last am Ende.</p>
 <h3>7. Gewicht</h3>
 <p>Das Abfluggewicht ist die Summe aller Posten in der Tabelle. Es gibt keine versteckten Zuschläge.
 Der einzige geschätzte Posten ist „Kabel, Stecker, Schrauben“ (Standard 5 % der Teile), und den kannst du überschreiben.</p>

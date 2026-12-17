@@ -14,6 +14,7 @@ export default {
   'general.loadConfig': 'Load configuration…',
   'general.deleteSaved': 'Delete saved',
   'general.rotors': 'Rotors',
+  'general.axes': 'Axes (2 rotors each)',
   'general.layout': 'Layout',
   'general.flat': 'flat',
   'general.coaxial': 'coaxial',
@@ -324,7 +325,7 @@ export default {
   'math.coax': 'coax',
   'math.carbon': 'for carbon, else 0',
   'help.field.g-title': 'Free name for this configuration; appears in the link and the PDF.',
-  'help.field.g-rotors': 'Number of rotors (motor + prop). With a coaxial layout every rotor counts on its own.',
+  'help.field.g-rotors': 'Number of rotors (motor + prop). With a coaxial layout the field counts axes: every axis has two motors, two props and two ESCs, so 6 axes = 12 motors.',
   'help.field.g-coax': 'Flat: all rotors in one plane. Coaxial: two rotors stacked; the lower one works in the downwash of the upper one and loses efficiency.',
   'help.field.g-gear': 'Reduction between motor and prop. 1 = direct drive (standard on multicopters).',
   'help.field.g-design': 'Body shape. Sets the drag and with it top speed, range and current in forward flight. "With ducts" also assumes 15 % less hover power.',
@@ -449,12 +450,12 @@ If R<sub>m</sub> or I<sub>0</sub> are missing, they are estimated from Kv and mo
 <p>Temperature from air temperature, power loss P<sub>V</sub> and thermal resistance R<sub>th</sub> (k<sub>c</sub> = cooling factor):</p>
 {f_temp}
 <h3>6. Battery</h3>
-<p>Open-circuit voltage per cell: full = charge end voltage (LiPo and Li-ion 4.2 V, LiHV 4.35 V), normal {ocvNormal} V, low {ocvLow} V (relative to 3.7 V nominal).
-Flight time from usable capacity (max. discharge) and current. Mixed: hover current + {mixPct} % of the reserve up to full throttle.
+<p>All flight times come from a discharge simulation at constant power: open-circuit voltage per cell over the state of charge (Li-ion: LG M50 table from Chen et al. 2020; LiPo: LiCoO<sub>2</sub> fit after Ramadass 2004; LiHV: LiPo curve stretched to 4.35 V),
+internal resistance over the state of charge (Chen &amp; Rincón-Mora 2006) and the pack temperature. The charge state sets the start (full = 100 %, normal = 80 %, low = 50 %).
+It ends at the max. discharge or at the cell cutoff voltage under load (LiPo 3.3 V, LiHV 3.4 V, Li-ion 2.8 V), whichever comes first. Mixed: hover current + {mixPct} % of the reserve up to full throttle.
+Cold: usable capacity falls to 80 % at 0 °C and 70 % at -10 °C, internal resistance rises with Arrhenius (20 kJ/mol); the pack is assumed to be at air temperature, without self-heating.
 If the internal resistance is missing, it is estimated from the cell capacity C<sub>cell</sub> [mAh] (LiPo, Li-Ion round cells):</p>
 {f_batt}
-<p>In addition, the discharge at constant hover power is simulated with open-circuit voltage and internal resistance over the state of charge
-(cell model after Chen &amp; Rincón-Mora 2006). This gives a second flight time and the cell voltage under load at the end.</p>
 <h3>7. Weight</h3>
 <p>The takeoff weight is the sum of all items in the table. There are no hidden extras.
 The only estimated item is "Wires, connectors, screws" (default 5 % of the parts), and you can override it.</p>
