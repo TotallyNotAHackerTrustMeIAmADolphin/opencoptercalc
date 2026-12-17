@@ -111,7 +111,7 @@ export function evaluate(v, opt = {}) {
     const input = {
       auw_g: auw, rotors: v.rotors, coax: v.coax, design: v.design, gear: v.gear || 1, accessoryCurrent_A: accI, env: v.env,
       battery: { S: v.batt.cells_s, P: v.batt.cells_p || 1, cellCap_mAh: v.batt.capacity_mAh / (v.batt.cells_p || 1), cellRi_ohm: v.batt.ri_cell_ohm,
-        cellV: v.batt.cellVoltage_nom || 3.7, chemistry: v.batt.chemistry, cellVfull: DEFAULTS.cellVoltageFull[v.batt.chemistry], chargeState: v.batt.chargeState || 'full', maxDischarge: (v.batt.maxDischarge ?? 85) / 100 },
+        cellV: v.batt.cellVoltage_nom || 3.7, chemistry: v.batt.chemistry, cellVfull: DEFAULTS.cellVoltageFull[v.batt.chemistry], weight_g: v.batt.weight_g, chargeState: v.batt.chargeState || 'full', maxDischarge: (v.batt.maxDischarge ?? 85) / 100 },
       esc: { ri_ohm: v.esc.ri_ohm, contCurrent_A: v.esc.contCurrent_A },
       motor: { kv: v.motor.kv, io: v.motor.io_A, ioV: v.motor.io_V || 10, rm: v.motor.rm_ohm, weight_g: v.motor.weight_g, maxCurrent_A: v.motor.maxCurrent_A, cooling: v.motor.cooling || 'good' },
       prop: { diameter: v.prop.diameter_in, pitch: v.prop.pitch_in, blades: v.prop.blades || 2, pConst: v.prop.pConst || 1.1, tConst: v.prop.tConst || 1.0,
@@ -189,6 +189,7 @@ function warnings(s, v, w) {
   if (!s.hover.feasible) w.push(['bad', t('warn.cannotHover'), 'cannotHover']);
   else if (s.hover.throttle > 0.8) w.push(['bad', t('warn.noReserve', { pct: fmt(s.hover.throttle * 100, 0) }), 'noReserve']);
   else if (s.hover.throttle > 0.65) w.push(['warn', t('warn.littleReserve', { pct: fmt(s.hover.throttle * 100, 0) }), 'littleReserve']);
+  if (s.battery.hoverDischarge.maxTempC > 60) w.push(['warn', t('warn.packHot', { c: fmt(s.battery.hoverDischarge.maxTempC, 0) }), 'packHot']);
   if (s.total.thrustWeight < 2) w.push(['warn', t('warn.thrustWeight', { tw: fmt(s.total.thrustWeight, 2) }), 'thrustWeight']);
   if (m.maxCurrent_A && s.max.Imotor > m.maxCurrent_A) w.push(['bad', t('warn.motorCurrent', { a: fmt(s.max.Imotor), max: m.maxCurrent_A }), 'motorCurrent']);
   if (m.maxPower_W && s.max.pin > m.maxPower_W) w.push(['bad', t('warn.motorPower', { w: fmt(s.max.pin, 0), max: m.maxPower_W }), 'motorPower']);

@@ -32,6 +32,9 @@ export const K = {
   rthMassExp: 0.5,    // Rth scales with (64 g / motor weight)^rthMassExp
   startSoc: { full: 1, normal: 0.8, low: 0.5 }, // charge state field: state of charge at take-off
   cutoffV: { LiPo: 3.3, LiHV: 3.4, 'Li-Ion': 2.8 }, // landing floor: cell voltage under load (PX4 docs 3.5 V LiPo / 2.7 V Li-ion; Tattu lands at 3.6 and forces landing at 3.55 V/cell, but at moderate load; 3.5 cut mixed times of racing quads by 25 %)
+  packCp: 1000,       // pack specific heat J/(kg K) (cylindrical cell packs 900-1100, assumed)
+  packH: 15,          // convection coefficient W/(m^2 K) in propwash (10 still air .. 30 strong flow, assumed: no source found)
+  packDensity: 2500,  // pack density kg/m^3 for the surface area estimate
   usableThrust: 0.86, // share of static max thrust available in flight
   cdA0: 0.17,         // drag area [m^2] = cdA0 * (wheelbase in m)^2, rough early fit, not checked against measured top speeds (spread ±50 %)
   zeroThrust: 1.28,   // prop zero-thrust airspeed / geometric pitch speed; thrust falls as (1 - v_axial/v0)^2
@@ -142,7 +145,7 @@ export function simulate(cfg, k = K) {
   // Thrust, throttle and currents are evaluated at the nominal pack voltage (typical mid-flight), not at the start voltage; the discharge simulation starts at voc.
   const vRef = S * (b.cellV ?? 3.7);
   const tPack = cfg.env?.tempC ?? 25;
-  const riPack = b.cellRi_ohm * S / P * riTemp(tPack);
+  const riPack0 = b.cellRi_ohm * S / P, riPack = riPack0 * riTemp(tPack);
   const capNom = b.cellCap_mAh * P / 1000, capAh = capNom * capDerate(tPack);
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
   const rEsc = esc.ri_ohm;
@@ -277,19 +280,24 @@ export function simulate(cfg, k = K) {
   // Discharge at constant power from the start SoC until the max. discharge or the cutoff voltage under load is reached.
   // Power = pack voltage x current at the start of the flight, so the time follows the OCV curve and Ri(SoC) rather than one snapshot.
   const cutoff = k.cutoffV[chem] ?? 3.3;
+  // Pack temperature: lumped, m*cp*dT/dt = I^2*R(T) - h*A*(T - T_air), A of a cube of pack density. Cold packs warm up and regain capacity.
+  // Without pack weight the temperature stays at air temperature.
+  const mPack = (b.weight_g || 0) / 1000, aPack = 6 * (mPack / k.packDensity) ** (2 / 3);
   function discharge(I0) {
     const pTerm = (vRef - riPack * I0) * I0, ds = 0.002, used = b.maxDischarge ?? 0.85;
-    let soc = soc0, h = 0, v = voc, I = I0, n = 0, limit = 'discharge'; const trace = [];
+    let soc = soc0, h = 0, v = voc, I = I0, n = 0, T = tPack, Tmax = tPack, ahUsed = 0, limit = 'discharge'; const trace = [];
     for (; soc0 - soc < used; soc -= ds) {
-      const ocv = S * cellOcv(soc, chem, vFull), r = riPack * cellRRel(soc), disc = ocv * ocv - 4 * r * pTerm;
+      const ocv = S * cellOcv(soc, chem, vFull), r = riPack0 * cellRRel(soc) * riTemp(T), disc = ocv * ocv - 4 * r * pTerm;
       if (disc < 0) { limit = 'collapsed'; break; }
       I = (ocv - Math.sqrt(disc)) / (2 * r); v = ocv - I * r;
       if (v / S < cutoff) { limit = 'cutoff'; break; }
-      h += ds * capAh / I;
-      if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I });
+      const dh = ds * capNom * capDerate(T) / I; // hours
+      h += dh; ahUsed += I * dh;
+      if (mPack) { T += (I * I * r - k.packH * aPack * (T - tPack)) * dh * 3600 / (mPack * k.packCp); Tmax = Math.max(Tmax, T); }
+      if (n++ % 10 === 0) trace.push({ min: h * 60, cellV: v / S, I, tempC: T });
     }
-    trace.push({ min: h * 60, cellV: v / S, I });
-    return { min: h * 60, endCellV: v / S, endI: I, usedAh: (soc0 - soc) * capAh, limit, collapsed: limit === 'collapsed', trace };
+    trace.push({ min: h * 60, cellV: v / S, I, tempC: T });
+    return { min: h * 60, endCellV: v / S, endI: I, usedAh: ahUsed, endTempC: T, maxTempC: Tmax, limit, collapsed: limit === 'collapsed', trace };
   }
   const hoverDischarge = discharge(totHoverI), mixedDischarge = discharge(mixI), maxDischarge = discharge(totMaxI);
   const enduranceDischarge = best && discharge(best.endurance.I), rangeDischarge = best && discharge(best.range.I);

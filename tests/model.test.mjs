@@ -58,3 +58,9 @@ test('cold pack: less capacity and more sag, 25 °C unchanged, warm no worse tha
   assert.ok(at(0).usable_mAh < at(15).usable_mAh && at(15).usable_mAh === at(25).usable_mAh && at(40).usable_mAh <= at(25).usable_mAh);
   assert.ok(at(40).riPack < at(25).riPack);
 });
+test('pack temperature: heats with load, cold pack warms up and gains time', () => {
+  const run = (tempC, weight_g) => simulate({ ...base, env: { ...base.env, tempC }, battery: { ...base.battery, weight_g } }).battery;
+  const w = run(25, 400).hoverDischarge, none = run(25, undefined).hoverDischarge;
+  assert.ok(w.endTempC > 26 && w.endTempC < 90 && none.endTempC === 25);
+  assert.ok(run(-10, 400).flightHoverMin > run(-10, undefined).flightHoverMin);
+});

@@ -309,7 +309,7 @@ function renderDetails(s) {
   $('#details').innerHTML = `<div class="details">
     ${tbl('part.battery', [['det.load', fmt(b.loadC, 2), 'C'], ['det.voltageLoad', fmt(b.vLoad, 2), 'V'], ['det.nominalVoltage', fmt(b.vNom, 2), 'V'], ['det.energy', fmt(b.energyWh, 1), 'Wh'],
       ['det.usable', fmt(b.usable_mAh, 0), 'mAh'], ['det.riPack', fmt(b.riPack * 1000, 1), 'mΩ'],
-      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V']])}
+      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V'], ['det.packTemp', fmt(b.hoverDischarge.endTempC, 0), '°C']])}
     ${tbl('det.motorHover', mot(s.hover, [['det.throttle', fmt(s.hover.throttle * 100, 0), '%'], ['det.thrustMotor', fmt(s.hover.thrust_g, 0), 'g'], ['det.temp', fmt(s.hover.temp, 0), '°C'], ['det.specThrust', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
     ${tbl('det.motorFull', mot(s.max, [['det.thrustStatic', fmt(s.max.thrust_g, 0), 'g'], ['det.temp', fmt(s.max.temp, 0), '°C']]))}
     ${tbl('det.motorBest', mot(s.opt))}
