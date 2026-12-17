@@ -371,12 +371,12 @@ function chart(el, series, xLabel, emptyNote, opt = {}) {
     (legend ? `<div class="legend">${legend}</div>` : '');
 }
 function drawCharts(s) {
-  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cm = $('#chart-motor');
-  if (!s) { [ct, cp, cc, cm].forEach(c => chart(c, [])); return; }
+  const ct = $('#chart-throttle'), cp = $('#chart-payload'), cc = $('#chart-cruise'), cm = $('#chart-motor'), cd = $('#chart-discharge');
+  if (!s) { [ct, cp, cc, cm, cd].forEach(c => chart(c, [])); return; }
   // Range: flight time and distance over cruise speed; the band marks speeds within 5 % of the best range.
-  const pc = s.flight.powerCurve, usable = s.battery.usable_mAh / 1000, f = s.flight;
-  const km = pc.map(p => p.V * 3.6 * usable / p.I), best = Math.max(...km), inBand = pc.filter((p, i) => km[i] >= best * 0.95).map(p => p.V * 3.6);
-  chart(cc, [{ label: t('chart.flightTime'), color: '#16a34a', pts: pc.map(p => [p.V * 3.6, usable / p.I * 60]) },
+  const pc = s.flight.powerCurve, f = s.flight, mins = pc.map(p => s.battery.timeAt(p.I)); // flight time from the discharge simulation at each speed
+  const km = pc.map((p, i) => p.V * 3.6 * mins[i] / 60), best = Math.max(...km), inBand = pc.filter((p, i) => km[i] >= best * 0.95).map(p => p.V * 3.6);
+  chart(cc, [{ label: t('chart.flightTime'), color: '#16a34a', pts: pc.map((p, i) => [p.V * 3.6, mins[i]]) },
              { label: t('chart.range'), color: '#d97706', pts: pc.map((p, i) => [p.V * 3.6, km[i]]) }], t('chart.speed'), t('chart.noForward'),
         { band: inBand.length ? [Math.min(...inBand), Math.max(...inBand)] : null,
           marks: [{ x: f.rangeSpeedKmh, label: t('chart.bestRange'), color: '#d97706' }, { x: f.enduranceKmh, label: t('chart.longest'), color: '#16a34a' },
@@ -391,6 +391,12 @@ function drawCharts(s) {
              { label: t('chart.critTemp'), color: '#dc2626', axis: 1, dash: true, pts: mc.map(p => [p.I, 80]) }], t('chart.motorCurrent'), '',
         { yLabels: [t('chart.power'), t('chart.effTemp')], marks: [{ x: s.max.Imotor, label: t('chart.fullLoad'), color: '#2563eb' }, { x: peak.I, label: t('chart.bestEff'), color: '#16a34a' },
                   { x: mm.maxCurrent_A, label: t('chart.maxCurrent'), color: '#dc2626' }] });
+  // Hover discharge: cell voltage under load against the landing cutoff, and the estimated pack temperature.
+  const tr = s.battery.hoverDischarge.trace;
+  chart(cd, [{ label: t('chart.cellV'), color: '#2563eb', axis: 0, pts: tr.map(p => [p.min, p.cellV]) },
+             { label: t('chart.cutoffV'), color: '#dc2626', axis: 0, dash: true, pts: tr.map(p => [p.min, s.battery.cutoffV]) },
+             { label: t('chart.packTemp'), color: '#9333ea', axis: 1, pts: tr.map(p => [p.min, p.tempC]) }], t('chart.time'), '',
+        { yLabels: [t('chart.voltage'), t('chart.temp')] });
   const tc = s.curve, lim = throttleLimit(s, last.v);
   chart(ct, [{ label: t('chart.totalThrust'), color: '#ea580c', pts: tc.map(p => [p.throttle * 100, p.thrust_g * s.input.rotors]) },
              { label: t('chart.totalCurrent'), color: '#2563eb', pts: tc.map(p => [p.throttle * 100, p.Itotal]) }], t('chart.throttle'), '',

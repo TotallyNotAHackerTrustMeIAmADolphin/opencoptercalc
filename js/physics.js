@@ -308,7 +308,7 @@ export function simulate(cfg, k = K) {
       voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capNom, usable_mAh: usableAh * 1000,
       riPack, loadC: totMaxI / capAh, vLoad: max.vBat,
       flightMaxMin: maxDischarge.min, flightHoverMin: hoverDischarge.min, flightMixedMin: mixedDischarge.min,
-      hoverDischarge, mixedDischarge,
+      hoverDischarge, mixedDischarge, cutoffV: cutoff, timeAt: I => discharge(I).min, // timeAt: flight time [min] at a constant battery current
     },
     flight: {
       tiltMaxDeg: tilt * 180 / Math.PI, vmaxKmh: vmax * 3.6, roc, payloadMax_g: Math.max(0, usable_g - cfg.auw_g),
