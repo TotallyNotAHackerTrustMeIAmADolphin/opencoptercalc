@@ -295,6 +295,7 @@ export default {
   'warn.escCurrent': 'Reglerstrom bei Vollgas {a} A > Dauerstrom des Reglers {max} A.',
   'warn.batteryLoad': 'Akkulast {c} C > Dauer-C-Rate {max} C.',
   'warn.cellRating.motor': 'Akku {s}S liegt über der Freigabe des Motors ({cells}).',
+  'warn.packSteps': "Pack-Stufen: {s}S{p}P ist kein ganzes Vielfaches des gewählten {ps}S{pp}P-Packs und so nicht kaufbar.",
   'warn.cellRating.esc': 'Akku {s}S liegt über der Freigabe des Reglers ({cells}).',
   'warn.throttleLimit': 'Gasbegrenzung empfohlen: max. {pct} % (Grenze: {who}). Betaflight/INAV: throttle_limit_type = SCALE, throttle_limit_percent = {pct}.',
   'warn.motorTemp': 'Motortemperatur bei Dauer-Vollgas ca. {t} °C: nur kurz möglich.',

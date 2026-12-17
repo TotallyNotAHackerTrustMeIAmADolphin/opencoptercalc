@@ -144,7 +144,9 @@ function markEdited(card, inp) {
 // Form fields win; database values without a field (e.g. the cell rating "5-6S") come along for the checks.
 function readCard(kind) {
   const card = $(`.card.part[data-kind="${kind}"]`), v = { ...state.parts[kind]?.base };
+  const base = state.parts[kind]?.base;
   for (const inp of $$('[data-f]', card)) v[inp.dataset.f] = inp.tagName === 'SELECT' ? selVal(inp) : num(inp.value);
+  if (kind === 'batteries' && base?.cells_s) Object.assign(v, { packS: base.cells_s, packP: base.cells_p || 1 }); // the database pack: S and P come in whole packs
   return v;
 }
 

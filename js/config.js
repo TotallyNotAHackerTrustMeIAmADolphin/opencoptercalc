@@ -199,6 +199,8 @@ function warnings(s, v, w) {
     const max = cells && Math.max(...String(cells).match(/\d+/g) || []);
     if (max && v.batt.cells_s > max) w.push(['bad', t('warn.cellRating.' + who, { s: v.batt.cells_s, cells }), 'cellRating']);
   }
+  const b = v.batt;
+  if (b.packS && (b.cells_s % b.packS || (b.cells_p || 1) % b.packP)) w.push(['warn', t('warn.packSteps', { s: b.cells_s, p: b.cells_p || 1, ps: b.packS, pp: b.packP }), 'packSteps']);
   const tl = throttleLimit(s, v);
   if (tl) w.push(['warn', t('warn.throttleLimit', { pct: tl.pct, who: t('limit.' + tl.who) }), 'throttleLimit']);
   if (s.max.temp > 80) w.push(['warn', t('warn.motorTemp', { t: fmt(s.max.temp, 0) }), 'motorTemp']);
