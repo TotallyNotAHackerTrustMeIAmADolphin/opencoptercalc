@@ -64,6 +64,18 @@ function socAt(v, chem, vFull) {
   for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cellOcv(m, chem, vFull) < v) lo = m; else hi = m; }
   return lo;
 }
+// Cold battery (pack at air temperature; no self-heating). Capacity: share of the 25 °C capacity at ~1C, points from the Samsung 50E datasheet
+// (-10 °C 70 %, 40 °C 97 %) and LG M50 energy (0 °C 80 %), -20 °C extrapolated, full from 15 °C (Sandia optimum, DJI); LiPo/semi-solid have no data, same curve. Resistance: Arrhenius,
+// Ea 20 kJ/mol (Argonne, Ni-rich cathodes, coin cells), clamped. Research: issue #6.
+const CAP_T = [[-20, .55], [-10, .7], [0, .8], [15, 1], [40, .97]];
+function capDerate(tC) {
+  if (tC <= CAP_T[0][0]) return CAP_T[0][1];
+  let i = 1; while (i < CAP_T.length - 1 && CAP_T[i][0] < tC) i++;
+  const [t0, c0] = CAP_T[i - 1], [t1, c1] = CAP_T[i];
+  return tC >= t1 ? c1 : c0 + (c1 - c0) * (tC - t0) / (t1 - t0);
+}
+const riTemp = tC => Math.min(5, Math.max(0.7, Math.exp(20000 / 8.314 * (1 / (tC + 273.15) - 1 / 298.15))));
+
 // Relative series resistance vs. SoC (Chen & Rincón-Mora 2006, IEEE Trans. Energy Conversion 21(2), eq. 3), used for all chemistries.
 const cellRRel = s => (0.1562 * Math.exp(-24.37 * s) + 0.07446) / 0.07446;
 
@@ -121,8 +133,9 @@ export function simulate(cfg, k = K) {
   const soc0 = typeof b.chargeState === 'number' ? socAt(b.chargeState, chem, vFull) // number = own rest voltage per cell
     : k.startSoc[b.chargeState] ?? 1;
   const voc = S * cellOcv(soc0, chem, vFull);
-  const riPack = b.cellRi_ohm * S / P;
-  const capAh = b.cellCap_mAh * P / 1000;
+  const tPack = cfg.env?.tempC ?? 25;
+  const riPack = b.cellRi_ohm * S / P * riTemp(tPack);
+  const capNom = b.cellCap_mAh * P / 1000, capAh = capNom * capDerate(tPack);
   const usableAh = capAh * (b.maxDischarge ?? 0.85);
   const rEsc = esc.ri_ohm;
   const R = m.rm * k.rmFactor;
@@ -276,7 +289,7 @@ export function simulate(cfg, k = K) {
   return {
     rho, discArea_dm2: A * rot * 100, coeff: pc,
     battery: {
-      voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capAh, usable_mAh: usableAh * 1000,
+      voc, vNom: S * (b.cellV ?? 3.7), energyWh: S * (b.cellV ?? 3.7) * capNom, usable_mAh: usableAh * 1000,
       riPack, loadC: totMaxI / capAh, vLoad: max.vBat,
       flightMaxMin: maxDischarge.min, flightHoverMin: hoverDischarge.min, flightMixedMin: mixedDischarge.min,
       hoverDischarge, mixedDischarge,

@@ -51,3 +51,9 @@ test('1S micro drones: hover time close to the published flight time (no-load lo
     assert.ok(r > 0.9 && r < 1.5, `hover ${s.battery.flightHoverMin.toFixed(1)} min vs ${spec} min`);
   }
 });
+test('cold pack: less capacity and more sag, 25 °C unchanged, warm no worse than 25 °C', () => {
+  const at = tempC => simulate({ ...base, env: { ...base.env, tempC } }).battery;
+  assert.ok(at(-10).flightHoverMin < at(25).flightHoverMin * 0.8 && at(-10).riPack > at(25).riPack * 2);
+  assert.ok(at(0).flightHoverMin < at(15).flightHoverMin && at(15).flightHoverMin < at(25).flightHoverMin * 1.01);
+  assert.ok(at(40).riPack < at(25).riPack);
+});
