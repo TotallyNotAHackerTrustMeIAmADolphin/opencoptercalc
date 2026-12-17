@@ -305,16 +305,18 @@ function renderKpis(s, auw) {
 
 function renderDetails(s) {
   if (!s) { $('#details').innerHTML = ''; return; }
-  const tbl = (title, rows) => `<div><h3>${t(title)}</h3><table>${rows.map(([l, v, u]) => `<tr${tip(l)}><td>${t(l)}</td><td class="num">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
-  const mot = (p, extra = []) => [['det.current', fmt(p.I, 2), 'A'], ['det.voltage', fmt(p.v, 2), 'V'], ['det.speed', fmt(p.rpm, 0), t('unit.rpm')],
-    ['det.elPower', fmt(p.pin, 1), 'W'], ['det.mechPower', fmt(p.pout, 1), 'W'], ['det.efficiency', fmt(p.eff * 100, 1), '%'], ...extra];
+  const tbl = (title, rows) => `<div><h3>${t(title)}</h3><table>${rows.map(([l, v, u, over]) => `<tr${tip(l)}><td>${t(l)}</td><td class="num${over ? ' over' : ''}">${v}</td><td>${u}</td></tr>`).join('')}</table></div>`;
+  // Red = above the same limits the ⛔/⚠️ warnings use (a missing limit never flags).
+  const { motor: m, esc: e, batt: bt } = last.v, gt = (x, lim) => lim > 0 && x > lim;
+  const mot = (p, extra = []) => [['det.current', fmt(p.I, 2), 'A', gt(p.Imotor, m.maxCurrent_A) || gt(p.Imotor, e.contCurrent_A)], ['det.voltage', fmt(p.v, 2), 'V'], ['det.speed', fmt(p.rpm, 0), t('unit.rpm')],
+    ['det.elPower', fmt(p.pin, 1), 'W', gt(p.pin, m.maxPower_W)], ['det.mechPower', fmt(p.pout, 1), 'W'], ['det.efficiency', fmt(p.eff * 100, 1), '%'], ...extra];
   const b = s.battery;
   $('#details').innerHTML = `<div class="details">
-    ${tbl('part.battery', [['det.load', fmt(b.loadC, 2), 'C'], ['det.voltageLoad', fmt(b.vLoad, 2), 'V'], ['det.nominalVoltage', fmt(b.vNom, 2), 'V'], ['det.energy', fmt(b.energyWh, 1), 'Wh'],
+    ${tbl('part.battery', [['det.load', fmt(b.loadC, 2), 'C', gt(b.loadC, bt.c_cont)], ['det.voltageLoad', fmt(b.vLoad, 2), 'V'], ['det.nominalVoltage', fmt(b.vNom, 2), 'V'], ['det.energy', fmt(b.energyWh, 1), 'Wh'],
       ['det.usable', fmt(b.usable_mAh, 0), 'mAh'], ['det.riPack', fmt(b.riPack * 1000, 1), 'mΩ'],
-      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V'], ['det.packTemp', fmt(b.hoverDischarge.endTempC, 0), '°C']])}
-    ${tbl('det.motorHover', mot(s.hover, [['det.throttle', fmt(s.hover.throttle * 100, 0), '%'], ['det.thrustMotor', fmt(s.hover.thrust_g, 0), 'g'], ['det.temp', fmt(s.hover.temp, 0), '°C'], ['det.specThrust', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
-    ${tbl('det.motorFull', mot(s.max, [['det.thrustStatic', fmt(s.max.thrust_g, 0), 'g'], ['det.temp', fmt(s.max.temp, 0), '°C']]))}
+      ['det.discharge', fmt(b.hoverDischarge.min), 'min'], ['det.endCellV', fmt(b.hoverDischarge.endCellV, 2), 'V'], ['det.packTemp', fmt(b.hoverDischarge.endTempC, 0), '°C', b.hoverDischarge.maxTempC > 60]])}
+    ${tbl('det.motorHover', mot(s.hover, [['det.throttle', fmt(s.hover.throttle * 100, 0), '%'], ['det.thrustMotor', fmt(s.hover.thrust_g, 0), 'g'], ['det.temp', fmt(s.hover.temp, 0), '°C', s.hover.temp > 80], ['det.specThrust', fmt(s.hover.thrust_g / s.hover.pin, 2), 'g/W']]))}
+    ${tbl('det.motorFull', mot(s.max, [['det.thrustStatic', fmt(s.max.thrust_g, 0), 'g'], ['det.temp', fmt(s.max.temp, 0), '°C', s.max.temp > 80]]))}
     ${tbl('det.motorBest', mot(s.opt))}
     ${tbl('det.total', [['det.hoverPower', fmt(s.total.hoverPin, 0), 'W'], ['det.fullPower', fmt(s.total.maxPin, 0), 'W'], ['det.maxThrust', fmt(s.total.maxThrust_g, 0), 'g'],
       ['det.maxPayload', fmt(s.flight.payloadMax_g, 0), 'g'], ['det.discArea', fmt(s.discArea_dm2, 2), 'dm²'], ['det.airDensity', fmt(s.rho, 3), 'kg/m³']])}
