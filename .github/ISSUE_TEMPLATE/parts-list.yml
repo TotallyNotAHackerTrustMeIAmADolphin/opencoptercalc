@@ -1,0 +1,22 @@
+name: Parts list (links only)
+description: Suggest several parts at once, simply as a list of product pages
+title: "[Parts list] "
+labels: [parts-list]
+body:
+  - type: markdown
+    attributes:
+      value: A list of links is enough. The values (KV, weight, capacity etc.) are taken from the pages, nothing is estimated.
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: One link per line, ideally the manufacturer or retailer page with the specs. A page listing several variants (e.g. all KV of a motor) is fine too.
+      placeholder: |
+        https://store.tmotor.com/...
+        https://www.gemfan.com/...
+    validations: { required: true }
+  - type: textarea
+    id: note
+    attributes:
+      label: Notes (optional)
+      description: E.g. which variants you mean or what you need the parts for.

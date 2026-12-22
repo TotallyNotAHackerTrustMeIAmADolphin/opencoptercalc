@@ -34,7 +34,8 @@ export function validateAll() {
   return load('./thrust-tests.json').map(t => {
     const p = implausible(t) ? null : predict(t);
     const dev = (a, b) => (a != null && b ? (a / b - 1) * 100 : null);
-    return { t, p, dev: p && { thrust: dev(p.thrust_g, t.thrust_g), current: dev(p.I, t.current_A), rpm: dev(p.rpm, t.rpm) } };
+    return { t, p, dev: p && { thrust: dev(p.thrust_g, t.thrust_g), current: dev(p.I, t.current_A), rpm: dev(p.rpm, t.rpm),
+      gw: t.thrust_g && p.I ? dev(p.thrust_g / (t.voltage_V * p.I), t.thrust_g / (t.power_W ?? t.voltage_V * t.current_A)) : null } }; // g/W: the efficiency error, thrust and current errors combined
   });
 }
 
@@ -42,10 +43,10 @@ if (process.argv[1]?.endsWith('thrust-validate.mjs')) {
   const rows = validateAll(), f = x => (x == null ? '   –  ' : (x >= 0 ? '+' : '') + x.toFixed(1).padStart(5));
   for (const { t, p, dev } of rows)
     console.log(`${t.motor_id.padEnd(34)} ${t.prop.padEnd(22)} ${String(t.voltage_V).padStart(5)}V ${String(t.throttle_pct).padStart(3)}%  ` +
-      (p ? `thrust ${f(dev.thrust)}%  current ${f(dev.current)}%  rpm ${f(dev.rpm)}%${p.propFromDb ? '' : '  (generic prop)'}`
+      (p ? `thrust ${f(dev.thrust)}%  current ${f(dev.current)}%  rpm ${f(dev.rpm)}%  g/W ${f(dev.gw)}%${p.propFromDb ? '' : '  (generic prop)'}`
         : implausible(t) ? `FM·eta ${fmEta(t).toFixed(2)} not physical – skipped` : 'motor without Io/Rm – skipped'));
   const ok = rows.filter(r => r.dev), abs = k => ok.map(r => Math.abs(r.dev[k])).filter(Number.isFinite).sort((a, b) => a - b); // rows without rpm don't count as 0
   const mean = k => abs(k).reduce((a, x) => a + x, 0) / (abs(k).length || 1), med = k => abs(k)[abs(k).length >> 1] ?? NaN;
-  console.log(`\n${ok.length}/${rows.length} rows computed. Mean |deviation|: thrust ${mean('thrust').toFixed(1)} %, current ${mean('current').toFixed(1)} %, rpm ${mean('rpm').toFixed(1)} %`);
-  console.log(`Median |deviation|: thrust ${med('thrust').toFixed(1)} %, current ${med('current').toFixed(1)} %, rpm ${med('rpm').toFixed(1)} %; within ±15 % on thrust and current: ${Math.round(100 * ok.filter(r => Math.abs(r.dev.thrust) <= 15 && Math.abs(r.dev.current) <= 15).length / ok.length)} %`);
+  console.log(`\n${ok.length}/${rows.length} rows computed. Mean |deviation|: thrust ${mean('thrust').toFixed(1)} %, current ${mean('current').toFixed(1)} %, rpm ${mean('rpm').toFixed(1)} %, g/W ${mean('gw').toFixed(1)} %`);
+  console.log(`Median |deviation|: thrust ${med('thrust').toFixed(1)} %, current ${med('current').toFixed(1)} %, rpm ${med('rpm').toFixed(1)} %, g/W ${med('gw').toFixed(1)} %; within ±15 % on thrust and current: ${Math.round(100 * ok.filter(r => Math.abs(r.dev.thrust) <= 15 && Math.abs(r.dev.current) <= 15).length / ok.length)} %`);
 }

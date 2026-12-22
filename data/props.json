@@ -6301,6 +6301,7 @@
   },
   {
     "id": "hobbywing-msc-73x21",
+    "system": "h15-plus",
     "brand": "Hobbywing",
     "model": "MSC 73x21",
     "diameter_in": 73,
@@ -6315,6 +6316,7 @@
   },
   {
     "id": "hobbywing-mfc-73x23-folding",
+    "system": "h15-plus",
     "brand": "Hobbywing",
     "model": "MFC 73x23 folding",
     "diameter_in": 73,
@@ -6329,6 +6331,7 @@
   },
   {
     "id": "hobbywing-msc-64x23",
+    "system": "h15",
     "brand": "Hobbywing",
     "model": "MSC 64x23",
     "diameter_in": 64,
@@ -6361,6 +6364,7 @@
   },
   {
     "id": "hobbywing-mfc-63x24-folding",
+    "system": "h15",
     "brand": "Hobbywing",
     "model": "MFC 63x24 folding",
     "diameter_in": 63,

@@ -157,6 +157,8 @@ export function mergeLibrary(custom, add) {
 
 // Matcher: the current build with one part of `kind` swapped for p. ok = hovers at <= 65 % throttle, thrust/weight >= 2,
 // full throttle within burst ratings (datasheet or 2x continuous), props fit the frame, battery within motor/ESC cell rating.
+// Parts sold as one power system share a `system` tag (string or list); the ESC of H15 and H15 Plus carries both.
+export const sameSystem = (a, b) => { const x = [].concat(a?.system ?? []); return [].concat(b?.system ?? []).some(s => x.includes(s)); };
 const V_KEY = { frames: 'frame', motors: 'motor', props: 'prop', batteries: 'batt', escs: 'esc' };
 const W_GROUP = { frames: 'frame', motors: 'motors', props: 'props', batteries: 'battery', escs: 'escs' };
 export function matchPart(v, opt, kind, p) {
@@ -199,6 +201,8 @@ function warnings(s, v, w) {
     const max = cells && Math.max(...String(cells).match(/\d+/g) || []);
     if (max && v.batt.cells_s > max) w.push(['bad', t('warn.cellRating.' + who, { s: v.batt.cells_s, cells }), 'cellRating']);
   }
+  for (const [x, y] of [['motor', 'esc'], ['motor', 'prop']]) // only when both carry a system: a part without one is not judged
+    if (v[x].system && v[y].system && !sameSystem(v[x], v[y])) w.push(['warn', t('warn.systemMix', { a: t('part.' + x), b: t('part.' + y) }), 'systemMix']);
   const b = v.batt;
   if (b.packS && (b.cells_s % b.packS || (b.cells_p || 1) % b.packP)) w.push(['warn', t('warn.packSteps', { s: b.cells_s, p: b.cells_p || 1, ps: b.packS, pp: b.packP }), 'packSteps']);
   const tl = throttleLimit(s, v);

@@ -788,6 +788,7 @@
   },
   {
     "id": "hobbywing-h15md-24s-esc",
+    "system": ["h15", "h15-plus"],
     "brand": "Hobbywing",
     "model": "H15MD / H15MD Plus ESC 24S",
     "type": "single",
@@ -827,6 +828,7 @@
   },
   {
     "id": "hobbywing-h15md-18s-esc",
+    "system": "h15",
     "brand": "Hobbywing",
     "model": "H15MD ESC 18S",
     "type": "single",

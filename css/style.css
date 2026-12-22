@@ -142,6 +142,7 @@ table.items .ml { display:none; }
 .details { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px 20px; }
 .details h3 { margin:0 0 6px; }
 .details td { padding:4px 6px; }
+.details td.over { color:#b91c1c; font-weight:600; }
 .chart svg { display:block; width:100%; height:auto; }
 .legend { display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:center; font:500 12px var(--f-head); color:#4b5563; margin-top:2px; }
 .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; }
