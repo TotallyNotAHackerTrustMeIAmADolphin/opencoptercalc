@@ -49,5 +49,9 @@ test('props with a measured fit reproduce their source static Ct/Cp', async () =
   const p = props.find(x => x.id === 'apc-10x4.7sf');
   const s = propCoefficients({ diameter: 10, pitch: 4.7, blades: 2, pConst: p.pConst, tConst: p.tConst }).stat;
   assert.ok(Math.abs(s.ct - 0.1281) < 0.001 && Math.abs(s.cp - 0.0522) < 0.001, JSON.stringify(s));
-  for (const x of props.filter(x => x.pConst != null)) assert.ok(/^https:\/\//.test(x.fitSource), x.id);
+  for (const x of props.filter(x => x.pConst != null)) {
+    assert.ok(/^https:\/\//.test(x.fitSource), x.id);
+    const { fm } = propCoefficients({ diameter: x.diameter_in, pitch: x.pitch_in, blades: x.blades, pConst: x.pConst, tConst: x.tConst });
+    assert.ok(fm < 0.85, `${x.id}: figure of merit ${fm.toFixed(2)} is not physical, check the fit`);
+  }
 });

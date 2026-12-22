@@ -4665,10 +4665,10 @@
     "foldable": true,
     "note": "weight_g = page \"Total weight (Including propeller adapter)\"; single blade 89 g. X9 prop (often sold as \"3411\")",
     "source": "https://www.hobbywing.com/en/products/mfp-34x11",
-    "tConst": 1.33,
-    "pConst": 0.925,
+    "tConst": 1.309,
+    "pConst": 1.099,
     "fitSource": "https://www.hobbywing.com/en/products/xrotor-x9109",
-    "fitNote": "pConst/tConst fitted with tests/prop-fit.mjs to 2 manufacturer test-stand rows (hobbywing-xrotor-x9-110kv): thrust and rpm give Ct, (I - Io) * rpm / Kv gives shaft power (Io estimated from Kv and weight, Hobbywing publishes none); geometric mean, rho 1.184"
+    "fitNote": "geometric mean over 22 rows of the maker's rpm/torque/thrust table (25 °C, sea level, X9 power system)"
   },
   {
     "id": "hobbywing-mfp-36x11-folding",
