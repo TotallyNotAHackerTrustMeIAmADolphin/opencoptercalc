@@ -3732,7 +3732,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 15.5 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-15-5-5-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-15-5-5-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.017,
+    "tConst": 1.183,
+    "fitSource": "https://store.tmotor.com/product/hep-l-15-5-5-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-20x7",
@@ -3746,7 +3750,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 27 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-20-7-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-20-7-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.027,
+    "tConst": 1.253,
+    "fitSource": "https://store.tmotor.com/product/hep-l-20-7-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-21x7",
@@ -3760,7 +3768,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 32 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-21-7-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-21-7-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.026,
+    "tConst": 1.239,
+    "fitSource": "https://store.tmotor.com/product/hep-l-21-7-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-22x7.2",
@@ -3774,7 +3786,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 37 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-22-7-2-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-22-7-2-carbon-fiber-multirotor-propeller.html",
+    "pConst": 0.994,
+    "tConst": 1.246,
+    "fitSource": "https://store.tmotor.com/product/hep-l-22-7-2-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-26x8.8",
@@ -3788,7 +3804,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 53 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-26-8-8-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-26-8-8-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.056,
+    "tConst": 1.302,
+    "fitSource": "https://store.tmotor.com/product/hep-l-26-8-8-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-28x9",
@@ -3802,7 +3822,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 59 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-28-9-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-28-9-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.036,
+    "tConst": 1.288,
+    "fitSource": "https://store.tmotor.com/product/hep-l-28-9-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-29x11",
@@ -3816,7 +3840,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 63 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-29-11-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-29-11-carbon-fiber-multirotor-propeller.html",
+    "pConst": 0.974,
+    "tConst": 1.21,
+    "fitSource": "https://store.tmotor.com/product/hep-l-29-11-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-30x10.5",
@@ -3830,7 +3858,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 72 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-30-10-5-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-30-10-5-carbon-fiber-multirotor-propeller.html",
+    "pConst": 0.976,
+    "tConst": 1.223,
+    "fitSource": "https://store.tmotor.com/product/hep-l-30-10-5-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-32x11",
@@ -3844,7 +3876,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 82 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-32-11-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-32-11-carbon-fiber-multirotor-propeller.html",
+    "pConst": 0.987,
+    "tConst": 1.236,
+    "fitSource": "https://store.tmotor.com/product/hep-l-32-11-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-34x11.5",
@@ -3858,7 +3894,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 93 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-34-11-5-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-34-11-5-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.21,
+    "tConst": 1.46,
+    "fitSource": "https://store.tmotor.com/product/hep-l-34-11-5-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-l-36x12",
@@ -3872,7 +3912,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 106 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-l-36-12-carbon-fiber-multirotor-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-l-36-12-carbon-fiber-multirotor-propeller.html",
+    "pConst": 1.02,
+    "tConst": 1.261,
+    "fitSource": "https://store.tmotor.com/product/hep-l-36-12-carbon-fiber-multirotor-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-18x6.7",
@@ -3886,7 +3930,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 34 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-18-6-7-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-18-6-7-carbon-fiber-uav-propeller.html",
+    "pConst": 1.061,
+    "tConst": 1.232,
+    "fitSource": "https://store.tmotor.com/product/hep-s-18-6-7-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-22x7.2",
@@ -3900,7 +3948,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 45 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-22-7-2-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-22-7-2-carbon-fiber-uav-propeller.html",
+    "pConst": 0.996,
+    "tConst": 1.248,
+    "fitSource": "https://store.tmotor.com/product/hep-s-22-7-2-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-26x8.8",
@@ -3914,7 +3966,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 66 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-26-8-8-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-26-8-8-carbon-fiber-uav-propeller.html",
+    "pConst": 1.073,
+    "tConst": 1.331,
+    "fitSource": "https://store.tmotor.com/product/hep-s-26-8-8-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-28x9",
@@ -3928,7 +3984,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 74 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-28-9-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-28-9-carbon-fiber-uav-propeller.html",
+    "pConst": 1.042,
+    "tConst": 1.295,
+    "fitSource": "https://store.tmotor.com/product/hep-s-28-9-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-29x11",
@@ -3942,7 +4002,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 85 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-29-11-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-29-11-carbon-fiber-uav-propeller.html",
+    "pConst": 0.981,
+    "tConst": 1.226,
+    "fitSource": "https://store.tmotor.com/product/hep-s-29-11-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-30x10.5",
@@ -3956,7 +4020,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 91 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-30-10-5-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-30-10-5-carbon-fiber-uav-propeller.html",
+    "pConst": 0.979,
+    "tConst": 1.228,
+    "fitSource": "https://store.tmotor.com/product/hep-s-30-10-5-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-32x11",
@@ -3970,7 +4038,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 103 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-32-11-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-32-11-carbon-fiber-uav-propeller.html",
+    "pConst": 0.997,
+    "tConst": 1.248,
+    "fitSource": "https://store.tmotor.com/product/hep-s-32-11-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-34x11.5",
@@ -3984,7 +4056,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 117 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-34-11-5-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-34-11-5-carbon-fiber-uav-propeller.html",
+    "pConst": 1.22,
+    "tConst": 1.478,
+    "fitSource": "https://store.tmotor.com/product/hep-s-34-11-5-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-36x12",
@@ -3998,7 +4074,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 165 g; integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-36-12-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-36-12-carbon-fiber-uav-propeller.html",
+    "pConst": 1.036,
+    "tConst": 1.278,
+    "fitSource": "https://store.tmotor.com/product/hep-s-36-12-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-hep-s-42x16",
@@ -4012,7 +4092,11 @@
     "family": "multirotor",
     "foldable": false,
     "note": "page lists \"AverageSingle Blade Weight\" 225 g (product URL says 42-12 but spec table lists pitch 16 in / 406.4 mm); integrated 2-blade prop, value taken as whole prop for one rotor",
-    "source": "https://store.tmotor.com/product/hep-s-42-12-carbon-fiber-uav-propeller.html"
+    "source": "https://store.tmotor.com/product/hep-s-42-12-carbon-fiber-uav-propeller.html",
+    "pConst": 1.016,
+    "tConst": 1.292,
+    "fitSource": "https://store.tmotor.com/product/hep-s-42-12-carbon-fiber-uav-propeller.html",
+    "fitNote": "geometric mean over 15 rows of the maker's rpm/torque/thrust table (22 °C, 25 m)"
   },
   {
     "id": "t-motor-g26x8.5-4pcs-separate-blades",

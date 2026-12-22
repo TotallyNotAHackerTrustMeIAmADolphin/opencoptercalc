@@ -3816,5 +3816,21 @@
     "connector": "built-in holder",
     "source": "https://fsaeonline.com/content/INR-18650-P30B-80111.pdf",
     "note": "2x molicel-inr18650-p30b (47 g max each, 30 A cont each). Review: AUW 278.5 - dry 187.5 = 91 g for the two cells. Alternatives named: P28A, VTC6."
+  },
+  {
+    "id": "amprius-sa504",
+    "brand": "Amprius",
+    "model": "SiCore SA504 pouch cell",
+    "chemistry": "Li-Ion",
+    "cells_s": 1,
+    "cells_p": 1,
+    "capacity_mAh": 11050,
+    "c_cont": 6,
+    "c_burst": 8,
+    "weight_g": 97.3,
+    "cellVoltage_nom": 3.4,
+    "ri_cell_ohm": 0.006,
+    "source": "https://ibtservices.nl/verticals/amprius-batteries/sicore-pouch-cells/amprius-sa504/",
+    "note": "Bare silicon-anode pouch cell. Capacity typical at C/5; 66.3 A continuous, 88.4 A for up to 30 s. Ri = AC 1 kHz, max value (<=6 mOhm, 30% SOC); no DC value published."
   }
 ]

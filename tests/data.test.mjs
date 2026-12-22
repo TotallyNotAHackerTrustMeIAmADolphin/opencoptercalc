@@ -24,7 +24,7 @@ for (const [kind, req] of Object.entries(REQ)) {
       for (const [k, v] of Object.entries(p)) if (/_(g|mAh|mm|in|A|V|W|ohm)$|^kv$/.test(k)) assert.ok(typeof v === 'number' && v >= 0, `${at}: ${k} must be a number`);
       if (kind === 'batteries') { // capacity_mAh is the whole pack, so cells_p is not multiplied in
         const whkg = p.cells_s * 3.7 * p.capacity_mAh / p.weight_g;
-        assert.ok(whkg > 60 && whkg < (p.chemistry === 'Li-Ion' ? 380 : 260), `${at}: ${whkg.toFixed(0)} Wh/kg implausible`);
+        assert.ok(whkg > 60 && whkg < (p.chemistry === 'Li-Ion' ? 430 : 260), `${at}: ${whkg.toFixed(0)} Wh/kg implausible`); // 3.7 V basis: Amprius SA504 (390 Wh/kg at its nominal 3.4 V) = 420
       }
     }
   });
